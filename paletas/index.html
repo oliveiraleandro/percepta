@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Gerador de paletas (prova de conceito).
+  A pessoa informa uma cor; a tela converte para HSL e gera três paletas de até
+  12 cores: monocromática, complementar e sequencial, e avalia o ΔE entre as
+  cores com e sem simulação de daltonismo.
+  Cálculos em cor.js; tela em paletas.js; estilos próprios em paletas.css,
+  sem dependência do design system.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de paletas</title>
+<link rel="stylesheet" href="paletas.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecalho">
+    <h1>Gerador de paletas</h1>
+    <p class="texto-suave">Informe uma cor para gerar as paletas monocromática, complementar e sequencial.</p>
+  </header>
+
+  <section class="painel">
+    <h2>Cor de partida</h2>
+    <div class="linha">
+      <div class="campo">
+        <label class="campo__rotulo" for="cor-seletor">Seletor</label>
+        <input class="seletor-cor" id="cor-seletor" type="color" value="#3366cc">
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="cor-hex">HEX</label>
+        <input class="entrada" id="cor-hex" type="text" value="#3366CC" maxlength="7">
+      </div>
+    </div>
+    <p id="cor-hsl"></p>
+    <div class="campo">
+      <p class="campo__rotulo">Visão simulada nas amostras e na matriz</p>
+      <div class="opcoes">
+        <label class="opcao"><input type="radio" name="visao" value="normal" checked>normal</label>
+        <label class="opcao"><input type="radio" name="visao" value="protanopia">protanopia</label>
+        <label class="opcao"><input type="radio" name="visao" value="deuteranopia">deuteranopia</label>
+        <label class="opcao"><input type="radio" name="visao" value="tritanopia">tritanopia</label>
+      </div>
+    </div>
+    <p class="texto-suave">ΔE (CIEDE2000) mede a diferença percebida entre duas cores. Abaixo de 5, as cores se confundem num gráfico; de 5 a 10, pedem atenção; a partir de 10, são distintas. O daltonismo é simulado pelo modelo de Machado (2009), na severidade máxima.</p>
+  </section>
+
+  <section class="painel">
+    <div class="painel__titulo">
+      <h2>Monocromática</h2>
+      <p class="texto-suave" id="resumo-monocromatica"></p>
+    </div>
+    <div class="amostras" id="grade-monocromatica"></div>
+    <div class="avaliacao" id="avaliacao-monocromatica"></div>
+  </section>
+
+  <section class="painel">
+    <div class="painel__titulo">
+      <h2>Complementar</h2>
+      <p class="texto-suave" id="resumo-complementar"></p>
+    </div>
+    <div class="amostras" id="grade-complementar"></div>
+    <div class="avaliacao" id="avaliacao-complementar"></div>
+  </section>
+
+  <section class="painel">
+    <div class="painel__titulo">
+      <h2>Sequencial</h2>
+      <p class="texto-suave" id="resumo-sequencial"></p>
+    </div>
+    <div class="amostras" id="grade-sequencial"></div>
+    <div class="avaliacao" id="avaliacao-sequencial"></div>
+  </section>
+
+</div>
+<script src="cor.js"></script>
+<script src="paletas.js"></script>
+</body>
+</html>
