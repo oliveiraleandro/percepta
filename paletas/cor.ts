@@ -1,19 +1,32 @@
+export type HSL = { h: number; s: number; l: number };
+export type Tripla = [number, number, number];
+export type Matriz3 = [number, number, number, number, number, number, number, number, number];
+export type Visao = "normal" | "protanopia" | "deuteranopia" | "tritanopia";
+export type Avaliacao = {
+  matriz: number[][];
+  menor: { de: number; i: number; j: number };
+};
+
+function mapTripla(v: Tripla, fn: (valor: number, indice: number) => number): Tripla {
+  return [fn(v[0], 0), fn(v[1], 1), fn(v[2], 2)];
+}
+
 // Cálculos de cor, sem tela: conversões HSL/HEX, CIELAB, ΔE (CIEDE2000) e
-// simulação de daltonismo. Usado por paletas.js; testável fora do navegador.
+// simulação de daltonismo. Usado por paletas.ts; testável fora do navegador.
 
 // ---------- HSL e HEX ----------
 
-function hexParaRgb(hex) {
+export function hexParaRgb(hex: string): Tripla {
   const n = parseInt(hex.replace("#", ""), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-function rgbParaHex(rgb) {
-  const canal = (x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, "0");
+export function rgbParaHex(rgb: Tripla): string {
+  const canal = (x: number) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, "0");
   return ("#" + rgb.map(canal).join("")).toUpperCase();
 }
 
-function hexParaHsl(hex) {
+export function hexParaHsl(hex: string): HSL {
   const [r, g, b] = hexParaRgb(hex);
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
@@ -31,23 +44,23 @@ function hexParaHsl(hex) {
   return { h, s: s * 100, l: l * 100 };
 }
 
-function hslParaHex({ h, s, l }) {
+export function hslParaHex({ h, s, l }: HSL): string {
   s /= 100;
   l /= 100;
-  const k = (n) => (n + h / 30) % 12;
+  const k = (n: number) => (n + h / 30) % 12;
   const a = s * Math.min(l, 1 - l);
-  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
   return rgbParaHex([f(0), f(8), f(4)]);
 }
 
-const girar = (h) => ((h % 360) + 360) % 360;
+export const girar = (h: number) => ((h % 360) + 360) % 360;
 
 // ---------- sRGB linear e CIELAB (D65) ----------
 
-const paraLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const deLinear = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+const paraLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const deLinear = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
-function multiplicar(m, v) {
+function multiplicar(m: Matriz3, v: Tripla): Tripla {
   return [
     m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
     m[3] * v[0] + m[4] * v[1] + m[5] * v[2],
@@ -55,23 +68,23 @@ function multiplicar(m, v) {
   ];
 }
 
-const RGB_PARA_XYZ = [
+const RGB_PARA_XYZ: Matriz3 = [
   0.4124564, 0.3575761, 0.1804375,
   0.2126729, 0.7151522, 0.072175,
   0.0193339, 0.119192, 0.9503041,
 ];
-const BRANCO_D65 = [0.95047, 1, 1.08883];
+const BRANCO_D65: Tripla = [0.95047, 1, 1.08883];
 
-function hexParaLab(hex) {
-  const xyz = multiplicar(RGB_PARA_XYZ, hexParaRgb(hex).map(paraLinear));
-  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116);
-  const [fx, fy, fz] = xyz.map((v, i) => f(v / BRANCO_D65[i]));
+export function hexParaLab(hex: string): Tripla {
+  const xyz = multiplicar(RGB_PARA_XYZ, mapTripla(hexParaRgb(hex), paraLinear));
+  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116);
+  const [fx, fy, fz] = mapTripla(xyz, (v, i) => f(v / BRANCO_D65[i]!));
   return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
 }
 
 // ---------- ΔE CIEDE2000 (Sharma, Wu e Dalal, 2005) ----------
 
-function deltaE2000([L1, a1, b1], [L2, a2, b2]) {
+export function deltaE2000([L1, a1, b1]: Tripla, [L2, a2, b2]: Tripla): number {
   const rad = Math.PI / 180;
   const C1 = Math.hypot(a1, b1);
   const C2 = Math.hypot(a2, b2);
@@ -81,7 +94,7 @@ function deltaE2000([L1, a1, b1], [L2, a2, b2]) {
   const a2p = (1 + G) * a2;
   const C1p = Math.hypot(a1p, b1);
   const C2p = Math.hypot(a2p, b2);
-  const hp = (a, b) => (a === 0 && b === 0 ? 0 : girar(Math.atan2(b, a) / rad));
+  const hp = (a: number, b: number) => (a === 0 && b === 0 ? 0 : girar(Math.atan2(b, a) / rad));
   const h1p = hp(a1p, b1);
   const h2p = hp(a2p, b2);
 
@@ -123,10 +136,10 @@ function deltaE2000([L1, a1, b1], [L2, a2, b2]) {
 // ---------- Simulação de daltonismo (Machado, Oliveira e Fernandes, 2009) ----------
 // Matrizes de severidade máxima, aplicadas em sRGB linear.
 
-const VISOES = {
-  normal: { nome: "Visão normal", matriz: null },
+export const VISOES: Record<Visao, { nome: string; matriz: Matriz3 | null }> = {
+  normal: { nome: "Typical color vision", matriz: null },
   protanopia: {
-    nome: "Protanopia",
+    nome: "Red-blind (protanopia)",
     matriz: [
       0.152286, 1.052583, -0.204868,
       0.114503, 0.786281, 0.099216,
@@ -134,7 +147,7 @@ const VISOES = {
     ],
   },
   deuteranopia: {
-    nome: "Deuteranopia",
+    nome: "Green-blind (deuteranopia)",
     matriz: [
       0.367322, 0.860646, -0.227968,
       0.280085, 0.672501, 0.047413,
@@ -142,7 +155,7 @@ const VISOES = {
     ],
   },
   tritanopia: {
-    nome: "Tritanopia",
+    nome: "Blue-blind (tritanopia)",
     matriz: [
       1.255528, -0.076749, -0.178779,
       -0.078411, 0.930809, 0.147602,
@@ -151,18 +164,18 @@ const VISOES = {
   },
 };
 
-function simular(hex, visao) {
+export function simular(hex: string, visao: Visao): string {
   const m = VISOES[visao].matriz;
   if (!m) return hex.toUpperCase();
-  const lin = multiplicar(m, hexParaRgb(hex).map(paraLinear));
-  return rgbParaHex(lin.map((c) => deLinear(Math.min(1, Math.max(0, c)))));
+  const lin = multiplicar(m, mapTripla(hexParaRgb(hex), paraLinear));
+  return rgbParaHex(mapTripla(lin, (c) => deLinear(Math.min(1, Math.max(0, c)))));
 }
 
 // ΔE entre todas as cores de uma lista, depois de simular a visão escolhida.
 // Devolve a matriz simétrica e o par de menor diferença.
-function avaliar(hexes, visao) {
+export function avaliar(hexes: string[], visao: Visao): Avaliacao {
   const labs = hexes.map((h) => hexParaLab(simular(h, visao)));
-  const matriz = labs.map(() => []);
+  const matriz: number[][] = labs.map(() => []);
   let menor = { de: Infinity, i: -1, j: -1 };
   for (let i = 0; i < labs.length; i++) {
     matriz[i][i] = 0;

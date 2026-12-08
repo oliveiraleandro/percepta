@@ -1,0 +1,19 @@
+{
+  "name": "percepta",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "scripts": {
+    "dev": "bun --port 3000 ./paletas/index.html",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun run typecheck && bun build ./paletas/index.html --outdir ./dist --minify"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

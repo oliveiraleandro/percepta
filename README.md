@@ -1,182 +1,102 @@
-# Percepta — resumo do aplicativo e referências sobre ΔE
+# Percepta
 
-## Contexto
+**Gere paletas e avalie a distinção entre cores.**
 
-**Percepta** é o nome escolhido para uma ferramenta de geração e avaliação de paletas de cores destinadas a gráficos. Este documento registra o que foi observado na interface disponível em `http://localhost:8080`, em 3 de dezembro de 2026, e reúne referências para a metodologia de diferença percebida entre cores.
+Português · [English](README.en.md)
 
-Na versão inspecionada, o título exibido ainda era **“Gerador de paletas”**. Nenhuma alteração foi feita no código ou na configuração do aplicativo.
+Percepta é uma ferramenta experimental para criar paletas destinadas a gráficos a partir de uma cor. Compare as cores usando **ΔE (CIEDE2000)** e explore simulações de protanopia, deuteranopia e tritanopia.
 
-## Funcionalidades observadas
+O aplicativo usa HTML, CSS e TypeScript. O Bun serve o projeto durante o desenvolvimento e gera o JavaScript para o navegador. A interface está em inglês e exibe “Palette generator”. Os modos de visão combinam nomes comuns e técnicos: “Red-blind (protanopia)”, “Green-blind (deuteranopia)” e “Blue-blind (tritanopia)”.
 
-### 1. Seleção da cor de partida
+## Comece aqui
 
-- Seletor visual de cor.
-- Campo para entrada de código HEX.
-- Exibição dos valores HSL correspondentes.
-- Identificação da cor original nas paletas geradas.
+Instale o [Bun](https://bun.sh/) **1.4.5 ou superior** e confira com `bun --version`. Não é necessário instalar Node.js ou Python.
 
-A cor inicial encontrada foi `#3366CC`, apresentada como `hsl(220, 60%, 50%)`.
+1. Clone o repositório (substitua `URL_DO_REPOSITORIO`) e entre na pasta:
 
-### 2. Três paletas com 12 cores cada
+   ```sh
+   git clone URL_DO_REPOSITORIO percepta
+   cd percepta
+   ```
 
-| Paleta na interface | Comportamento observado com a cor inicial                                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Monocromática**   | Mantém matiz e saturação e varia a luminosidade HSL. A interface descrevia cinco cores mais claras e seis mais escuras que a original, com passo aproximado de 7,7 pontos percentuais em L. |
-| **Complementar**    | Apresenta uma transição entre o matiz original de 220° e seu complementar de 40°, com etapas identificadas de 0% a 100%. Os valores exibidos mantinham saturação e luminosidade.            |
-| **Sequencial**      | Percorre matizes em passos de 30°, mantendo saturação e luminosidade HSL.                                                                                                                   |
+2. Instale as dependências de desenvolvimento e inicie o aplicativo:
 
-**Nota de nomenclatura:** “Sequencial” é o rótulo utilizado pelo aplicativo. O comportamento observado é uma sequência de matizes ao redor do círculo cromático; esse rótulo, por si só, não demonstra uma progressão perceptiva adequada para representar valores ordenados.
+   ```sh
+   bun install
+   bun run dev
+   ```
 
-Cada amostra apresenta seu número, código HEX e representação HSL.
+3. Abra [http://localhost:3000](http://localhost:3000). Mantenha o terminal aberto; pressione `Ctrl+C` para encerrar. Se a porta 3000 estiver ocupada, encerre o outro processo ou execute `bun --port 3001 ./paletas/index.html`.
 
-### 3. Avaliação de diferença percebida
+Use o servidor de desenvolvimento em vez de abrir o HTML fonte diretamente: o navegador precisa do JavaScript gerado a partir do TypeScript.
 
-Para cada paleta, a interface apresenta:
+## Desenvolvimento e build
 
-- Uma matriz triangular de comparação entre pares de cores.
-- Valores de diferença identificados como **ΔE (CIEDE2000)**.
-- Um resumo que destaca o menor valor de diferença e o par correspondente em cada condição de visão.
-- Indicação da condição de visão utilizada na matriz atual.
+| Comando | Finalidade |
+| --- | --- |
+| `bun run dev` | Inicia o servidor de desenvolvimento na porta 3000. |
+| `bun run typecheck` | Verifica os tipos TypeScript sem gerar arquivos. |
+| `bun test` | Executa os testes dos cálculos e das paletas. |
+| `bun run build` | Verifica os tipos e gera o aplicativo estático em `dist/`. |
 
-Exemplo observado na paleta complementar com a cor inicial `#3366CC`: as cores 2 e 3 apresentavam ΔE de **4,3 em visão normal**, **0,7 em protanopia** e **1,0 em deuteranopia**, segundo os resultados exibidos pelo aplicativo.
+Para publicar, sirva o conteúdo de `dist/` em uma hospedagem de arquivos estáticos. Os arquivos de produção não exigem Bun no servidor. Versione `bun.lock` ao alterar dependências; para instalações reproduzíveis em CI, use `bun install --frozen-lockfile`. Os arquivos gerados e `node_modules/` são ignorados pelo Git.
 
-Esses resultados mostram que gerar uma paleta não significa garantir que todas as suas cores sejam facilmente distinguíveis.
+## Como usar
 
-### 4. Simulação de condições de visão
+1. Escolha uma cor no seletor ou informe seu código HEX, como `#3366CC`.
+2. Explore as três paletas. As amostras mostram valores HEX e HSL; a cor de partida recebe a etiqueta “original”.
+3. Selecione uma condição de visão dentro de qualquer paleta. Os três seletores ficam sincronizados e atualizam as amostras, o menor ΔE e as matrizes de todas as paletas.
+4. Consulte o menor ΔE da condição selecionada e os pares correspondentes para identificar possíveis dificuldades de distinção.
 
-A interface oferece quatro modos:
+Cada paleta contém **até 12 cores**. Cores repetidas após a conversão para HEX são removidas. Se restar apenas uma cor, não há pares para comparar.
 
-- Visão normal.
-- Protanopia.
-- Deuteranopia.
-- Tritanopia.
+| Paleta | Como é gerada |
+| --- | --- |
+| Monocromática | Mantém matiz e saturação e varia a luminosidade HSL. |
+| Complementar | Percorre o matiz da cor original até seu complementar, mantendo saturação e luminosidade HSL. |
+| Sequencial | Percorre o círculo cromático em passos de 30°, mantendo saturação e luminosidade HSL. |
 
-O texto do aplicativo informa que a simulação utiliza o **modelo de Machado (2009), na severidade máxima**. Essa informação foi lida na interface; a implementação do modelo não foi auditada.
+“Sequential” é o nome usado na interface para uma sequência de matizes. Não significa uma progressão perceptiva adequada para representar valores ordenados.
 
-Foi testada a alternância de visão normal para protanopia. A inspeção confirmou mudanças visuais nas amostras e alterações nos valores das matrizes. Ao terminar, o modo normal foi restaurado.
+## Entenda os resultados
 
-## Síntese da proposta atual
+**ΔE** estima a diferença percebida entre duas cores. Valores menores indicam cores mais próximas; valores maiores indicam maior diferença no modelo. Não é uma porcentagem, uma razão de contraste ou uma nota de acessibilidade.
 
-O Percepta combina **geração de paletas a partir de uma cor** com **avaliação da distinção perceptiva entre os pares**, incluindo visualizações simuladas de daltonismo.
+O aplicativo usa CIEDE2000 e simulações baseadas nas matrizes de severidade máxima do modelo de Machado (2009). Para cada condição de visão, aplica a simulação, converte as cores resultantes para CIELAB e calcula as diferenças entre os pares.
 
-Uma descrição fiel à versão observada é:
+| ΔE | Indicador no aplicativo |
+| --- | --- |
+| Menor que 5 | × Crítico |
+| De 5 até menos de 10 | ! Atenção |
+| 10 ou mais | ✓ OK |
 
-> Gere paletas e avalie a distinção entre cores.
+Esses limites são critérios orientativos da ferramenta, sujeitos a calibração. **Não são regras universais do CIEDE2000 nem garantem acessibilidade.** Avalie as cores no gráfico real, considerando tamanho, fundo, rótulos e outras formas de distinguir as séries.
 
-A inspeção não demonstrou correção automática dos conflitos, garantia de acessibilidade das paletas ou conformidade de acessibilidade da própria interface.
+O projeto é uma prova de conceito: não corrige automaticamente pares próximos e não possui validação exaustiva da precisão dos cálculos ou da acessibilidade da interface.
 
-## O que é ΔE?
+## Estrutura do repositório
 
-**ΔE**, lido como “delta E”, representa uma diferença entre duas cores calculada por um modelo colorimétrico. Seu objetivo é aproximar a diferença numérica da diferença percebida pela visão humana.
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [`paletas/index.html`](paletas/index.html) | Interface do aplicativo. |
+| [`paletas/paletas.css`](paletas/paletas.css) | Estilos. |
+| [`paletas/paletas.ts`](paletas/paletas.ts) | Atualização da tela e eventos. |
+| [`paletas/geracao.ts`](paletas/geracao.ts) | Geração de paletas e remoção de duplicatas. |
+| [`paletas/cor.ts`](paletas/cor.ts) | Conversões de cor, CIEDE2000 e simulação de visão. |
+| [`docs/estudo-delta-e.pt-BR.md`](docs/estudo-delta-e.pt-BR.md) | Inspeção original, contexto sobre ΔE e bibliografia. |
 
-Em termos gerais:
+## Contribua
 
-- **ΔE igual a zero:** as cores coincidem no modelo utilizado.
-- **ΔE baixo:** as cores são perceptivamente próximas.
-- **ΔE maior:** o modelo estima uma diferença maior entre as cores.
+Crie uma branch para sua mudança e abra um pull request descrevendo o problema, a solução e como verificou o resultado.
 
-Não é uma porcentagem, uma razão de contraste nem uma nota de acessibilidade. Também não existe uma única fórmula de ΔE: é necessário informar qual foi utilizada. Valores calculados por fórmulas distintas não devem ser tratados como equivalentes.
+Antes de enviar mudanças na interface, confira a entrada HEX, as três paletas e os quatro modos de visão no navegador. Para alterações nos cálculos, compare os resultados com os [dados de referência de Sharma, Wu e Dalal](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/). Execute `bun test` e `bun run build` antes de enviar sua contribuição.
 
-A comparação direta de números RGB é insuficiente para esse propósito: distâncias numericamente iguais nesse espaço podem corresponder a diferenças visuais distintas. Espaços e fórmulas perceptivas procuram reduzir essa discrepância. [1][2]
+Ao alterar a documentação de uso, mantenha as versões em português e inglês alinhadas.
 
-## Origem e evolução do ΔE
+## Saiba mais
 
-A metodologia vem da **colorimetria**, apoiada em pesquisas de percepção visual e em necessidades de controle de reprodução de cores. A **CIE — Commission Internationale de l’Éclairage, ou Comissão Internacional de Iluminação —** desempenhou um papel central em sua padronização.
+O [estudo original sobre ΔE](docs/estudo-delta-e.pt-BR.md), em português, reúne a inspeção do aplicativo, a evolução das fórmulas e referências da CIE, Color.js, X-Rite, Sharma, Wu e Dalal e Leonardo. Ele foi preservado como registro histórico; suas observações se referem à inspeção descrita no documento.
 
-Uma aplicação industrial típica é comparar a cor impressa de uma embalagem com uma amostra de referência e decidir se a diferença está dentro da tolerância estabelecida. Nesse contexto, deseja-se uma diferença pequena. [3]
+## Licença
 
-### Principais marcos
-
-| Marco                     | Contribuição                                                                                                                                                                                   |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1976 — CIELAB e ΔE76**  | A distância entre duas cores no espaço CIELAB passa a fornecer uma estimativa simples da diferença percebida. O espaço é aproximadamente uniforme, mas apresenta limitações.                   |
-| **1994 — CIE94**          | Introduz ponderações para melhorar a correspondência entre diferenças calculadas e observadas.                                                                                                 |
-| **2000/2001 — CIEDE2000** | Refina as correções relativas à luminosidade, ao croma, ao matiz e à interação entre croma e matiz, com base em dados experimentais. A recomendação é publicada no relatório **CIE 142:2001**. |
-| **Padronização ISO/CIE**  | A fórmula também é formalizada na série **ISO/CIE 11664-6**. A referência histórica de 2014 está listada abaixo.                                                                               |
-
-O CIEDE2000 é uma evolução da fórmula de 1976, não uma metodologia criada originalmente para gráficos ou para simulação de daltonismo. [1][2][4]
-
-O artigo de **Sharma, Wu e Dalal (2005)** é uma referência prática para implementar e verificar o CIEDE2000: oferece observações matemáticas e dados suplementares de teste. Ele não deve ser confundido com a publicação original da metodologia. [5]
-
-## Uso em gráficos e limites de interpretação
-
-Em gráficos com categorias diferentes, é útil procurar cores suficientemente separadas para facilitar a identificação de cada série. O ΔE pode ajudar a localizar pares próximos e comparar alternativas de paleta. Ferramentas como o Leonardo também oferecem avaliação de diferenças entre cores sob condições de visão distintas. [6]
-
-Entretanto, **uma diferença de cor calculada não garante, sozinha, a legibilidade de um gráfico**. A CIE define condições de referência e fatores relacionados às condições de observação para a aplicação de seus modelos. [4]
-
-No Percepta, devem ser tratados como procedimentos distintos:
-
-1. **Simulação de visão:** transformação das cores para representar uma condição de visão segundo um modelo.
-2. **Cálculo de diferença:** comparação das cores por uma fórmula como CIEDE2000.
-
-A interface associa esses procedimentos, mas a sequência exata dos cálculos e sua correção não foram verificadas no código.
-
-### Sobre os limites de 5 e 10 exibidos no aplicativo
-
-A versão observada afirma que valores abaixo de 5 indicam confusão, de 5 a 10 pedem atenção e a partir de 10 indicam cores distintas.
-
-**Esses limites não foram validados nesta inspeção e não devem ser apresentados como uma regra universal do CIEDE2000.** A interpretação depende da fórmula, das condições de observação e do uso pretendido. As fontes consultadas não estabelecem essa classificação como garantia geral de legibilidade em gráficos.
-
-Recomenda-se que o Percepta:
-
-- Identifique explicitamente a fórmula como **CIEDE2000 (ΔE₀₀)**.
-- Apresente os limites adotados como critérios orientativos da ferramenta, acompanhados de justificativa e fonte.
-- Evite classificar uma paleta como “acessível” apenas a partir de um valor de ΔE.
-- Complemente os indicadores com visualizações em gráficos e avaliações no contexto de uso.
-- Verifique a implementação com dados de referência, como os publicados por Sharma, Wu e Dalal. [5]
-
-Esses itens são recomendações para evolução do produto, não funcionalidades confirmadas na versão inspecionada.
-
-## Escopo da inspeção
-
-- Observação da interface e dos resultados exibidos para a cor inicial.
-- Teste da alternância para protanopia, seguido de restauração da visão normal.
-- Sem auditoria do código, das conversões colorimétricas ou da precisão dos algoritmos.
-- Sem teste exaustivo de outras cores de entrada ou de todos os modos de visão.
-- Sem auditoria de acessibilidade da interface.
-
-## Referências
-
-### [1] CIE — Colorimetry, Part 6: CIEDE2000 Colour-Difference Formula
-
-Referência **ISO/CIE 11664-6:2014(E)**. Explica a relação entre uniformidade perceptiva, CIELAB e a fórmula CIEDE2000. Esta edição é citada como referência histórica, sem afirmar que seja a edição normativa mais recente.
-
-https://cie.co.at/publications/colorimetry-part-6-ciede2000-colour-difference-formula-1
-
-### [2] Color.js — Color differences
-
-Documentação técnica sobre a família de fórmulas ΔE, suas diferenças e as limitações de uniformidade perceptiva dos espaços de cor.
-
-https://colorjs.io/docs/color-difference.html
-
-### [3] X-Rite — Tolerancing in Flexo and Offset Printing
-
-Exemplo de aplicação industrial do ΔE para comparar cores produzidas com cores de referência e estabelecer tolerâncias de impressão.
-
-https://www.xrite.com/blog/tolerancing-in-flexo-and-offset-printing
-
-### [4] CIE — Improvement to Industrial Colour-Difference Evaluation
-
-**CIE 142:2001.** Relatório que apresenta o modelo recomendado, suas correções baseadas em dados experimentais e as condições de referência para sua aplicação.
-
-https://www.cie.co.at/publications/improvement-industrial-colour-difference-evaluation
-
-### [5] Sharma, G.; Wu, W.; Dalal, E. N. — The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations
-
-Publicado em _Color Research & Application_, volume 30, número 1, páginas 21–30, fevereiro de 2005.
-
-Página dos autores com artigo, dados de teste e implementações de referência:
-
-https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/
-
-DOI: https://doi.org/10.1002/col.20070
-
-### [6] Leonardo — Color tools for design systems
-
-Exemplo de ferramenta que combina escalas para visualização de dados, controle perceptivo e avaliação de diferenças entre cores para condições de visão distintas.
-
-https://leonardocolor.io/
-
----
-
-Documento baseado na inspeção do aplicativo e nas fontes consultadas nesta conversa. Nome adotado para o projeto: **Percepta**.
+Distribuído sob a [licença MIT](LICENSE).
