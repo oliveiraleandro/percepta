@@ -1,8 +1,6 @@
 import { avaliar, hexParaHsl, simular, VISOES, type Visao } from "./cor";
+import { paresComAtencao } from "./comparacao";
 import { ESTRATEGIAS, fmt, semRepetidas, type Amostra } from "./geracao";
-
-// Faixas orientativas, sujeitas a calibração.
-const LIMITES = { critico: 5, atencao: 10 };
 
 function elemento(id: string): HTMLElement {
   const encontrado = document.getElementById(id);
@@ -33,12 +31,6 @@ function blocoCor(classe: string, hex: string) {
   return b;
 }
 
-function situacao(de: number) {
-  if (de < LIMITES.critico) return { nome: "critico", icone: "×" };
-  if (de < LIMITES.atencao) return { nome: "atencao", icone: "!" };
-  return { nome: "ok", icone: "✓" };
-}
-
 function amostra(c: Amostra, n: number, visao: Visao) {
   const item = el("div", "amostra");
   item.append(
@@ -54,59 +46,31 @@ function amostra(c: Amostra, n: number, visao: Visao) {
   return item;
 }
 
-// Menor ΔE da paleta na condição de visão selecionada.
-function resumoVisoes(hexes: string[], visao: Visao) {
-  const linha = el("div", "indicadores");
-  const { nome } = VISOES[visao];
-  const { menor } = avaliar(hexes, visao);
-  const s = situacao(menor.de);
-  const indicador = el("div", `indicador indicador--${s.nome}`);
-  const icone = el("span", "indicador__icone", s.icone);
-  icone.setAttribute("aria-hidden", "true");
-  const texto = el("div", "indicador__texto");
-  texto.append(
-    el("span", "indicador__valor", `ΔE ${fmtDE(menor.de)}`),
-    el("span", "indicador__rotulo", `${nome} · colors ${menor.j + 1} and ${menor.i + 1}`)
-  );
-  indicador.append(icone, texto);
-  linha.append(indicador);
-  return linha;
-}
-
-// Matriz de ΔE entre todos os pares (só a metade de baixo, que é simétrica).
-function matriz(hexes: string[], visao: Visao) {
-  const { matriz: m } = avaliar(hexes, visao);
-  const tabela = el("table", "matriz");
-  const cabeca = el("tr");
-  cabeca.append(el("th", "", "Color"));
-  for (let j = 0; j < hexes.length - 1; j++) {
-    const th = el("th");
-    const conteudo = el("div", "matriz__cabecalho");
-    conteudo.append(blocoCor("matriz__cor", simular(hexes[j], visao)), el("span", "", String(j + 1)));
-    th.append(conteudo);
-    cabeca.append(th);
+// Cada par aparece uma vez, com as amostras na condição de visão selecionada.
+function pares(hexes: string[], visao: Visao) {
+  const problemas = paresComAtencao(avaliar(hexes, visao).matriz);
+  if (problemas.length === 0) {
+    return el("p", "texto-suave", "No pairs below ΔE 10 in this vision mode.");
   }
-  const thead = el("thead");
-  thead.append(cabeca);
-  const tbody = el("tbody");
-  for (let i = 1; i < hexes.length; i++) {
-    const tr = el("tr");
-    const rotulo = el("th");
-    const conteudo = el("div", "matriz__linha");
-    conteudo.append(blocoCor("matriz__cor", simular(hexes[i], visao)), el("span", "", String(i + 1)));
-    rotulo.append(conteudo);
-    tr.append(rotulo);
-    for (let j = 0; j < hexes.length - 1; j++) {
-      const td = el("td");
-      if (j < i) td.append(el("span", `etiqueta etiqueta--${situacao(m[i][j]).nome}`, fmtDE(m[i][j])));
-      tr.append(td);
+  const lista = el("ul", "pares");
+  for (const { i, j, de } of problemas) {
+    const item = el("li", "par");
+    const cores = el("div", "par__cores");
+    for (const indice of [j, i]) {
+      const cor = el("div", "par__cor");
+      cor.append(
+        blocoCor("par__amostra", simular(hexes[indice], visao)),
+        el("span", "amostra__numero", `Color ${indice + 1}`),
+        el("span", "amostra__hex", hexes[indice])
+      );
+      cores.append(cor);
     }
-    tbody.append(tr);
+    const critico = de < 5;
+    item.append(cores, el("span", `etiqueta etiqueta--${critico ? "critico" : "atencao"}`,
+      `ΔE ${fmtDE(de)} · ${critico ? "Critical" : "Caution"}`));
+    lista.append(item);
   }
-  tabela.append(thead, tbody);
-  const rolagem = el("div", "matriz-rolagem");
-  rolagem.append(tabela);
-  return rolagem;
+  return lista;
 }
 
 let visaoSelecionada: Visao = "normal";
@@ -115,13 +79,18 @@ function desenhar() {
   const hex = entrada("cor-seletor").value;
   const visao = visaoSelecionada;
   const cor = hexParaHsl(hex);
-  elemento("cor-hsl").textContent =
-    `Color HSL: ${fmt(cor.h)}°, ${fmt(cor.s)}%, ${fmt(cor.l)}%`;
 
   for (const [nome, gerar] of Object.entries(ESTRATEGIAS)) {
     const { cores, resumo } = gerar(cor);
     const lista = semRepetidas(cores);
     const hexes = lista.map((c) => c.hex);
+    if (nome === "monocromatica") {
+      // Três posições distribuídas pela paleta, do escuro ao claro.
+      document.querySelectorAll<HTMLElement>(".marca span").forEach((faixa, indice) => {
+        const posicao = Math.round((lista.length - 1) * [0.2, 0.55, 0.9][indice]);
+        faixa.style.backgroundColor = simular(hexes[posicao], visao);
+      });
+    }
     elemento(`resumo-${nome}`).textContent = resumo;
     elemento(`quantidade-${nome}`).textContent =
       `${lista.length} ${lista.length === 1 ? "color" : "colors"}`;
@@ -131,10 +100,8 @@ function desenhar() {
       avaliacao.replaceChildren(el("p", "texto-suave", "Only one color: no pairs to compare."));
     } else {
       avaliacao.replaceChildren(
-        el("h3", "", "Perceived color difference (ΔE)"),
-        resumoVisoes(hexes, visao),
         el("p", "texto-suave", `Comparison: ${VISOES[visao].nome}.`),
-        matriz(hexes, visao)
+        pares(hexes, visao)
       );
     }
   }

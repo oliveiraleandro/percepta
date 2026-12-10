@@ -11,22 +11,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Palette generator</title>
+<title>Percepta — Color palette lab</title>
 <link rel="stylesheet" href="paletas.css">
 </head>
 <body>
 <div class="pagina">
 
-  <header class="cabecalho">
-    <h1>Palette generator</h1>
-    <p class="texto-suave">Choose a starting color to generate monochromatic, complementary, and sequential palettes.</p>
-  </header>
-
-  <section class="painel">
-    <h2>Starting color</h2>
-    <div class="linha">
+  <header class="painel cor-inicial">
+    <div class="cabecalho">
+      <h1>Percepta<span class="marca" aria-hidden="true"><span></span><span></span><span></span></span></h1>
+      <p class="cabecalho__categoria">Color Palette Lab</p>
+    </div>
+    <div class="linha cor-inicial__campos">
       <div class="campo">
-        <label class="campo__rotulo" for="cor-seletor">Color picker</label>
+        <div class="campo__cabecalho">
+          <label class="campo__rotulo" for="cor-seletor">Color picker</label>
+      <details class="info-paleta info-cor" name="palette-info">
+        <summary aria-label="About color vision"><span aria-hidden="true">i</span></summary>
+        <div class="info-paleta__conteudo">
+    <p class="texto-suave">Red-blind and green-blind are two types of red–green color vision deficiency. Blue-blind is a type of blue–yellow color vision deficiency. These names refer to the affected color-sensitive cells; each condition changes how several colors are distinguished. Simulations use the Machado (2009) model at maximum severity.</p>
+
+        </div>
+      </details>
+        </div>
         <input class="seletor-cor" id="cor-seletor" type="color" value="#3366cc">
       </div>
       <div class="campo">
@@ -34,20 +41,19 @@
         <input class="entrada" id="cor-hex" type="text" value="#3366CC" maxlength="7">
       </div>
     </div>
-    <p id="cor-hsl"></p>
-    <p class="texto-suave">Red-blind and green-blind are two types of red–green color vision deficiency. Blue-blind is a type of blue–yellow color vision deficiency. These names refer to the affected color-sensitive cells; each condition changes how several colors are distinguished.</p>
-    <p class="texto-suave">ΔE (CIEDE2000) estimates the perceived difference between two colors. This tool flags values below 5 as critical, 5 to below 10 as caution, and 10 or above as OK. These are guidelines, not guarantees of chart readability or accessibility. Simulations use the Machado (2009) model at maximum severity.</p>
-  </section>
+  </header>
 
-  <section class="painel">
+  <section class="painel painel-paleta">
     <div class="painel__titulo">
       <h2>Monochromatic</h2>
       <details class="info-paleta" name="palette-info">
         <summary aria-label="How the monochromatic palette is calculated"><span aria-hidden="true">i</span></summary>
         <p class="info-paleta__conteudo" id="resumo-monocromatica"></p>
       </details>
-      <span class="texto-suave" id="quantidade-monocromatica"></span>
+      <span class="texto-suave contagem" id="quantidade-monocromatica"></span>
     </div>
+    <div class="amostras" id="grade-monocromatica"></div>
+    <div class="faixa-comparacao">
     <fieldset class="comparacao">
       <legend class="campo__rotulo">Comparison mode</legend>
       <div class="opcoes">
@@ -56,21 +62,32 @@
         <label class="opcao"><input type="radio" name="visao-monocromatica" data-visao value="deuteranopia">Green-blind (deuteranopia)</label>
         <label class="opcao"><input type="radio" name="visao-monocromatica" data-visao value="tritanopia">Blue-blind (tritanopia)</label>
       </div>
-      <p class="texto-suave">Synced across all palettes. Updates swatches and ΔE comparisons.</p>
+      <p class="texto-suave">Synced across all palettes.</p>
     </fieldset>
-    <div class="amostras" id="grade-monocromatica"></div>
-    <div class="avaliacao" id="avaliacao-monocromatica"></div>
+    </div>
+    <div class="avaliacao">
+      <div class="painel__titulo">
+        <h3>Perceived color difference (ΔE)</h3>
+        <details class="info-paleta" name="palette-info">
+          <summary aria-label="About ΔE for the monochromatic palette"><span aria-hidden="true">i</span></summary>
+          <p class="info-paleta__conteudo">ΔE (CIEDE2000) estimates the perceived difference between two colors. Only pairs below 10 are shown: below 5 is critical (red), and 5 to below 10 needs attention (yellow). Pairs at 10 or above are hidden. Values are calculated for the selected vision mode, before display rounding. These thresholds are guidelines, not guarantees of chart readability or accessibility.</p>
+        </details>
+      </div>
+      <div class="avaliacao" id="avaliacao-monocromatica"></div>
+    </div>
   </section>
 
-  <section class="painel">
+  <section class="painel painel-paleta">
     <div class="painel__titulo">
       <h2>Complementary</h2>
       <details class="info-paleta" name="palette-info">
         <summary aria-label="How the complementary palette is calculated"><span aria-hidden="true">i</span></summary>
         <p class="info-paleta__conteudo" id="resumo-complementar"></p>
       </details>
-      <span class="texto-suave" id="quantidade-complementar"></span>
+      <span class="texto-suave contagem" id="quantidade-complementar"></span>
     </div>
+    <div class="amostras" id="grade-complementar"></div>
+    <div class="faixa-comparacao">
     <fieldset class="comparacao">
       <legend class="campo__rotulo">Comparison mode</legend>
       <div class="opcoes">
@@ -79,21 +96,32 @@
         <label class="opcao"><input type="radio" name="visao-complementar" data-visao value="deuteranopia">Green-blind (deuteranopia)</label>
         <label class="opcao"><input type="radio" name="visao-complementar" data-visao value="tritanopia">Blue-blind (tritanopia)</label>
       </div>
-      <p class="texto-suave">Synced across all palettes. Updates swatches and ΔE comparisons.</p>
+      <p class="texto-suave">Synced across all palettes.</p>
     </fieldset>
-    <div class="amostras" id="grade-complementar"></div>
-    <div class="avaliacao" id="avaliacao-complementar"></div>
+    </div>
+    <div class="avaliacao">
+      <div class="painel__titulo">
+        <h3>Perceived color difference (ΔE)</h3>
+        <details class="info-paleta" name="palette-info">
+          <summary aria-label="About ΔE for the complementary palette"><span aria-hidden="true">i</span></summary>
+          <p class="info-paleta__conteudo">ΔE (CIEDE2000) estimates the perceived difference between two colors. Only pairs below 10 are shown: below 5 is critical (red), and 5 to below 10 needs attention (yellow). Pairs at 10 or above are hidden. Values are calculated for the selected vision mode, before display rounding. These thresholds are guidelines, not guarantees of chart readability or accessibility.</p>
+        </details>
+      </div>
+      <div class="avaliacao" id="avaliacao-complementar"></div>
+    </div>
   </section>
 
-  <section class="painel">
+  <section class="painel painel-paleta">
     <div class="painel__titulo">
       <h2>Sequential</h2>
       <details class="info-paleta" name="palette-info">
         <summary aria-label="How the sequential palette is calculated"><span aria-hidden="true">i</span></summary>
         <p class="info-paleta__conteudo" id="resumo-sequencial"></p>
       </details>
-      <span class="texto-suave" id="quantidade-sequencial"></span>
+      <span class="texto-suave contagem" id="quantidade-sequencial"></span>
     </div>
+    <div class="amostras" id="grade-sequencial"></div>
+    <div class="faixa-comparacao">
     <fieldset class="comparacao">
       <legend class="campo__rotulo">Comparison mode</legend>
       <div class="opcoes">
@@ -102,10 +130,19 @@
         <label class="opcao"><input type="radio" name="visao-sequencial" data-visao value="deuteranopia">Green-blind (deuteranopia)</label>
         <label class="opcao"><input type="radio" name="visao-sequencial" data-visao value="tritanopia">Blue-blind (tritanopia)</label>
       </div>
-      <p class="texto-suave">Synced across all palettes. Updates swatches and ΔE comparisons.</p>
+      <p class="texto-suave">Synced across all palettes.</p>
     </fieldset>
-    <div class="amostras" id="grade-sequencial"></div>
-    <div class="avaliacao" id="avaliacao-sequencial"></div>
+    </div>
+    <div class="avaliacao">
+      <div class="painel__titulo">
+        <h3>Perceived color difference (ΔE)</h3>
+        <details class="info-paleta" name="palette-info">
+          <summary aria-label="About ΔE for the sequential palette"><span aria-hidden="true">i</span></summary>
+          <p class="info-paleta__conteudo">ΔE (CIEDE2000) estimates the perceived difference between two colors. Only pairs below 10 are shown: below 5 is critical (red), and 5 to below 10 needs attention (yellow). Pairs at 10 or above are hidden. Values are calculated for the selected vision mode, before display rounding. These thresholds are guidelines, not guarantees of chart readability or accessibility.</p>
+        </details>
+      </div>
+      <div class="avaliacao" id="avaliacao-sequencial"></div>
+    </div>
   </section>
 
 </div>

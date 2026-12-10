@@ -6,7 +6,7 @@
 
 Percepta is an experimental tool for creating chart palettes from a starting color. Compare colors using **ΔE (CIEDE2000)** and explore simulations of protanopia, deuteranopia, and tritanopia.
 
-The app uses HTML, CSS, and TypeScript. Bun serves the app during development and builds JavaScript for the browser. The interface is in English and displays “Palette generator”. Vision modes pair common and technical names: “Red-blind (protanopia)”, “Green-blind (deuteranopia)”, and “Blue-blind (tritanopia)”.
+The app uses HTML, CSS, and TypeScript. Bun serves the app during development and builds JavaScript for the browser. The interface is in English and displays “Percepta”. Vision modes pair common and technical names: “Red-blind (protanopia)”, “Green-blind (deuteranopia)”, and “Blue-blind (tritanopia)”.
 
 ## Getting started
 
@@ -45,8 +45,8 @@ For publication, serve the contents of `dist/` through any static hosting servic
 
 1. Choose a color with the picker or enter its HEX code, such as `#3366CC`.
 2. Explore the three palettes. Swatches show HEX and HSL values; the starting color is labeled “original”.
-3. Select a vision condition within any palette. All three selectors stay in sync and update the swatches, lowest ΔE, and matrices across all palettes.
-4. Check the lowest ΔE for the selected condition and the corresponding pairs to identify colors that may be difficult to distinguish.
+3. Select a vision condition within any palette. All three selectors stay in sync and update the swatches and pairs below ΔE 10 across all palettes.
+4. Compare the displayed pairs side by side: red for ΔE below 5 and yellow for 5 to below 10. Other pairs are hidden. The “i” control beside “Perceived color difference” explains the metric.
 
 Each palette contains **up to 12 colors**. Duplicate colors are removed after conversion to HEX. If only one color remains, there are no pairs to compare.
 
