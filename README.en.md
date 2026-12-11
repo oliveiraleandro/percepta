@@ -45,7 +45,7 @@ For publication, serve the contents of `dist/` through any static hosting servic
 
 1. Choose a color with the picker or enter its HEX code, such as `#3366CC`.
 2. Explore the three palettes. Swatches show HEX and HSL values; the starting color is labeled “original”.
-3. Select a vision condition within any palette. All three selectors stay in sync and update the swatches and pairs below ΔE 10 across all palettes.
+3. Select a vision condition in the sticky header. The global control updates the swatches and pairs below ΔE 10 across all palettes.
 4. Compare the displayed pairs side by side: red for ΔE below 5 and yellow for 5 to below 10. Other pairs are hidden. The “i” control beside “Perceived color difference” explains the metric.
 
 Each palette contains **up to 12 colors**. Duplicate colors are removed after conversion to HEX. If only one color remains, there are no pairs to compare.
@@ -66,9 +66,9 @@ The app uses CIEDE2000 and simulations based on the maximum-severity matrices of
 
 | ΔE | App indicator |
 | --- | --- |
-| Below 5 | × Critical |
-| 5 to below 10 | ! Caution |
-| 10 or above | ✓ OK |
+| Below 5 | Very similar |
+| 5 to below 10 | Similar |
+| 10 or above | Hidden |
 
 These thresholds are guidelines chosen for the tool and remain subject to calibration. **They are not universal CIEDE2000 rules and do not guarantee accessibility.** Evaluate colors in the actual chart, taking size, background, labels, and other ways of distinguishing series into account.
 

@@ -67,7 +67,7 @@ function pares(hexes: string[], visao: Visao) {
     }
     const critico = de < 5;
     item.append(cores, el("span", `etiqueta etiqueta--${critico ? "critico" : "atencao"}`,
-      `ΔE ${fmtDE(de)} · ${critico ? "Critical" : "Caution"}`));
+      `ΔE ${fmtDE(de)} · ${critico ? "Very similar" : "Similar"}`));
     lista.append(item);
   }
   return lista;
@@ -137,9 +137,35 @@ seletoresVisao.forEach((seletor) => {
 
 desenhar();
 
-// Fecha a explicação sem tirar o foco do controle de informação.
-document.querySelectorAll<HTMLDetailsElement>(".info-paleta").forEach((info) => {
-  info.addEventListener("keydown", (evento) => {
-    if (evento.key === "Escape") info.open = false;
-  });
+// Abertura explícita: o popover nativo cuida de clique fora, Escape e exclusividade.
+const informativos = document.querySelectorAll<HTMLElement>(".info-paleta");
+informativos.forEach((info) => {
+  const botao = info.querySelector<HTMLButtonElement>(".info-paleta__gatilho")!;
+  const conteudo = info.querySelector<HTMLElement>(".info-paleta__conteudo")!;
+  const titulo = botao.querySelector("span")!.textContent;
+  const posicionar = () => {
+    if (!conteudo.matches(":popover-open")) return;
+    const ancora = botao.getBoundingClientRect();
+    const margem = 12;
+    const espaco = 8;
+    const abaixo = window.innerHeight - ancora.bottom - espaco - margem;
+    const acima = ancora.top - espaco - margem;
+    conteudo.style.maxHeight = `${window.innerHeight - margem * 2}px`;
+    const altura = conteudo.getBoundingClientRect().height;
+    const usarAcima = altura > abaixo && acima > abaixo;
+    conteudo.style.maxHeight = `${Math.max(0, usarAcima ? acima : abaixo)}px`;
+    const caixa = conteudo.getBoundingClientRect();
+    conteudo.style.left = `${Math.max(margem, Math.min(ancora.left, window.innerWidth - caixa.width - margem))}px`;
+    conteudo.style.top = `${Math.max(margem, usarAcima ? ancora.top - espaco - caixa.height : ancora.bottom + espaco)}px`;
+  };
+  const sincronizar = () => {
+    const aberto = conteudo.matches(":popover-open");
+    botao.setAttribute("aria-expanded", String(aberto));
+    botao.setAttribute("aria-label", `${aberto ? "Close information" : "About"}: ${titulo}`);
+    posicionar();
+  };
+  conteudo.addEventListener("toggle", sincronizar);
+  window.addEventListener("resize", posicionar);
+  window.addEventListener("scroll", posicionar, { capture: true, passive: true });
+  sincronizar();
 });

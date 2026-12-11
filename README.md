@@ -45,7 +45,7 @@ Para publicar, sirva o conteúdo de `dist/` em uma hospedagem de arquivos estát
 
 1. Escolha uma cor no seletor ou informe seu código HEX, como `#3366CC`.
 2. Explore as três paletas. As amostras mostram valores HEX e HSL; a cor de partida recebe a etiqueta “original”.
-3. Selecione uma condição de visão dentro de qualquer paleta. Os três seletores ficam sincronizados e atualizam as amostras e os pares com ΔE abaixo de 10 em todas as paletas.
+3. Selecione uma condição de visão no cabeçalho fixo. O controle global atualiza as amostras e os pares com ΔE abaixo de 10 em todas as paletas.
 4. Compare os pares exibidos lado a lado: vermelho para ΔE abaixo de 5 e amarelo de 5 até menos de 10. Os demais pares ficam ocultos. A explicação está no botão “i” de “Perceived color difference”.
 
 Cada paleta contém **até 12 cores**. Cores repetidas após a conversão para HEX são removidas. Se restar apenas uma cor, não há pares para comparar.
@@ -66,9 +66,9 @@ O aplicativo usa CIEDE2000 e simulações baseadas nas matrizes de severidade m�
 
 | ΔE | Indicador no aplicativo |
 | --- | --- |
-| Menor que 5 | × Crítico |
-| De 5 até menos de 10 | ! Atenção |
-| 10 ou mais | ✓ OK |
+| Menor que 5 | Very similar |
+| De 5 até menos de 10 | Similar |
+| 10 ou mais | Oculto |
 
 Esses limites são critérios orientativos da ferramenta, sujeitos a calibração. **Não são regras universais do CIEDE2000 nem garantem acessibilidade.** Avalie as cores no gráfico real, considerando tamanho, fundo, rótulos e outras formas de distinguir as séries.
 
