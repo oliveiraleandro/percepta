@@ -41,6 +41,16 @@ Use the development server instead of opening the source HTML directly: the brow
 
 For publication, serve the contents of `dist/` through any static hosting service. Production files do not require Bun on the server. Commit `bun.lock` when dependencies change; use `bun install --frozen-lockfile` for reproducible installs in CI. Generated files and `node_modules/` are ignored by Git.
 
+## Publishing to GitHub Pages
+
+The [Deploy to GitHub Pages](.github/workflows/deploy.yml) workflow installs the Bun version defined in `package.json`, installs dependencies using the lockfile, runs tests and the build, and publishes only `dist/`.
+
+1. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** under **Source**.
+2. Push the workflow to the `main` branch. Each push to that branch starts a deployment; you can also use **Actions → Deploy to GitHub Pages → Run workflow** on the `main` branch.
+3. Wait for the `build` and `deploy` jobs to finish. The published URL appears in the run's `github-pages` environment.
+
+Default URL after the first deployment: [oliveiraleandro.github.io/percepta/](https://oliveiraleandro.github.io/percepta/). There is no need to commit `dist/` or configure a personal token: the workflow uses GitHub Actions permissions.
+
 ## How to use it
 
 1. Choose a color with the picker or enter its HEX code, such as `#3366CC`.
