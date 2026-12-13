@@ -18,15 +18,24 @@ export function marca(monocromatica: Amostra[], visao: Visao) {
 }
 
 // O HTML só interpola números, rótulos fixos e HEX gerados pela paleta.
+function controleCor(numero: number, hex: string, original = false) {
+  const indicacao = original ? '<span class="amostra__original"> (original)</span>' : "";
+  return `<input class="acao-cor" type="color" data-indice="${numero - 1}" value="${hex}" aria-label="Edit Color ${numero} (${hex})"><span class="amostra__rotulo"><span class="amostra__numero">Color ${numero}${indicacao}</span><span class="amostra__hex">${hex}</span></span>`;
+}
+
 export function amostras(lista: Amostra[], exibidas: string[]) {
-  return lista
-    .map((c, i) => {
-      const original = c.original
-        ? '<span class="etiqueta etiqueta--original">original</span>'
-        : "";
-      return `<div class="amostra"><div class="amostra__cor" style="background:${exibidas[i]}"></div><p class="amostra__numero">Color ${i + 1}</p><p class="amostra__hex">${c.hex}</p>${original}</div>`;
-    })
-    .join("");
+  const colunas: string[] = [];
+  for (let i = 0; i < lista.length; i += 2) {
+    const faixas = lista.slice(i, i + 2).map((c, j) => {
+      const numero = i + j + 1;
+      const cor = exibidas[i + j];
+      const rotulo = `Color ${numero}`;
+      const marcador = c.original ? " data-original" : "";
+      return `<div class="amostra"${marcador} title="${rotulo}${c.original ? " (original)" : ""}" style="background:${cor}">${controleCor(numero, c.hex, c.original)}</div>`;
+    });
+    colunas.push(`<div class="coluna-cores" style="--indice:${i / 2}">${faixas.join("")}</div>`);
+  }
+  return colunas.join("");
 }
 
 export function comparar(hexes: string[], visao: Visao) {
@@ -47,7 +56,7 @@ export function pares(
   if (!problemas.length)
     return '<p class="texto-suave">No pairs below ΔE 10 in this vision mode.</p>';
   const cor = (i: number) =>
-    `<div class="par__cor"><div class="par__amostra" style="background:${simular(hexes[i], visao)}"></div><span class="amostra__numero">Color ${i + 1}</span><span class="amostra__hex">${hexes[i]}</span></div>`;
+    `<div class="par__cor" style="background:${simular(hexes[i], visao)}">${controleCor(i + 1, hexes[i])}</div>`;
   const itens = problemas.map(({ i, j, de }) => {
     const critico = de < 5;
     return `<li class="par"><div class="par__cores">${cor(j)}${cor(i)}</div><span class="etiqueta etiqueta--${critico ? "critico" : "atencao"}">ΔE ${fmtDE.format(de)} :: ${critico ? "Very similar" : "Similar"}</span></li>`;

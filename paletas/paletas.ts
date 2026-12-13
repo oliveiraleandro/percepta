@@ -27,7 +27,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, text
 const modos = Object.keys(VISOES) as Visao[];
 
 function limitarPares(painel: HTMLElement) {
-  const botao = painel.querySelector("button");
+  const botao = painel.querySelector<HTMLButtonElement>(".alternar-pares");
   if (!botao) return;
 
   const limite = 2 * Number(getComputedStyle(painel).getPropertyValue("--colunas-pares"));
@@ -63,7 +63,8 @@ function atualizarAvaliacao(painel: HTMLElement, hexes: string[], visao: Visao) 
     }
     const botao = el("button", "alternar-pares");
     botao.type = "button";
-    botao.setAttribute("aria-expanded", "false");
+    const expandido = painel.querySelector('.alternar-pares[aria-expanded="true"]');
+    botao.setAttribute("aria-expanded", String(!!expandido));
     botao.addEventListener("click", () => {
       botao.setAttribute("aria-expanded", String(botao.getAttribute("aria-expanded") !== "true"));
       limitarPares(painel);
@@ -85,17 +86,36 @@ function atualizarAvaliacao(painel: HTMLElement, hexes: string[], visao: Visao) 
 }
 
 let visaoSelecionada: Visao = "normal";
+let corBase = "";
+const edicoes = new Map<string, Map<number, string>>();
 
-function desenhar(inicial = false) {
+function desenhar(inicial = false, apenas?: string) {
   const hex = entrada("cor-seletor").value;
   const visao = visaoSelecionada;
   const cor = hexParaHsl(hex);
+  if (hex !== corBase) {
+    edicoes.clear();
+    corBase = hex;
+  }
 
   for (const [nome, gerar] of Object.entries(ESTRATEGIAS)) {
+    if (apenas && nome !== apenas) continue;
     const { cores, resumo } = gerar(cor);
     const lista = semRepetidas(cores);
-    const hexes = lista.map((c) => c.hex);
+    // A marca usa a paleta gerada. Edições locais não alteram a Starting color.
     if (nome === "monocromatica") elemento("marca").innerHTML = marca(lista, visao);
+    // Aplicar depois da deduplicação mantém os índices até quando duas cores coincidem.
+    const alteracoes = edicoes.get(nome);
+    for (const [indice, valor] of alteracoes ?? []) {
+      const amostra = lista[indice];
+      if (amostra.hex === valor) {
+        alteracoes?.delete(indice);
+        continue;
+      }
+      lista[indice] = { ...hexParaHsl(valor), hex: valor, original: false };
+    }
+    if (alteracoes?.size === 0) edicoes.delete(nome);
+    const hexes = lista.map((c) => c.hex);
     elemento(`resumo-${nome}`).textContent = resumo;
     const grade = elemento(`grade-${nome}`);
     if (!inicial || !grade.childElementCount || hex !== entrada("cor-seletor").defaultValue) {
@@ -106,7 +126,22 @@ function desenhar(inicial = false) {
     elemento(`modo-${nome}`).textContent = hexes.length > 1 ? `Comparison: ${VISOES[visao].nome}.` : "";
     atualizarAvaliacao(elemento(`avaliacao-${nome}`), hexes, visao);
   }
+  reset.disabled = edicoes.size === 0;
 }
+
+// O seletor nativo cobre apenas a cor. A etiqueta fica acima dele e permite selecionar o texto.
+document.querySelectorAll<HTMLElement>(".painel-paleta").forEach((painel) => {
+  const nome = painel.querySelector(".amostras")!.id.slice("grade-".length);
+  painel.addEventListener("change", (evento) => {
+    const alvo = evento.target;
+    if (!(alvo instanceof HTMLInputElement) || !alvo.matches(".acao-cor")) return;
+    const indice = Number(alvo.dataset.indice);
+    const alteracoes = edicoes.get(nome) ?? new Map<number, string>();
+    alteracoes.set(indice, alvo.value.toUpperCase());
+    edicoes.set(nome, alteracoes);
+    desenhar(false, nome);
+  });
+});
 
 const tema = elemento("tema");
 tema.addEventListener("click", () => {
@@ -115,6 +150,13 @@ tema.addEventListener("click", () => {
 
 const seletor = entrada("cor-seletor");
 const campo = entrada("cor-hex");
+
+const reset = document.querySelector<HTMLButtonElement>("#reset-paletas")!;
+reset.addEventListener("click", () => {
+  edicoes.clear();
+  campo.value = seletor.value.toUpperCase();
+  desenhar();
+});
 
 seletor.addEventListener("input", () => {
   campo.value = seletor.value.toUpperCase();

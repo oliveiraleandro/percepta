@@ -59,7 +59,7 @@
         <div class="campo__cabecalho">
 
       <div class="info-paleta info-cor">
-        <button class="info-paleta__gatilho campo__rotulo" type="button" popovertarget="informativo-1"><span id="rotulo-cor">Color picker</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button>
+        <button class="info-paleta__gatilho campo__rotulo" type="button" popovertarget="informativo-1"><span id="rotulo-cor">Starting color</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button>
         <div class="info-paleta__conteudo" popover="auto" id="informativo-1">
     <p class="texto-suave">Red-blind and green-blind are two types of red–green color vision deficiency. Blue-blind is a type of blue–yellow color vision deficiency. These names refer to the affected color-sensitive cells; each condition changes how several colors are distinguished. Simulations use the Machado (2009) model at maximum severity.</p>
 
@@ -67,6 +67,7 @@
       </div>
         </div>
         <input class="seletor-cor" id="cor-seletor" aria-labelledby="rotulo-cor" type="color" value="#263ded">
+        <button type="button" id="reset-paletas" title="Reset palettes to the starting color" aria-label="Reset palettes" disabled></button>
       </div>
       <div class="campo">
         <label class="campo__rotulo" for="cor-hex">HEX</label>
@@ -77,10 +78,10 @@
     <div class="comparacao">
       <span class="campo__rotulo" id="comparacao-rotulo">Comparison mode</span>
       <div class="opcoes" role="radiogroup" aria-labelledby="comparacao-rotulo">
-        <label class="opcao"><input type="radio" name="visao" data-visao value="normal" checked>Typical color vision</label>
-        <label class="opcao"><input type="radio" name="visao" data-visao value="protanopia">Red-blind (protanopia)</label>
-        <label class="opcao"><input type="radio" name="visao" data-visao value="deuteranopia">Green-blind (deuteranopia)</label>
-        <label class="opcao"><input type="radio" name="visao" data-visao value="tritanopia">Blue-blind (tritanopia)</label>
+        <label class="opcao" data-rotulo="Typical color vision"><input type="radio" name="visao" data-visao value="normal" checked><span>Typical color vision</span></label>
+        <label class="opcao" data-rotulo="Red-blind (protanopia)"><input type="radio" name="visao" data-visao value="protanopia"><span>Red-blind (protanopia)</span></label>
+        <label class="opcao" data-rotulo="Green-blind (deuteranopia)"><input type="radio" name="visao" data-visao value="deuteranopia"><span>Green-blind (deuteranopia)</span></label>
+        <label class="opcao" data-rotulo="Blue-blind (tritanopia)"><input type="radio" name="visao" data-visao value="tritanopia"><span>Blue-blind (tritanopia)</span></label>
       </div>
       <button type="button" id="tema" class="tema" role="switch" aria-checked="false">
         Dark mode <span aria-hidden="true"></span>
