@@ -4,7 +4,7 @@
 
 [Português](README.md) · English
 
-Percepta is an experimental tool for creating chart palettes from a starting color. Compare colors using **ΔE (CIEDE2000)** and explore simulations of protanopia, deuteranopia, and tritanopia.
+Percepta generates chart palettes from a single color. Compare colors using **ΔE (CIEDE2000)** and explore simulations of protanopia, deuteranopia, and tritanopia.
 
 The app uses HTML, CSS, and TypeScript. Bun serves the app during development and builds JavaScript for the browser. The interface is in English and displays “Percepta”. Vision modes pair common and technical names: “Red-blind (protanopia)”, “Green-blind (deuteranopia)”, and “Blue-blind (tritanopia)”.
 
@@ -82,7 +82,7 @@ The app uses CIEDE2000 and simulations based on the maximum-severity matrices of
 
 These thresholds are guidelines chosen for the tool and remain subject to calibration. **They are not universal CIEDE2000 rules and do not guarantee accessibility.** Evaluate colors in the actual chart, taking size, background, labels, and other ways of distinguishing series into account.
 
-This project is a proof of concept: it does not automatically correct similar color pairs, and neither calculation accuracy nor interface accessibility has been exhaustively validated.
+Percepta does not automatically correct similar color pairs. Calculation accuracy and interface accessibility have not been exhaustively validated.
 
 ## Repository structure
 

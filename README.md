@@ -4,7 +4,7 @@
 
 Português · [English](README.en.md)
 
-Percepta é uma ferramenta experimental para criar paletas destinadas a gráficos a partir de uma cor. Compare as cores usando **ΔE (CIEDE2000)** e explore simulações de protanopia, deuteranopia e tritanopia.
+O Percepta gera paletas para gráficos a partir de uma cor. Compare as cores usando **ΔE (CIEDE2000)** e explore simulações de protanopia, deuteranopia e tritanopia.
 
 O aplicativo usa HTML, CSS e TypeScript. O Bun serve o projeto durante o desenvolvimento e gera o JavaScript para o navegador. A interface está em inglês e exibe “Percepta”. Os modos de visão combinam nomes comuns e técnicos: “Red-blind (protanopia)”, “Green-blind (deuteranopia)” e “Blue-blind (tritanopia)”.
 
@@ -82,7 +82,7 @@ O aplicativo usa CIEDE2000 e simulações baseadas nas matrizes de severidade m�
 
 Esses limites são critérios orientativos da ferramenta, sujeitos a calibração. **Não são regras universais do CIEDE2000 nem garantem acessibilidade.** Avalie as cores no gráfico real, considerando tamanho, fundo, rótulos e outras formas de distinguir as séries.
 
-O projeto é uma prova de conceito: não corrige automaticamente pares próximos e não possui validação exaustiva da precisão dos cálculos ou da acessibilidade da interface.
+O Percepta não corrige automaticamente pares de cores semelhantes. A precisão dos cálculos e a acessibilidade da interface ainda não foram validadas de forma exaustiva.
 
 ## Estrutura do repositório
 
