@@ -92,6 +92,8 @@ p {
     margin: 0;
 }
 h1 {
+    /* Compensa o espaço à esquerda do P da marca. */
+    margin-inline-start: -2px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -268,7 +270,7 @@ h3 {
 
 /* Os modos ocupam a mesma célula. O mais alto define a altura em cada largura. */
 .resultados {
-    --colunas-pares: 4;
+    --colunas-pares: 5;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -461,7 +463,7 @@ h3 {
 
 .visualizacao {
     display: grid;
-    grid-template-columns: 6fr 5fr;
+    grid-template-columns: 1fr;
     gap: 32px;
 }
 
@@ -819,23 +821,34 @@ h3 {
     }
 }
 @media (width > 1000px) {
+    .cor-inicial {
+        padding-inline: 24px;
+    }
+    /* Cada duas amostras ocupam a largura de um par na avaliação. */
     .visualizacao {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
         align-items: start;
     }
+    .amostras {
+        grid-column: span 3;
+        gap: 16px;
+    }
     .graficos {
+        grid-column: span 2;
+        align-self: stretch;
+        align-content: space-between;
+        justify-items: center;
         row-gap: 28px;
     }
     .graficos svg {
-        aspect-ratio: 1.35;
-        max-height: 164px;
+        max-width: 168px;
         padding: 0;
     }
 }
 @media (max-width: 1000px) {
-    .visualizacao {
-        grid-template-columns: 1fr;
-    }
     .graficos {
+        order: -1;
         grid-template-columns: repeat(4, 1fr);
     }
     .resultados {
@@ -879,6 +892,9 @@ h3 {
     .painel-paleta {
         --recuo: 16px;
     }
+    .graficos svg {
+        padding: 0;
+    }
     .amostras {
         flex-wrap: wrap;
         gap: 16px 12px;
@@ -910,9 +926,11 @@ h3 {
     }
     .cor-inicial__campos .campo:last-child {
         flex: 1;
+        min-width: 0;
     }
     .cor-inicial .entrada {
-        width: 88px;
+        width: 100%;
+        min-width: 0;
     }
     .cor-inicial .campo__rotulo {
         font-size: 10px;
@@ -928,7 +946,6 @@ h3 {
         width: 36px;
     }
     .cor-inicial .entrada {
-        width: 76px;
         padding-inline: 5px;
     }
 }
