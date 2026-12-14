@@ -75,6 +75,13 @@
     gap: 10px;
 }
 
+.recomendacoes {
+    margin-top: 4px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .painel-paleta > .visualizacao {
     margin-bottom: 22px;
 }

@@ -24,7 +24,7 @@ export function monocromatica(cor: HSL): Paleta {
   }
   return {
     cores,
-    resumo: `Starting lightness: ${fmt(cor.l)}%. ${claras} lighter and ${escuras} darker shades, with ${fmt(passo)} percentage-point steps in HSL lightness.`,
+    resumo: `Monochromatic colors share a hue and vary in lightness. Starting lightness: ${fmt(cor.l)}%. ${claras} lighter and ${escuras} darker shades, with ${fmt(passo)} percentage-point steps in HSL lightness.`,
   };
 }
 
@@ -46,7 +46,7 @@ export function complementar(cor: HSL): Paleta {
   }
   return {
     cores,
-    resumo: `Complementary hue: ${fmt(comp.h)}°. Blend from 0% to 100% in ${fmt(100 / (QUANTIDADE - 1))}% steps.`,
+    resumo: `Complementary colors sit opposite each other on the color wheel. This range moves from your starting hue to its complement (${fmt(comp.h)}°) in ${fmt(180 / (QUANTIDADE - 1))}° steps.`,
   };
 }
 
@@ -57,7 +57,7 @@ export function sequencial(cor: HSL): Paleta {
   for (let k = 0; k < QUANTIDADE; k++) {
     cores.push({ h: girar(cor.h + k * passo), s: cor.s, l: cor.l, original: k === 0 });
   }
-  return { cores, resumo: `Hue steps of ${fmt(passo)}°, keeping saturation and lightness constant.` };
+  return { cores, resumo: `Sequence of colors that goes around the color wheel. Each step shifts the hue by ${fmt(passo)}° while keeping saturation and lightness constant. The colors do not indicate a ranking.` };
 }
 
 export const ESTRATEGIAS = { monocromatica, complementar, sequencial };

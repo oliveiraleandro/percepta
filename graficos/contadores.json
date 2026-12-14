@@ -11,6 +11,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Destacar um total ou uma medida pontual.",
+    "usoPrincipalEn": "Highlight a single value or total.",
     "limitacao": "Um número isolado não mostra se o resultado melhorou ou atingiu a meta.",
     "limitacaoEn": "Avoid it when readers need a benchmark. A single number cannot show whether performance improved or met a goal.",
     "imagem": {
@@ -39,6 +40,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar a diferença entre o resultado atual e uma referência.",
+    "usoPrincipalEn": "Show how the current result differs from a reference value.",
     "limitacao": "Períodos não equivalentes distorcem a comparação. Com base zero, a variação percentual é indefinida.",
     "limitacaoEn": "Avoid comparing periods of different lengths. A percentage change is undefined when the starting value is zero.",
     "imagem": {
@@ -67,6 +69,7 @@
     "eixoX": "Tempo",
     "eixoY": "Valor",
     "usoPrincipal": "Mostrar o valor mais recente e sua trajetória em uma minilinha.",
+    "usoPrincipalEn": "Pair the latest value with a small line chart showing its recent trend.",
     "limitacao": "A linha compacta dificulta a leitura de valores exatos ou de pequenas oscilações.",
     "limitacaoEn": "Avoid it when readers need exact historical values. A compact trend line can hide small changes.",
     "imagem": {
@@ -95,6 +98,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar quanto da meta já foi alcançado.",
+    "usoPrincipalEn": "Show how much of a target has been reached.",
     "limitacao": "Evite metas indefinidas ou iguais a zero. Uma barra limitada a 100% pode esconder o excedente.",
     "limitacaoEn": "Avoid it when the target is missing or zero. A bar capped at 100% can also hide how far a result exceeded its goal.",
     "imagem": {

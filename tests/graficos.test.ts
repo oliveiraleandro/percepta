@@ -1,10 +1,11 @@
 import { expect, test } from "bun:test";
-import { catalogo, grafico, graficos, padrao } from "../paletas/graficos";
+import { catalogo, grafico, graficos, recomendacoes } from "../paletas/graficos";
+import { prerender } from "../paletas/prerender";
 import { exemplos } from "../paletas/exemplos";
 import { filtrar } from "../paletas/seletor-graficos";
 
 test("cada tipo do catálogo produz um desenho distinto, inclusive com uma só cor", () => {
-  expect(new Set(catalogo.map(tipo => tipo.id)).size).toBe(36);
+  expect(new Set(catalogo.map(tipo => tipo.id)).size).toBe(37);
   const desenhos = catalogo.map(({ id, nomeEn }) => {
     const svg = grafico(id, ["#336699"]);
     expect(svg).toContain(`aria-label="${nomeEn}"`);
@@ -16,20 +17,21 @@ test("cada tipo do catálogo produz um desenho distinto, inclusive com uma só c
 });
 
 test("a troca afeta apenas a posição escolhida e usa as cores de cada paleta", () => {
-  const ids = [...padrao];
-  ids[2] = "bump";
-  for (const cor of ["#263DED", "#DAB321", "#808080"]) {
-    expect(graficos([cor], ids)).toBe(
-      graficos([cor]).replace("Change chart 3: Heatmap", "Change chart 3: Bump chart")
-        .replace(grafico("mapa-de-calor", [cor]), grafico("bump", [cor]))
-    );
+  for (const nome of ["monocromatica", "complementar", "sequencial"]) {
+    const { ids } = recomendacoes(nome);
+    const alterados = [...ids];
+    alterados[2] = "violino";
+    for (const cor of ["#263DED", "#DAB321", "#808080"]) {
+      const botoes = graficos([cor], alterados).split("</button>");
+      ids.forEach((id, i) => expect(botoes[i]).toContain(grafico(i === 2 ? "violino" : id, [cor])));
+    }
+    expect(ids[2]).not.toBe("violino");
   }
-  expect(padrao).toEqual(["rosca", "histograma", "mapa-de-calor", "area-empilhada"]);
 });
 
 test("o propósito e a quantidade de variáveis filtram em conjunto", () => {
-  expect(filtrar("", "")).toHaveLength(36);
-  expect(filtrar("Geography", "2")).toHaveLength(3);
+  expect(filtrar("", "")).toHaveLength(37);
+  expect(filtrar("Geography", "2")).toHaveLength(4);
   expect(filtrar("Geography", "1")).toHaveLength(0);
   expect(filtrar("", "1")).toHaveLength(5);
   expect(filtrar("Indicator", "1").map(t => t.id)).toEqual(["medidor", "big-number"]);
@@ -38,12 +40,48 @@ test("o propósito e a quantidade de variáveis filtram em conjunto", () => {
   ]);
 });
 
-test("todos os exemplos têm arquivo, crédito, licença e limitação em inglês", async () => {
-  for (const { imagem, limitacaoEn } of catalogo) {
+test("todos os exemplos têm arquivo, crédito, licença, propósito e limitação em inglês", async () => {
+  for (const { imagem, usoPrincipalEn, limitacaoEn } of catalogo) {
     expect(await Bun.file(exemplos[imagem.arquivo]).exists()).toBe(true);
     expect(imagem.fonte).toStartWith("https://");
     expect(imagem.urlLicenca).toStartWith("https://");
     expect(imagem.autor).toBeTruthy();
+    expect(usoPrincipalEn.trim()).toBeTruthy();
     expect(limitacaoEn).toBeTruthy();
   }
+});
+
+test("Grid Map e Hex Map usam geometrias, fontes e orientações distintas", () => {
+  const mapas = filtrar("Geography", "2");
+  const grade = mapas.find(t => t.nomeEn === "Grid Map")!;
+  const hex = mapas.find(t => t.nomeEn === "Hex Map")!;
+  expect(grafico(grade.id, ["#336699"])).toContain("<rect ");
+  expect(grafico(hex.id, ["#336699"])).toContain("<path ");
+  expect(grade.imagem.arquivo).not.toBe(hex.imagem.arquivo);
+  expect(grade.imagem.fonte).not.toBe(hex.imagem.fonte);
+  expect(grade.limitacaoEn).not.toBe(hex.limitacaoEn);
+});
+
+test("cada paleta inicia com os quatro gráficos indicados na legenda, na mesma ordem", async () => {
+  const html = prerender(await Bun.file(new URL("../paletas/index.html", import.meta.url)).text());
+  const paineis = [...html.matchAll(/<section class="painel painel-paleta">([\s\S]*?)<\/section>/g)];
+  expect(paineis).toHaveLength(3);
+  for (const [, painel] of paineis) {
+    const legenda = painel.match(/<\/h2>[\s\S]*?<p class="recomendacoes"[^>]*>Recommended charts: ([^<]+)<\/p>/);
+    const nomes = [...painel.matchAll(/aria-label="Change chart \d+: ([^"]+)"/g)].map(m => m[1]);
+    expect(nomes).toHaveLength(4);
+    expect(new Set(nomes).size).toBe(4);
+    expect(nomes).toEqual(legenda![1].split(", "));
+    for (const nome of nomes) expect(catalogo.some(tipo => tipo.nomeEn === nome)).toBe(true);
+  }
+});
+
+test("os mapas compartilham as regiões e a cascata identifica os dois totais com a mesma cor", () => {
+  const cores = Array.from({ length: 12 }, (_, i) => `hsl(${i * 30} 75% 50%)`);
+  const preenchimentos = (id: string) =>
+    [...grafico(id, cores).matchAll(/fill="([^"]+)"/g)].map(m => m[1]);
+  expect(preenchimentos("cartograma")).toEqual(preenchimentos("mapa-coropletico"));
+  const cascata = preenchimentos("cascata");
+  expect(cascata).toHaveLength(6);
+  expect(cascata[0]).toBe(cascata[5]);
 });

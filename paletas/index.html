@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="paletas.css">
+<link rel="stylesheet" href="exportacao.css">
 <link rel="stylesheet" href="seletor-graficos.css">
 </head>
 <body>
@@ -75,6 +76,12 @@
         <input class="entrada" id="cor-hex" type="text" value="#263DED" maxlength="7">
       </div>
     </div>
+    <button type="button" id="exportar" title="Export palettes" aria-haspopup="dialog" aria-controls="exportacao" aria-label="Export palettes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path id="icone-download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+      </svg>
+      <span>Export palettes</span>
+    </button>
     <div class="faixa-comparacao">
     <div class="comparacao">
       <span class="campo__rotulo" id="comparacao-rotulo">Comparison mode</span>
@@ -98,6 +105,7 @@
       <div class="info-paleta">
         <h2><span class="indice-secao" aria-hidden="true">01 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-monocromatica"><span>Monochromatic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-monocromatica"></p>
+        <p class="recomendacoes" id="recomendacoes-monocromatica"></p>
       </div>
     </div>
     <div class="visualizacao">
@@ -130,8 +138,9 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><span class="indice-secao" aria-hidden="true">02 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><span class="indice-secao" aria-hidden="true">02 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary Range</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-complementar"></p>
+        <p class="recomendacoes" id="recomendacoes-complementar"></p>
       </div>
     </div>
     <div class="visualizacao">
@@ -164,8 +173,9 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><span class="indice-secao" aria-hidden="true">03 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Sequential</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><span class="indice-secao" aria-hidden="true">03 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Color Wheel</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-sequencial"></p>
+        <p class="recomendacoes" id="recomendacoes-sequencial"></p>
       </div>
     </div>
     <div class="visualizacao">
@@ -197,6 +207,27 @@
 
   </main>
 </div>
+<dialog id="exportacao" aria-labelledby="titulo-exportacao">
+  <header>
+    <h2 id="titulo-exportacao">Export palettes</h2>
+    <button type="button" id="fechar-exportacao" aria-label="Close" autofocus>×</button>
+  </header>
+  <div class="exportacao__corpo">
+    <section>
+      <h3>Palettes</h3>
+      <div id="previa-paletas"></div>
+      <div id="opcao-simulacao" hidden>
+        <label><input type="checkbox" id="usar-simulacao"> Use simulated colors</label>
+        <p id="visao-exportacao"></p>
+      </div>
+    </section>
+    <section>
+      <h3>Download</h3>
+      <div id="formatos"></div>
+      <p role="alert" id="erro-exportacao"></p>
+    </section>
+  </div>
+</dialog>
 <dialog id="seletor-graficos" aria-labelledby="titulo-graficos" aria-describedby="escopo-grafico">
   <header>
     <div>
@@ -208,7 +239,7 @@
   <div class="filtros-graficos">
     <div id="categoria-graficos" class="opcoes" role="radiogroup" aria-label="Purpose"></div>
     <select id="variaveis-graficos" aria-label="Variables">
-      <option value="">All variables</option>
+      <option value="">Any variable count</option>
       <option value="1">1 variable</option>
       <option value="2">2 variables</option>
       <option value="3">3 variables</option>
@@ -230,6 +261,8 @@
           <span id="autor-grafico"></span>
         </figcaption>
       </figure>
+      <h4>When to use</h4>
+      <p id="uso-grafico"></p>
       <h4>When to avoid</h4>
       <p id="limitacao-grafico"></p>
     </div>

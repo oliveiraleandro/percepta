@@ -62,11 +62,19 @@ Cada paleta contém **até 12 cores**. Cores repetidas após a conversão para H
 
 | Paleta | Como é gerada |
 | --- | --- |
-| Monocromática | Mantém matiz e saturação e varia a luminosidade HSL. |
-| Complementar | Percorre o matiz da cor original até seu complementar, mantendo saturação e luminosidade HSL. |
-| Sequencial | Percorre o círculo cromático em passos de 30°, mantendo saturação e luminosidade HSL. |
+| Monochromatic | Mantém matiz e saturação e varia a luminosidade HSL. |
+| Complementary Range | Percorre o matiz da cor original até seu complementar, mantendo saturação e luminosidade HSL. |
+| Color Wheel | Percorre o círculo cromático em passos de 30°, mantendo saturação e luminosidade HSL. |
 
-“Sequential” é o nome usado na interface para uma sequência de matizes. Não significa uma progressão perceptiva adequada para representar valores ordenados.
+A paleta Color Wheel (anteriormente “Sequential”) percorre matizes sem indicar uma ordem de grandeza.
+
+## Exportar paletas
+
+Abra **Export palettes** no cabeçalho e clique em um formato para baixar as três paletas juntas. CSS, JSON e CSV preservam a ordem das amostras. SVG e PNG incluem os blocos de cor e seus códigos HEX.
+
+Para **Power BI**, descompacte o ZIP e importe o JSON da paleta desejada como tema de relatório. O download JSON separado contém as três paletas no formato do Percepta.
+
+Com uma simulação ativa, a prévia e os arquivos usam as cores de fundo das amostras. Desmarque **Use simulated colors** para usar os códigos HEX dos rótulos, incluindo as edições manuais. Essa escolha vale apenas enquanto o diálogo estiver aberto.
 
 ## Entenda os resultados
 

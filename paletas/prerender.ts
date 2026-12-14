@@ -1,6 +1,6 @@
 import { hexParaHsl, VISOES, type Visao } from "./cor";
 import { ESTRATEGIAS, semRepetidas } from "./geracao";
-import { graficos } from "./graficos";
+import { graficos, recomendacoes } from "./graficos";
 import { amostras, comparar, marca, pares } from "./render";
 
 export function prerender(html: string) {
@@ -19,7 +19,9 @@ export function prerender(html: string) {
     if (nome === "monocromatica") preencher("marca", marca(lista, "normal"));
     preencher(`resumo-${nome}`, Bun.escapeHTML(resumo));
     preencher(`grade-${nome}`, amostras(lista, hexes));
-    preencher(`graficos-${nome}`, graficos(hexes));
+    const { ids, legenda } = recomendacoes(nome);
+    preencher(`recomendacoes-${nome}`, Bun.escapeHTML(legenda));
+    preencher(`graficos-${nome}`, graficos(hexes, ids));
     if (hexes.length < 2) {
       preencher(`avaliacao-${nome}`, '<p class="texto-suave">Only one color: no pairs to compare.</p>');
       continue;
@@ -45,6 +47,7 @@ if (import.meta.main) {
   for (const fonte of ["bricolage-grotesque", "ibm-plex-mono"]) {
     await Bun.write(`dist/${fonte}-OFL.txt`, Bun.file(`paletas/fontes/${fonte}-OFL.txt`));
   }
+  await Bun.write("dist/licencas/fflate.txt", Bun.file("node_modules/fflate/LICENSE"));
   await Bun.write("dist/percepta.png", Bun.file("paletas/percepta.png"));
   for (const nome of new Bun.Glob("*.txt").scanSync("graficos/licencas")) {
     await Bun.write(`dist/licencas/${nome}`, Bun.file(`graficos/licencas/${nome}`));

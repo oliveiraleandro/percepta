@@ -63,10 +63,18 @@ Each palette contains **up to 12 colors**. Duplicate colors are removed after co
 | Palette | How it is generated |
 | --- | --- |
 | Monochromatic | Keeps hue and saturation constant while varying HSL lightness. |
-| Complementary | Moves through hues from the starting color to its complement, keeping HSL saturation and lightness constant. |
-| Sequential | Moves around the color wheel in 30° steps, keeping HSL saturation and lightness constant. |
+| Complementary Range | Moves through hues from the starting color to its complement, keeping HSL saturation and lightness constant. |
+| Color Wheel | Moves around the color wheel in 30° steps, keeping HSL saturation and lightness constant. |
 
-“Sequential” is the interface label for a sequence of hues. It does not imply a perceptual progression suitable for representing ordered values.
+Color Wheel (formerly “Sequential”) cycles through hues without implying a ranking.
+
+## Export palettes
+
+Open **Export palettes** in the header and click a format to download all three palettes together. CSS, JSON and CSV preserve swatch order. SVG and PNG include the color blocks and their HEX codes.
+
+For **Power BI**, unzip the download and import the JSON file for your chosen palette as a report theme. The separate JSON download contains all three palettes in Percepta’s format.
+
+When a simulation is active, the preview and files use the swatch background colors. Uncheck **Use simulated colors** to export the HEX labels, including manual edits. This choice lasts until you close the dialog.
 
 ## Understanding the results
 

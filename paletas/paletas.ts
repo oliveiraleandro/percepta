@@ -1,3 +1,5 @@
+import { criarExportacao } from "./modal-exportacao";
+import { recomendacoes } from "./graficos";
 import { criarSeletor } from "./seletor-graficos";
 import { hexParaHsl, simular, VISOES, type Visao } from "./cor";
 import { amostras, comparar, marca, pares } from "./render";
@@ -88,6 +90,7 @@ function atualizarAvaliacao(painel: HTMLElement, hexes: string[], visao: Visao) 
 const seletorGraficos = criarSeletor();
 let visaoSelecionada: Visao = "normal";
 let corBase = "";
+const exportacao = criarExportacao(() => ({ corBase, visao: visaoSelecionada }));
 const edicoes = new Map<string, Map<number, string>>();
 
 function desenhar(inicial = false, apenas?: string) {
@@ -120,8 +123,11 @@ function desenhar(inicial = false, apenas?: string) {
     elemento(`resumo-${nome}`).textContent = resumo;
     const grade = elemento(`grade-${nome}`);
     const exibidas = hexes.map((hex) => simular(hex, visao));
+    exportacao.set(nome, { hexes, exibidas });
     const atualizar = !inicial || !grade.childElementCount || hex !== entrada("cor-seletor").defaultValue;
-    seletorGraficos.registrar(elemento(`graficos-${nome}`), exibidas, atualizar);
+    const { ids, legenda } = recomendacoes(nome);
+    if (inicial) elemento(`recomendacoes-${nome}`).textContent = legenda;
+    seletorGraficos.registrar(elemento(`graficos-${nome}`), exibidas, ids, atualizar);
     if (atualizar) {
       grade.innerHTML = amostras(lista, exibidas);
     }

@@ -1,4 +1,4 @@
-import { catalogo, grafico, graficos, padrao } from "./graficos";
+import { catalogo, grafico, graficos } from "./graficos";
 
 import { exemplos } from "./exemplos";
 
@@ -20,8 +20,7 @@ export function criarSeletor() {
   const variaveis = dialogo.querySelector<HTMLSelectElement>("#variaveis-graficos")!;
   const galeria = dialogo.querySelector<HTMLElement>("#galeria-graficos")!;
   const aplicar = dialogo.querySelector<HTMLButtonElement>("#aplicar-grafico")!;
-  const paletas = new Map<HTMLElement, string[]>();
-  const ids = [...padrao];
+  const paletas = new Map<HTMLElement, { cores: string[]; ids: string[] }>();
   let origem: HTMLElement;
   let posicao: number;
   let escolhido: string;
@@ -56,10 +55,11 @@ export function criarSeletor() {
     licenca.href = imagem.urlLicenca;
     licenca.textContent = imagem.licenca;
     previa.querySelector("#autor-grafico")!.textContent = ("autorEn" in imagem && imagem.autorEn) || imagem.autor;
+    previa.querySelector("#uso-grafico")!.textContent = tipo.usoPrincipalEn;
     previa.querySelector("#limitacao-grafico")!.textContent = tipo.limitacaoEn;
     previa.scrollTop = 0;
     dialogo.querySelector("#nome-grafico")!.textContent = tipo.nomeEn;
-    aplicar.disabled = id === ids[posicao];
+    aplicar.disabled = id === paletas.get(origem)!.ids[posicao];
   }
 
   function listar() {
@@ -70,7 +70,7 @@ export function criarSeletor() {
       item.type = "button";
       item.dataset.id = tipo.id;
       item.setAttribute("aria-label", tipo.nomeEn);
-      item.innerHTML = grafico(tipo.id, paletas.get(origem)!);
+      item.innerHTML = grafico(tipo.id, paletas.get(origem)!.cores);
       item.append(tipo.nomeEn);
       item.addEventListener("click", () => {
         selecionar(tipo.id);
@@ -100,9 +100,12 @@ export function criarSeletor() {
   dialogo.querySelector("#fechar-graficos")!.addEventListener("click", () => dialogo.close());
   dialogo.querySelector("#cancelar-graficos")!.addEventListener("click", () => dialogo.close());
   aplicar.addEventListener("click", () => {
-    ids[posicao] = escolhido;
     dialogo.close();
-    for (const [grade, cores] of paletas) grade.innerHTML = graficos(cores, ids);
+    // Só a posição alterada passa a ser compartilhada pelas três paletas.
+    for (const [grade, { cores, ids }] of paletas) {
+      ids[posicao] = escolhido;
+      grade.innerHTML = graficos(cores, ids);
+    }
     origem.querySelectorAll("button")[posicao].focus({ preventScroll: true });
   });
 
@@ -111,7 +114,7 @@ export function criarSeletor() {
     if (!(botao instanceof HTMLButtonElement)) return;
     origem = botao.parentElement!;
     posicao = Number(botao.dataset.posicao);
-    escolhido = ids[posicao];
+    escolhido = paletas.get(origem)!.ids[posicao];
     dialogo.classList.remove("detalhando");
     categoria.querySelector("input")!.checked = true;
     variaveis.value = "";
@@ -121,9 +124,11 @@ export function criarSeletor() {
   }
 
   return {
-    registrar(grade: HTMLElement, cores: string[], atualizar: boolean) {
-      if (!paletas.has(grade)) grade.addEventListener("click", abrir);
-      paletas.set(grade, cores);
+    registrar(grade: HTMLElement, cores: string[], iniciais: readonly string[], atualizar: boolean) {
+      const anterior = paletas.get(grade);
+      if (!anterior) grade.addEventListener("click", abrir);
+      const ids = anterior?.ids ?? [...iniciais];
+      paletas.set(grade, { cores, ids });
       if (atualizar) grade.innerHTML = graficos(cores, ids);
     },
   };

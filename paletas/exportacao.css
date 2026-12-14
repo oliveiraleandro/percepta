@@ -1,0 +1,202 @@
+#exportar,
+#exportacao button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--raio);
+    cursor: pointer;
+    font: 600 14px var(--fonte);
+    background: transparent;
+    color: inherit;
+}
+
+#exportar {
+    background: var(--texto);
+    color: var(--fundo);
+    padding: 0 14px;
+    height: 34px;
+}
+
+#exportar:hover {
+    background: var(--texto-secundario);
+}
+
+html:has(#exportacao[open]) {
+    overflow: hidden;
+}
+
+#exportacao {
+    --espaco: 28px;
+    width: min(920px, 94vw);
+    max-width: 96vw;
+    max-height: 92dvh;
+    background: light-dark(var(--fundo), var(--superficie));
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 0;
+}
+
+#exportacao::backdrop {
+    background: rgb(12 16 24 / 48%);
+}
+
+#exportacao header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    padding: 16px var(--espaco) 0;
+    background: inherit;
+}
+
+#exportacao #fechar-exportacao {
+    width: 40px;
+    height: 40px;
+    font: 400 26px var(--fonte);
+    margin-right: -8px;
+}
+
+.exportacao__corpo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    padding: var(--espaco);
+    gap: calc(2 * var(--espaco));
+}
+
+#exportacao h3 {
+    color: var(--texto-suave);
+    font: 500 12px var(--fonte-dados);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+#previa-paletas figure {
+    margin: 0 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#previa-paletas figure > div {
+    display: flex;
+    height: 56px;
+    border-radius: var(--raio);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#previa-paletas span {
+    flex: 1;
+}
+
+#opcao-simulacao label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+#usar-simulacao {
+    accent-color: var(--texto);
+    margin: 0;
+    width: 16px;
+    height: 16px;
+}
+
+#exportacao small,
+#visao-exportacao {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+}
+
+#exportacao #formatos button {
+    width: 100%;
+    min-height: 52px;
+    text-align: left;
+    font-size: 16px;
+    padding: 8px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+#formatos code {
+    margin-left: auto;
+    margin-right: 12px;
+    font: 500 13px var(--fonte-dados);
+    color: var(--texto-suave);
+}
+
+#formatos svg {
+    flex-shrink: 0;
+}
+
+#exportacao button:hover {
+    background: var(--fundo-avaliacao);
+}
+
+#erro-exportacao {
+    color: var(--critico-texto);
+}
+
+@media (max-width: 1000px) {
+    #exportacao {
+        width: min(560px, 94vw);
+    }
+    .exportacao__corpo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    #previa-paletas figure {
+        margin-bottom: 12px;
+    }
+    #previa-paletas figure > div {
+        height: 36px;
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 890px) {
+    .cor-inicial__campos {
+        order: 1;
+        margin-left: 0;
+    }
+    .faixa-comparacao {
+        order: 2;
+    }
+    #exportar {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    #exportacao {
+        --espaco: 16px;
+    }
+    #exportacao header {
+        padding-block: 8px;
+    }
+}
+
+@media (max-width: 600px), (890px < width <= 1050px) {
+    #exportar {
+        width: 36px;
+        padding: 0;
+    }
+    #exportar span {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .cor-inicial .cabecalho {
+        flex: 1;
+        min-width: 0;
+    }
+}

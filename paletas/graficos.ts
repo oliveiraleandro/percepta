@@ -46,10 +46,21 @@ const intensidades = [
 ];
 
 export const catalogo = [...dados, ...contadores];
-export const padrao = ["rosca", "histograma", "mapa-de-calor", "area-empilhada"];
 const tipos = new Map(catalogo.map(tipo => [tipo.id, tipo]));
 
-export function graficos(cores: string[], ids = padrao) {
+const recomendados: Record<string, readonly [string, string, string, string]> = {
+  monocromatica: ["area", "mapa-coropletico", "mapa-hexagonal", "mapa-de-calor"],
+  complementar: ["linhas", "colunas-agrupadas", "slope", "pareto"],
+  sequencial: ["rosca", "barras-empilhadas", "treemap", "bump"],
+};
+
+export function recomendacoes(nome: string) {
+  const ids = recomendados[nome];
+  const legenda = "Recommended charts: " + ids.map(id => tipos.get(id)!.nomeEn).join(", ");
+  return { ids, legenda };
+}
+
+export function graficos(cores: string[], ids: readonly string[]) {
   return ids.map((id, i) => {
     const nome = tipos.get(id)!.nomeEn;
     return `<button type="button" data-posicao="${i}" aria-haspopup="dialog" aria-label="Change chart ${i + 1}: ${nome}" title="Change chart">${grafico(id, cores)}</button>`;
@@ -59,6 +70,50 @@ export function graficos(cores: string[], ids = padrao) {
 function polar(raio: number, graus: number) {
   const a = graus * Math.PI / 180;
   return `${(100 + raio * Math.cos(a)).toFixed(2)} ${(100 + raio * Math.sin(a)).toFixed(2)}`;
+}
+
+// Suaviza apenas as mudanças de direção entre trechos retos.
+function perfilSuave(valores: number[], suavizacao = 0.25) {
+  const passo = 188 / (valores.length - 1);
+  let d = `M6 ${valores[0]}`;
+  for (let j = 1; j < valores.length - 1; j++) {
+    const x = 6 + passo * j;
+    const y = valores[j];
+    const entrada = y + (valores[j - 1] - y) * suavizacao;
+    const saida = y + (valores[j + 1] - y) * suavizacao;
+    d += ` L${x - passo * suavizacao} ${entrada} Q${x} ${y} ${x + passo * suavizacao} ${saida}`;
+  }
+  return `${d} L194 ${valores.at(-1)}`;
+}
+
+type Vertice = [number, number];
+
+// O coroplético e o cartograma compartilham o mesmo território.
+const regioes: Vertice[][] = [
+  [[10, 53], [49, 18], [76, 30], [71, 80], [41, 91]],
+  [[81, 31], [120, 10], [144, 41], [118, 68], [76, 79]],
+  [[149, 43], [189, 58], [170, 103], [132, 92], [122, 71]],
+  [[42, 96], [73, 85], [96, 116], [76, 149], [53, 126]],
+  [[79, 85], [117, 73], [128, 96], [101, 113]],
+  [[104, 118], [132, 98], [167, 109], [138, 148], [115, 143]],
+  [[80, 154], [100, 122], [111, 147], [132, 154], [98, 191]],
+];
+
+function regiaoCartograma(vertices: Vertice[]) {
+  // Desloca as divisas em conjunto para expandir o noroeste e o sudeste.
+  const pontos = vertices.map(([x, y]) => {
+    const dx = 22 * Math.sin(Math.PI * x / 200) * Math.cos(Math.PI * (y - 45) / 155);
+    const dy = 20 * Math.sin(Math.PI * y / 200) * Math.cos(Math.PI * (x - 30) / 130);
+    return [x + dx, y + dy];
+  });
+  // Curvas tangentes a cada lado, preservando a orientação dos polígonos.
+  return pontos.map(([x, y], i) => {
+    const [ax, ay] = pontos[(i + pontos.length - 1) % pontos.length];
+    const [bx, by] = pontos[(i + 1) % pontos.length];
+    const inicio = [x + (ax - x) * 0.32, y + (ay - y) * 0.32];
+    const fim = [x + (bx - x) * 0.32, y + (by - y) * 0.32];
+    return `${i ? "L" : "M"}${inicio} Q${x} ${y} ${fim}`;
+  }).join(" ") + "Z";
 }
 
 export function grafico(id: string, cores: string[]) {
@@ -142,11 +197,17 @@ export function grafico(id: string, cores: string[]) {
       });
       break;
     case "violino":
-      [20,3,38,12].forEach((y,i) => {
-        const x = 25+50*i;
-        formas.push(svg("path",{d:`M${x} ${y}c12 14 3 46 16 72s4 55 -16 86c-20 -31 -29 -60 -16 -86s4 -58 16 -72Z`,fill:cor(2*i)}));
-        linha(`M${x} ${y+53}v65`,2*i+1,5);
-        ponto(x,y+91,5,11-i);
+      [20, 3, 38, 12].forEach((y, i) => {
+        const x = 25 + 50 * i;
+        const corpo = `M${x} ${y}c12 14 3 46 16 72s4 55 -16 86c-20 -31 -29 -60 -16 -86s4 -58 16 -72Z`;
+        // Recorte com pontas arredondadas para mostrar o fundo real do botão.
+        const recorte = `M${x - 3} ${y + 53}a3 3 0 0 1 6 0v65a3 3 0 0 1 -6 0Z`;
+        formas.push(svg("path", { d: corpo + recorte, "fill-rule": "evenodd", fill: cor(2 * i) }));
+        formas.push(svg("circle", {
+          cx: x, cy: y + 91, r: 5, fill: cor(11 - i),
+          stroke: "var(--texto)", "stroke-width": 0.8, "stroke-opacity": 0.45,
+          "vector-effect": "non-scaling-stroke",
+        }));
       });
       break;
     case "medidor": {
@@ -173,23 +234,42 @@ export function grafico(id: string, cores: string[]) {
         else ret(5,pos,h,19,i);
       });
       break;
-    case "linhas":
-      linha("M6 94L43 54 82 78 119 20 158 47 194 10",2);
-      linha("M6 141L43 111 82 128 119 84 158 100 194 70",6);
-      linha("M6 188L43 148 82 176 119 147 158 160 194 119",10);
+    case "linhas": {
+      const series = [
+        [94, 53, 76, 27, 56, 36, 61, 15, 38, 10],
+        [141, 111, 131, 89, 117, 72, 105, 83, 108, 70],
+        [188, 150, 176, 140, 158, 125, 166, 127, 148, 119],
+      ];
+      series.forEach((valores, i) => linha(perfilSuave(valores), 2 + 4 * i));
       break;
-    case "area":
-      formas.push(svg("path",{d:"M6 190V130L40 65 72 93 118 18 151 77 194 40V190Z",fill:cor(5),stroke:cor(5),...contorno}));
+    }
+    case "area": {
+      // As duas séries partem da mesma base. A mais clara fica atrás.
+      const series = [
+        { cor: tom(9), valores: [96, 55, 83, 26, 58, 37, 65, 14, 49, 26] },
+        { cor: tom(5), valores: [149, 111, 132, 87, 115, 64, 97, 79, 110, 80] },
+      ];
+      for (const [i, { cor, valores }] of series.entries()) {
+        const passo = 188 / (valores.length - 1);
+        const topo = "M" + valores.map((y, i) => `${6 + i * passo} ${y}`).join(" L");
+        formas.push(svg("path", {
+          d: `${topo} V190 H6 Z`, fill: cor, stroke: cor, ...contorno,
+          opacity: i === 0 && cor === series[1].cor ? 0.45 : 1,
+        }));
+      }
       break;
+    }
     case "dispersao":
       for(let i=0;i<36;i++) {
         const x=10+(i*73)%180;
         ponto(x,160-x*0.62+Math.sin(i*13.72)*30,5+i%3,i);
       }
       break;
-    case "cascata":
-      [[110,80],[62,48],[62,24],[22,64],[22,38],[60,130]].forEach(([y,h],i)=>ret(3+33*i,y,28,h,i*2));
+    case "cascata": {
+      const colunas = [[110, 80], [62, 48], [62, 24], [22, 64], [22, 38], [60, 130]];
+      colunas.forEach(([y, h], i) => ret(3 + 33 * i, y, 28, h, i === colunas.length - 1 ? 0 : i * 2));
       break;
+    }
     case "funil": {
       // As duas bordas seguem a mesma inclinação, inclusive nos intervalos.
       const passo = 24;
@@ -217,19 +297,30 @@ export function grafico(id: string, cores: string[]) {
         .forEach(([x,y,w,h],i)=>ret(x,y,w,h,i));
       break;
     case "mapa-coropletico":
-      ["10 53L49 18 76 30 71 80 41 91","81 31L120 10 144 41 118 68 76 79",
-       "149 43L189 58 170 103 132 92 122 71","42 96L73 85 96 116 76 149 53 126",
-       "79 85L117 73 128 96 101 113","104 118L132 98 167 109 138 148 115 143",
-       "80 154L100 122 111 147 132 154 98 191"].forEach((d,i)=>
-        formas.push(svg("path",{d:"M"+d+"Z",fill:tom([4,7,2,10,1,9,5][i]),stroke:"var(--superficie)","stroke-linejoin":"round","stroke-width":3})));
-      break;
     case "cartograma":
-      // Cartograma de Dorling: cada região vira um círculo proporcional.
-      [[33,56,23],[94,43,39],[159,60,26],[58,117,40],[128,106,26],
-       [172,114,15],[108,157,24],[149,148,13],[73,177,16]]
-        .forEach(([x,y,r],i)=>ponto(x,y,r,i));
+      regioes.forEach((vertices, i) => {
+        const d = id === "cartograma" ? regiaoCartograma(vertices) : "M" + vertices.join(" L") + "Z";
+        formas.push(svg("path", {
+          d, fill: tom([4, 7, 2, 10, 1, 9, 5][i]), stroke: "var(--superficie)",
+          "stroke-linejoin": "round", "stroke-width": 3,
+        }));
+      });
       break;
-    case "mapa-em-grade":
+    case "mapa-em-grade": {
+      // Uma célula por região. Os espaços vazios delimitam o território.
+      const grade = [
+        [null, 3, 6, null, null],
+        [2, 5, 9, 7, 4],
+        [1, 8, 11, 5, null],
+        [null, 4, 7, 2, null],
+        [null, null, 3, null, null],
+      ];
+      grade.forEach((fila, y) => fila.forEach((valor, x) => {
+        if (valor !== null) ret(2 + x * 40, 2 + y * 40, 36, 36, indiceTom(valor));
+      }));
+      break;
+    }
+    case "mapa-hexagonal":
       [3,4,5,4,3].forEach((n,y)=>{
         for(let x=0;x<n;x++){
           const cx=100+38*(x-(n-1)/2), cy=100+33*(y-2);
@@ -243,10 +334,28 @@ export function grafico(id: string, cores: string[]) {
       [[20,48,12],[65,88,24],[93,22,14],[153,66,19],[32,157,16],[112,164,21],[180,130,12]]
         .forEach(([x,y,r],i)=>ponto(x,y,r,i+5));
       break;
-    case "pareto":
-      [146,106,82,53,38,27,15].forEach((h,i)=>ret(4+i*28,192-h,23,h,i));
-      linha("M15 133L43 89 71 56 99 35 127 20 155 10 183 5",10,8);
+    case "pareto": {
+      const alturas = [146, 106, 82, 53, 38, 27, 15];
+      const total = alturas.reduce((soma, h) => soma + h, 0);
+      const passo = 28;
+      let acumulado = 0;
+      const pontos = alturas.map((h, i) => {
+        ret(4 + i * passo, 192 - h, 23, h, i);
+        acumulado += h;
+        return 192 - 186 * acumulado / total;
+      });
+      // A curva passa pelo acumulado no centro de cada coluna, sem quinas.
+      let d = `M15.5 ${pontos[0]}`;
+      for (let i = 1; i < pontos.length; i++) {
+        const x = 15.5 + i * passo;
+        const a = pontos[i - 1], b = pontos[i];
+        const entrada = (b - (pontos[i - 2] ?? 192)) / 6;
+        const saida = ((pontos[i + 1] ?? b) - a) / 6;
+        d += ` C${x - 2 * passo / 3} ${a + entrada} ${x - passo / 3} ${b - saida} ${x} ${b}`;
+      }
+      linha(d, 10, 8);
       break;
+    }
     case "sparkline":
       linha("M6 127L23 97 43 112 61 68 74 114 96 83 119 135 143 71 166 93 191 55",6,8);
       ponto(191,55,9,10);
@@ -284,13 +393,32 @@ export function grafico(id: string, cores: string[]) {
       [0,120,230].forEach((a,i)=>arco(46,a+20,[120,230,360][i]-20,i*4,30));
       for(let i=0;i<9;i++) arco(81,i*40+12,i*40+28,i,30);
       break;
-    case "sankey":
-      [[29,30,34],[59,135,20],[119,60,26],[166,162,24]].forEach(([y,fim,w],i)=>
-        formas.push(svg("path",{d:`M18 ${y}C98 ${y} 102 ${fim} 182 ${fim}`,stroke:cor(i*3),
-          "stroke-width":w,fill:"none","stroke-opacity":0.8})));
-      [[3,9,64],[3,102,46],[3,152,30],[181,9,68],[181,121,57]]
-        .forEach(([x,y,h],i)=>ret(x,y,16,h,i+6));
+    case "sankey": {
+      // Cada fluxo ocupa a mesma altura na origem e no destino.
+      const origens = [12, 100, 160];
+      const destinos = [12, 136];
+      const saidas = origens.map(() => 0);
+      const entradas = destinos.map(() => 0);
+      const fluxos = [
+        { origem: 0, destino: 0, altura: 36 },
+        { origem: 0, destino: 1, altura: 24 },
+        { origem: 1, destino: 0, altura: 32 },
+        { origem: 2, destino: 1, altura: 28 },
+      ];
+      fluxos.forEach(({ origem, destino, altura }, i) => {
+        const inicio = origens[origem] + saidas[origem] + altura / 2;
+        const fim = destinos[destino] + entradas[destino] + altura / 2;
+        formas.push(svg("path", {
+          d: `M16 ${inicio} C98 ${inicio} 102 ${fim} 184 ${fim}`,
+          stroke: cor(i * 3), "stroke-width": altura, "stroke-opacity": 0.8, fill: "none",
+        }));
+        saidas[origem] += altura;
+        entradas[destino] += altura;
+      });
+      origens.forEach((y, i) => ret(3, y, 16, saidas[i], i + 6));
+      destinos.forEach((y, i) => ret(181, y, 16, entradas[i], i + 9));
       break;
+    }
     case "gantt":
       [[3,70],[39,64],[61,95],[39,47],[109,85],[138,45],[160,37]].forEach(([x,w],i)=>
         ret(x,7+i*27,w,21,i));

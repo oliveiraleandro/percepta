@@ -278,6 +278,11 @@ dialog#seletor-graficos #galeria-graficos button[aria-pressed="true"] {
     font-size: 16px;
 }
 
+#uso-grafico {
+    margin-bottom: 16px;
+}
+
+#uso-grafico,
 #limitacao-grafico {
     line-height: 1.5;
 }

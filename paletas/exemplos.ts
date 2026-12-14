@@ -14,6 +14,7 @@ import radar from "../graficos/imagens/radar.png";
 import treemap from "../graficos/imagens/treemap.png";
 import mapa_coropletico from "../graficos/imagens/mapa-coropletico.png";
 import cartograma from "../graficos/imagens/cartograma.png";
+import mapa_hexagonal from "../graficos/imagens/mapa-hexagonal.svg";
 import mapa_em_grade from "../graficos/imagens/mapa-em-grade.png";
 import grafo from "../graficos/imagens/grafo.png";
 import pareto from "../graficos/imagens/pareto.png";
@@ -53,6 +54,7 @@ export const exemplos: Record<string, string> = {
   "imagens/mapa-coropletico.png": mapa_coropletico,
   "imagens/cartograma.png": cartograma,
   "imagens/mapa-em-grade.png": mapa_em_grade,
+  "imagens/mapa-hexagonal.svg": mapa_hexagonal,
   "imagens/grafo.png": grafo,
   "imagens/pareto.png": pareto,
   "imagens/sparkline.svg": sparkline,

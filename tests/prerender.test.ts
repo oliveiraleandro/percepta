@@ -68,3 +68,15 @@ test("a marca inicial usa dois planos e acompanha a cor do seletor", () => {
     expect(simbolo).not.toContain("NaN");
   }
 });
+
+test("os títulos e os textos iniciais dos informativos aparecem na página", () => {
+  const html = prerender(pagina);
+  for (const [id, titulo, inicio] of [
+    ["monocromatica", "Monochromatic", "Monochromatic"],
+    ["complementar", "Complementary Range", "Complementary"],
+    ["sequencial", "Color Wheel", "Sequence of colors that goes around the color wheel. Each step"],
+  ]) {
+    expect(html).toContain(`popovertarget="resumo-${id}"><span>${titulo}</span>`);
+    expect(html).toContain(`id="resumo-${id}">${inicio}`);
+  }
+});

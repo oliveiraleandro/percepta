@@ -9,6 +9,7 @@
     "eixoX": "Intervalo",
     "eixoY": "Frequência calculada",
     "usoPrincipal": "Mostrar como os valores se distribuem.",
+    "usoPrincipalEn": "Show how often values fall within each interval.",
     "limitacao": "A escolha dos intervalos pode distorcer a distribuição.",
     "imagem": {
       "arquivo": "imagens/histograma.png",
@@ -34,6 +35,7 @@
     "eixoX": null,
     "eixoY": "Valor",
     "usoPrincipal": "Resumir mediana, quartis e valores atípicos.",
+    "usoPrincipalEn": "Summarize the median, quartiles and outliers of a distribution.",
     "limitacao": "Os limites das hastes podem ser difíceis de interpretar.",
     "imagem": {
       "arquivo": "imagens/boxplot.png",
@@ -59,6 +61,7 @@
     "eixoX": "Grupo opcional",
     "eixoY": "Valor",
     "usoPrincipal": "Mostrar a forma e a densidade da distribuição.",
+    "usoPrincipalEn": "Show where values cluster and how the distribution changes shape across groups.",
     "limitacao": "Com poucos dados, a suavização pode sugerir padrões frágeis.",
     "imagem": {
       "arquivo": "imagens/violino.svg",
@@ -83,6 +86,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Indicar a posição de um valor em uma escala.",
+    "usoPrincipalEn": "Show where a single value falls on a scale.",
     "limitacao": "Ocupa muito espaço para uma medida.",
     "imagem": {
       "arquivo": "imagens/medidor.png",
@@ -109,6 +113,7 @@
     "eixoX": "Valor",
     "eixoY": "Categoria",
     "usoPrincipal": "Comparar categorias com nomes longos ou mostrar rankings.",
+    "usoPrincipalEn": "Rank categories or compare values when the labels are long.",
     "limitacao": "Muitas categorias exigem espaço vertical.",
     "imagem": {
       "arquivo": "imagens/barras-horizontais.png",
@@ -135,6 +140,7 @@
     "eixoX": "Categoria",
     "eixoY": "Valor",
     "usoPrincipal": "Comparar valores entre categorias ou períodos.",
+    "usoPrincipalEn": "Compare values across categories or time periods.",
     "limitacao": "Rótulos longos podem se sobrepor.",
     "imagem": {
       "arquivo": "imagens/colunas-verticais.png",
@@ -161,6 +167,7 @@
     "eixoX": "Tempo",
     "eixoY": "Valor",
     "usoPrincipal": "Acompanhar tendências no tempo.",
+    "usoPrincipalEn": "Track a trend over time.",
     "limitacao": "Evite ligar categorias sem ordem ou sobrepor muitas séries.",
     "imagem": {
       "arquivo": "imagens/linhas.png",
@@ -187,6 +194,7 @@
     "eixoX": "Tempo",
     "eixoY": "Valor",
     "usoPrincipal": "Destacar a magnitude de uma série temporal.",
+    "usoPrincipalEn": "Emphasize the magnitude of a value as it changes over time.",
     "limitacao": "Áreas sobrepostas podem esconder séries menores.",
     "imagem": {
       "arquivo": "imagens/area.png",
@@ -213,6 +221,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar a participação de poucas categorias no total.",
+    "usoPrincipalEn": "Show how a few categories contribute to a whole.",
     "limitacao": "Arcos semelhantes dificultam comparações precisas.",
     "imagem": {
       "arquivo": "imagens/rosca.png",
@@ -239,6 +248,7 @@
     "eixoX": "Valor A",
     "eixoY": "Valor B",
     "usoPrincipal": "Explorar a relação entre duas medidas.",
+    "usoPrincipalEn": "Explore the relationship between two measures.",
     "limitacao": "Pontos sobrepostos podem esconder concentrações.",
     "imagem": {
       "arquivo": "imagens/dispersao.png",
@@ -265,6 +275,7 @@
     "eixoX": "Etapa",
     "eixoY": "Valor acumulado",
     "usoPrincipal": "Explicar como aumentos e reduções compõem o resultado.",
+    "usoPrincipalEn": "Show how increases and decreases lead to a final total.",
     "limitacao": "Muitas etapas dificultam acompanhar o saldo.",
     "imagem": {
       "arquivo": "imagens/cascata.png",
@@ -291,6 +302,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar quantos participantes avançam em cada etapa.",
+    "usoPrincipalEn": "Show how many people advance from one stage to the next.",
     "limitacao": "Evite quando as etapas não formam uma sequência de conversão.",
     "imagem": {
       "arquivo": "imagens/funil.png",
@@ -317,6 +329,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Comparar perfis em vários eixos radiais.",
+    "usoPrincipalEn": "Compare profiles across several dimensions on radial axes.",
     "limitacao": "Escalas incompatíveis ou muitas séries dificultam a leitura.",
     "imagem": {
       "arquivo": "imagens/radar.png",
@@ -343,6 +356,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar a participação das categorias pela área dos retângulos.",
+    "usoPrincipalEn": "Compare shares of a whole using the area of each rectangle.",
     "limitacao": "Áreas semelhantes são difíceis de comparar.",
     "imagem": {
       "arquivo": "imagens/treemap.png",
@@ -369,6 +383,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar padrões territoriais usando a cor das regiões.",
+    "usoPrincipalEn": "Reveal geographic patterns by shading regions according to their values.",
     "limitacao": "Totais brutos podem refletir apenas diferenças populacionais.",
     "imagem": {
       "arquivo": "imagens/mapa-coropletico.png",
@@ -395,6 +410,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Dimensionar a área de cada região conforme a medida.",
+    "usoPrincipalEn": "Emphasize differences in magnitude by resizing each region to match its value.",
     "limitacao": "A deformação pode dificultar o reconhecimento das regiões.",
     "imagem": {
       "arquivo": "imagens/cartograma.png",
@@ -412,7 +428,7 @@
   },
   {
     "id": "mapa-em-grade",
-    "nome": "Mapa em grade (Grid Map / Hex Map)",
+    "nome": "Mapa em grade quadrada",
     "quantidadeVariaveis": 2,
     "variaveis": [
       "Região",
@@ -420,8 +436,9 @@
     ],
     "eixoX": null,
     "eixoY": null,
-    "usoPrincipal": "Comparar regiões com células de mesmo tamanho e cor variável.",
-    "limitacao": "A grade aproxima posições e pode alterar vizinhanças.",
+    "usoPrincipal": "Comparar regiões com quadrados de tamanho uniforme.",
+    "usoPrincipalEn": "Give each region equal visual weight using a grid of uniform squares.",
+    "limitacao": "Evite quando a posição exata ou a distância entre regiões for importante. A grade desloca as regiões para alinhar as células.",
     "imagem": {
       "arquivo": "imagens/mapa-em-grade.png",
       "origem": "statebins",
@@ -432,9 +449,36 @@
       "urlLicenca": "https://github.com/hrbrmstr/statebins/blob/da22fb7a95143c345a266b55286f3501aa419b27/DESCRIPTION",
       "licencaLocal": "licencas/statebins.txt"
     },
-    "nomeEn": "Grid map (hex)",
+    "nomeEn": "Grid Map",
     "categoriaEn": "Geography",
-    "limitacaoEn": "Avoid it when exact locations or shared borders matter. The grid can change which regions appear adjacent."
+    "limitacaoEn": "Avoid it when exact locations or distances matter. The square grid shifts regions to fit rows and columns."
+  },
+  {
+    "id": "mapa-hexagonal",
+    "nome": "Mapa hexagonal",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Região",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar regiões com hexágonos de tamanho uniforme.",
+    "usoPrincipalEn": "Compare regions using equal-sized hexagons that approximate their geographic arrangement.",
+    "limitacao": "Evite quando as fronteiras reais importam. Hexágonos vizinhos podem representar regiões que não compartilham uma fronteira.",
+    "imagem": {
+      "arquivo": "imagens/mapa-hexagonal.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Gust Justice, formas de Automatic Knowledge",
+      "autorEn": "Gust Justice, shapes by Automatic Knowledge",
+      "fonte": "https://commons.wikimedia.org/wiki/File:UK_2024_election_hex_map.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/b/b7/UK_2024_election_hex_map.svg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "nomeEn": "Hex Map",
+    "categoriaEn": "Geography",
+    "limitacaoEn": "Avoid it when shared borders matter. Adjacent hexagons can represent regions that do not actually border each other."
   },
   {
     "id": "grafo",
@@ -447,6 +491,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar conexões entre entidades.",
+    "usoPrincipalEn": "Show how people, objects or organizations connect to one another.",
     "limitacao": "Muitas ligações podem ocultar grupos e caminhos.",
     "imagem": {
       "arquivo": "imagens/grafo.png",
@@ -473,6 +518,7 @@
     "eixoX": "Categoria",
     "eixoY": "Valor e percentual acumulado calculado",
     "usoPrincipal": "Identificar as categorias que mais contribuem para o total.",
+    "usoPrincipalEn": "Identify which categories contribute the most to a total.",
     "limitacao": "Evite quando a contribuição acumulada é irrelevante.",
     "imagem": {
       "arquivo": "imagens/pareto.png",
@@ -498,6 +544,7 @@
     "eixoX": "Tempo",
     "eixoY": "Valor",
     "usoPrincipal": "Mostrar uma tendência em pouco espaço.",
+    "usoPrincipalEn": "Show a trend in a small space, such as a table cell.",
     "limitacao": "Sem escala visível, valores exatos são difíceis de ler.",
     "imagem": {
       "arquivo": "imagens/sparkline.svg",
@@ -524,6 +571,7 @@
     "eixoX": "Escala de valores",
     "eixoY": null,
     "usoPrincipal": "Comparar o desempenho com uma meta.",
+    "usoPrincipalEn": "Compare actual performance against a target.",
     "limitacao": "Faixas de referência arbitrárias confundem a interpretação.",
     "imagem": {
       "arquivo": "imagens/bullet.png",
@@ -551,6 +599,7 @@
     "eixoX": "Categoria",
     "eixoY": "Valor",
     "usoPrincipal": "Comparar subcategorias lado a lado em cada grupo.",
+    "usoPrincipalEn": "Compare subcategories side by side within each group.",
     "limitacao": "Muitas séries tornam as colunas estreitas.",
     "imagem": {
       "arquivo": "imagens/colunas-agrupadas.png",
@@ -578,6 +627,7 @@
     "eixoX": "Tempo",
     "eixoY": "Total acumulado entre categorias",
     "usoPrincipal": "Mostrar como a composição do total muda no tempo.",
+    "usoPrincipalEn": "Show how the total and its composition change over time.",
     "limitacao": "As camadas superiores não têm uma base fixa.",
     "imagem": {
       "arquivo": "imagens/area-empilhada.png",
@@ -605,6 +655,7 @@
     "eixoX": "Valor",
     "eixoY": "Categoria",
     "usoPrincipal": "Comparar totais e suas partes.",
+    "usoPrincipalEn": "Compare group totals and the parts that make up each total.",
     "limitacao": "Segmentos intermediários são difíceis de comparar.",
     "imagem": {
       "arquivo": "imagens/barras-empilhadas.png",
@@ -632,6 +683,7 @@
     "eixoX": "Proporção calculada",
     "eixoY": "Categoria",
     "usoPrincipal": "Comparar a composição percentual de grupos.",
+    "usoPrincipalEn": "Compare percentage breakdowns across groups of different sizes.",
     "limitacao": "A normalização oculta as diferenças de volume absoluto.",
     "imagem": {
       "arquivo": "imagens/barras-empilhadas-100.png",
@@ -659,6 +711,7 @@
     "eixoX": "Valor A",
     "eixoY": "Valor B",
     "usoPrincipal": "Relacionar três medidas usando a área da bolha para a terceira.",
+    "usoPrincipalEn": "Explore how three measures relate by using bubble area for the third measure.",
     "limitacao": "É difícil comparar tamanhos com precisão.",
     "imagem": {
       "arquivo": "imagens/bolhas.png",
@@ -686,6 +739,7 @@
     "eixoX": "Categoria A",
     "eixoY": "Categoria B",
     "usoPrincipal": "Identificar padrões pela cor das células de uma matriz.",
+    "usoPrincipalEn": "Spot patterns across rows and columns using cell color.",
     "limitacao": "Diferenças sutis de cor podem passar despercebidas.",
     "imagem": {
       "arquivo": "imagens/mapa-de-calor.png",
@@ -713,6 +767,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar níveis de uma hierarquia em anéis concêntricos.",
+    "usoPrincipalEn": "Explore levels of a hierarchy from the center out through concentric rings.",
     "limitacao": "Muitos níveis deixam segmentos pequenos demais.",
     "imagem": {
       "arquivo": "imagens/sunburst.png",
@@ -740,6 +795,7 @@
     "eixoX": null,
     "eixoY": null,
     "usoPrincipal": "Mostrar a direção e o volume de fluxos entre entidades.",
+    "usoPrincipalEn": "Show the direction and volume of flows between groups.",
     "limitacao": "Cruzamentos em excesso dificultam seguir um fluxo.",
     "imagem": {
       "arquivo": "imagens/sankey.png",
@@ -767,6 +823,7 @@
     "eixoX": "Tempo",
     "eixoY": "Atividade",
     "usoPrincipal": "Visualizar a duração e a sobreposição de atividades.",
+    "usoPrincipalEn": "Show how long tasks take and where they overlap.",
     "limitacao": "Muitas tarefas e dependências congestionam a leitura.",
     "imagem": {
       "arquivo": "imagens/gantt.png",
@@ -794,6 +851,7 @@
     "eixoX": "Período",
     "eixoY": "Valor",
     "usoPrincipal": "Comparar a mudança de cada categoria entre dois momentos.",
+    "usoPrincipalEn": "Compare how each category changes between two points in time.",
     "limitacao": "Muitos cruzamentos dificultam identificar trajetórias.",
     "imagem": {
       "arquivo": "imagens/slope.png",
@@ -821,6 +879,7 @@
     "eixoX": "Tempo",
     "eixoY": "Posição",
     "usoPrincipal": "Acompanhar mudanças de posição em um ranking.",
+    "usoPrincipalEn": "Track how rankings change over time.",
     "limitacao": "As posições ocultam a magnitude das diferenças.",
     "imagem": {
       "arquivo": "imagens/bump.png",
