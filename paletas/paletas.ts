@@ -1,4 +1,4 @@
-import { graficos } from "./graficos";
+import { criarSeletor } from "./seletor-graficos";
 import { hexParaHsl, simular, VISOES, type Visao } from "./cor";
 import { amostras, comparar, marca, pares } from "./render";
 import { ESTRATEGIAS, semRepetidas } from "./geracao";
@@ -85,6 +85,7 @@ function atualizarAvaliacao(painel: HTMLElement, hexes: string[], visao: Visao) 
   limitarPares(painel);
 }
 
+const seletorGraficos = criarSeletor();
 let visaoSelecionada: Visao = "normal";
 let corBase = "";
 const edicoes = new Map<string, Map<number, string>>();
@@ -118,10 +119,11 @@ function desenhar(inicial = false, apenas?: string) {
     const hexes = lista.map((c) => c.hex);
     elemento(`resumo-${nome}`).textContent = resumo;
     const grade = elemento(`grade-${nome}`);
-    if (!inicial || !grade.childElementCount || hex !== entrada("cor-seletor").defaultValue) {
-      const exibidas = hexes.map((hex) => simular(hex, visao));
+    const exibidas = hexes.map((hex) => simular(hex, visao));
+    const atualizar = !inicial || !grade.childElementCount || hex !== entrada("cor-seletor").defaultValue;
+    seletorGraficos.registrar(elemento(`graficos-${nome}`), exibidas, atualizar);
+    if (atualizar) {
       grade.innerHTML = amostras(lista, exibidas);
-      elemento(`graficos-${nome}`).innerHTML = graficos(exibidas);
     }
     elemento(`modo-${nome}`).textContent = hexes.length > 1 ? `Comparison: ${VISOES[visao].nome}.` : "";
     atualizarAvaliacao(elemento(`avaliacao-${nome}`), hexes, visao);

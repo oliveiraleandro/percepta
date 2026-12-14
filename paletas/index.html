@@ -4,8 +4,7 @@
   A pessoa informa uma cor; a tela converte para HSL e gera três paletas de até
   12 cores: monocromática, complementar e sequencial, e avalia o ΔE entre as
   cores com e sem simulação de daltonismo.
-  Cálculos em cor.ts; tela em paletas.ts; estilos próprios em paletas.css,
-  sem dependência do design system.
+  Cálculos em cor.ts; tela em paletas.ts; estilos compartilhados em base.css.
 -->
 <html lang="en">
 <head>
@@ -44,7 +43,9 @@
   "isAccessibleForFree": true
 }
 </script>
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="paletas.css">
+<link rel="stylesheet" href="seletor-graficos.css">
 </head>
 <body>
 <div class="pagina">
@@ -52,7 +53,7 @@
   <header class="painel cor-inicial">
     <div class="cabecalho">
       <h1>Percepta<span class="marca" id="marca" aria-hidden="true"></span></h1>
-      <p class="cabecalho__categoria">Color Palette Lab</p>
+      <p class="cabecalho__categoria">DataViz Lab. Experiment with color and form.</p>
     </div>
     <div class="linha cor-inicial__campos">
       <div class="campo">
@@ -196,6 +197,48 @@
 
   </main>
 </div>
+<dialog id="seletor-graficos" aria-labelledby="titulo-graficos" aria-describedby="escopo-grafico">
+  <header>
+    <div>
+      <h2 id="titulo-graficos">Explore charts</h2>
+      <p id="escopo-grafico">Discover what each chart is best for and when to avoid it.</p>
+    </div>
+    <button type="button" id="fechar-graficos" aria-label="Close">×</button>
+  </header>
+  <div class="filtros-graficos">
+    <div id="categoria-graficos" class="opcoes" role="radiogroup" aria-label="Purpose"></div>
+    <select id="variaveis-graficos" aria-label="Variables">
+      <option value="">All variables</option>
+      <option value="1">1 variable</option>
+      <option value="2">2 variables</option>
+      <option value="3">3 variables</option>
+    </select>
+  </div>
+  <div class="corpo-graficos">
+    <div class="rolagem-graficos">
+      <div id="galeria-graficos" role="group" aria-label="Chart types"></div>
+      <p id="sem-graficos" role="status" hidden>No charts found. Try another purpose or number of variables.</p>
+    </div>
+    <div class="previa-graficos" aria-labelledby="nome-grafico">
+      <button type="button" id="voltar-graficos">← Back to charts</button>
+      <h3 id="nome-grafico" aria-live="polite"></h3>
+      <figure>
+        <img id="exemplo-grafico" alt="">
+        <figcaption>
+          Source: <a id="fonte-grafico" target="_blank" rel="noopener"></a>
+          · <a id="licenca-grafico" target="_blank" rel="noopener"></a>
+          <span id="autor-grafico"></span>
+        </figcaption>
+      </figure>
+      <h4>When to avoid</h4>
+      <p id="limitacao-grafico"></p>
+    </div>
+  </div>
+  <footer>
+    <button type="button" id="cancelar-graficos">Cancel</button>
+    <button type="button" id="aplicar-grafico">Apply chart</button>
+  </footer>
+</dialog>
 <script type="module" src="./paletas.ts"></script>
 </body>
 </html>

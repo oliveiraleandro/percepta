@@ -1,0 +1,130 @@
+import { catalogo, grafico, graficos, padrao } from "./graficos";
+
+import { exemplos } from "./exemplos";
+
+export function filtrar(categoria: string, variaveis: string) {
+  return catalogo.filter(tipo =>
+    (!categoria || tipo.categoriaEn === categoria) &&
+    (!variaveis || tipo.quantidadeVariaveis === Number(variaveis))
+  );
+}
+
+export function criarSeletor() {
+  const dialogo = document.querySelector<HTMLDialogElement>("#seletor-graficos")!;
+  const categoria = dialogo.querySelector<HTMLElement>("#categoria-graficos")!;
+  const previa = dialogo.querySelector<HTMLElement>(".previa-graficos")!;
+  const exemplo = dialogo.querySelector<HTMLImageElement>("#exemplo-grafico")!;
+  const fonte = dialogo.querySelector<HTMLAnchorElement>("#fonte-grafico")!;
+  const licenca = dialogo.querySelector<HTMLAnchorElement>("#licenca-grafico")!;
+  const voltar = dialogo.querySelector<HTMLButtonElement>("#voltar-graficos")!;
+  const variaveis = dialogo.querySelector<HTMLSelectElement>("#variaveis-graficos")!;
+  const galeria = dialogo.querySelector<HTMLElement>("#galeria-graficos")!;
+  const aplicar = dialogo.querySelector<HTMLButtonElement>("#aplicar-grafico")!;
+  const paletas = new Map<HTMLElement, string[]>();
+  const ids = [...padrao];
+  let origem: HTMLElement;
+  let posicao: number;
+  let escolhido: string;
+
+  const grupos = [...new Set(catalogo.map(tipo => tipo.categoriaEn))].sort();
+  for (const nome of ["", ...grupos]) {
+    const rotulo = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "proposito";
+    radio.value = nome;
+    radio.checked = !nome;
+    const texto = document.createElement("span");
+    texto.textContent = nome || "All purposes";
+    rotulo.className = "opcao";
+    rotulo.dataset.rotulo = texto.textContent;
+    rotulo.append(radio, texto);
+    categoria.append(rotulo);
+  }
+
+  function selecionar(id: string) {
+    escolhido = id;
+    for (const item of galeria.querySelectorAll("button")) {
+      item.setAttribute("aria-pressed", String(item.dataset.id === id));
+    }
+    const tipo = catalogo.find(t => t.id === id)!;
+    const { imagem } = tipo;
+    exemplo.src = exemplos[imagem.arquivo];
+    exemplo.alt = `${tipo.nomeEn} example`;
+    fonte.href = imagem.fonte;
+    fonte.textContent = imagem.origem;
+    licenca.href = imagem.urlLicenca;
+    licenca.textContent = imagem.licenca;
+    previa.querySelector("#autor-grafico")!.textContent = ("autorEn" in imagem && imagem.autorEn) || imagem.autor;
+    previa.querySelector("#limitacao-grafico")!.textContent = tipo.limitacaoEn;
+    previa.scrollTop = 0;
+    dialogo.querySelector("#nome-grafico")!.textContent = tipo.nomeEn;
+    aplicar.disabled = id === ids[posicao];
+  }
+
+  function listar() {
+    const grupo = categoria.querySelector<HTMLInputElement>("input:checked")!;
+    const tipos = filtrar(grupo.value, variaveis.value);
+    galeria.replaceChildren(...tipos.map(tipo => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.dataset.id = tipo.id;
+      item.setAttribute("aria-label", tipo.nomeEn);
+      item.innerHTML = grafico(tipo.id, paletas.get(origem)!);
+      item.append(tipo.nomeEn);
+      item.addEventListener("click", () => {
+        selecionar(tipo.id);
+        if (matchMedia("(max-width: 700px)").matches) {
+          dialogo.classList.add("detalhando");
+          voltar.focus();
+        }
+      });
+      return item;
+    }));
+    dialogo.querySelector<HTMLElement>("#sem-graficos")!.hidden = tipos.length > 0;
+    galeria.parentElement!.scrollTop = 0;
+    previa.hidden = !tipos.length;
+    if (!tipos.length) {
+      aplicar.disabled = true;
+      return;
+    }
+    selecionar(tipos.some(t => t.id === escolhido) ? escolhido : tipos[0].id);
+  }
+
+  voltar.addEventListener("click", () => {
+    dialogo.classList.remove("detalhando");
+    galeria.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+  });
+  categoria.addEventListener("change", listar);
+  variaveis.addEventListener("change", listar);
+  dialogo.querySelector("#fechar-graficos")!.addEventListener("click", () => dialogo.close());
+  dialogo.querySelector("#cancelar-graficos")!.addEventListener("click", () => dialogo.close());
+  aplicar.addEventListener("click", () => {
+    ids[posicao] = escolhido;
+    dialogo.close();
+    for (const [grade, cores] of paletas) grade.innerHTML = graficos(cores, ids);
+    origem.querySelectorAll("button")[posicao].focus({ preventScroll: true });
+  });
+
+  function abrir(evento: MouseEvent) {
+    const botao = evento.target instanceof Element && evento.target.closest("button[data-posicao]");
+    if (!(botao instanceof HTMLButtonElement)) return;
+    origem = botao.parentElement!;
+    posicao = Number(botao.dataset.posicao);
+    escolhido = ids[posicao];
+    dialogo.classList.remove("detalhando");
+    categoria.querySelector("input")!.checked = true;
+    variaveis.value = "";
+    listar();
+    dialogo.showModal();
+    galeria.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
+  }
+
+  return {
+    registrar(grade: HTMLElement, cores: string[], atualizar: boolean) {
+      if (!paletas.has(grade)) grade.addEventListener("click", abrir);
+      paletas.set(grade, cores);
+      if (atualizar) grade.innerHTML = graficos(cores, ids);
+    },
+  };
+}

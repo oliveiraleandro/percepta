@@ -1,0 +1,211 @@
+/* ---------- Fontes ---------- */
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("./fontes/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("./fontes/ibm-plex-mono.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+/* ---------- Tema ---------- */
+
+:root {
+    color-scheme: light;
+
+    --fonte:
+        "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto,
+        sans-serif;
+    --fonte-dados:
+        "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --raio: 8px;
+
+    /* O destaque permanece claro mesmo quando o fundo muda. */
+    --destaque: #f7f7f4;
+    --fundo: var(--destaque);
+    --superficie: #ffffff;
+    --fundo-avaliacao: rgb(0 0 0 / 2.8%);
+    --borda: #dfe2e6;
+    --contorno-marca: rgb(0 0 0 / 6%);
+
+    --texto: #2b2f36;
+    --texto-secundario: #525252;
+    --texto-suave: #6b7280;
+    --selecao-radio: #d4d4d4;
+
+    --ok-fundo: #e6f4ea;
+    --ok-texto: #1e7a3c;
+    --atencao-fundo: #fdf3dc;
+    --atencao-texto: #8a5a00;
+    --critico-fundo: #fde7e7;
+    --critico-texto: #b42318;
+}
+
+:root:has(#tema[aria-checked="true"]) {
+    color-scheme: dark;
+
+    --fundo: #101216;
+    --superficie: #1b1e24;
+    --fundo-avaliacao: rgb(255 255 255 / 4%);
+    --borda: #424853;
+    --contorno-marca: rgb(255 255 255 / 24%);
+
+    --texto: #f0f2f6;
+    --texto-secundario: #d4d4d4;
+    --texto-suave: #afb7c5;
+    --selecao-radio: #525252;
+
+    --ok-fundo: #17392e;
+    --ok-texto: #87dfb4;
+    --atencao-fundo: #42331c;
+    --atencao-texto: #ffd186;
+    --critico-fundo: #492527;
+    --critico-texto: #ffaba5;
+}
+
+/* ---------- Base e tipografia ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --linha-grade: color-mix(in srgb, var(--texto) 3%, transparent);
+    --reforco-grade: color-mix(in srgb, var(--texto) 2%, transparent);
+    margin: 0;
+    background-color: var(--fundo);
+    background-image:
+        linear-gradient(to right, var(--linha-grade) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--linha-grade) 1px, transparent 1px),
+        linear-gradient(to right, var(--reforco-grade) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--reforco-grade) 1px, transparent 1px);
+    background-size:
+        12px 12px,
+        12px 12px,
+        60px 60px,
+        60px 60px;
+    color: var(--texto);
+    font: 14px/1.4 var(--fonte);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1 {
+    /* Compensa o espaço à esquerda do P da marca. */
+    margin-inline-start: -2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.12;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* ---------- Opções de seleção única ---------- */
+
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.opcao {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4px;
+    padding: 6px 5px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Reserva a largura do texto em medium ao trocar a seleção. */
+.opcao span,
+.opcao::after {
+    grid-area: 1 / 2;
+}
+
+.opcao::after {
+    content: attr(data-rotulo);
+    visibility: hidden;
+    font-weight: 500;
+}
+
+.opcao:has(input:not(:checked)) {
+    color: var(--texto-suave);
+}
+
+.opcao input {
+    appearance: none;
+    width: 25px;
+    height: 15px;
+    margin: 3px 0;
+    background: var(--texto-secundario);
+    mask: url("./deselecionado.svg") center / contain no-repeat;
+    cursor: inherit;
+}
+
+.opcao input:not(:checked) {
+    background: color-mix(in srgb, var(--borda) 35%, var(--texto-suave));
+}
+
+.opcao input:checked {
+    mask-image: url("./selecionado.svg");
+}
+
+.opcao:has(input:focus-visible) {
+    outline: 2px solid var(--selecao-radio);
+    outline-offset: 2px;
+}
+
+.opcao:has(input:checked) {
+    box-shadow: inset 0 -1px var(--selecao-radio);
+    font-weight: 500;
+}
+
+@media (forced-colors: active) {
+    .opcao input {
+        appearance: auto;
+        mask: none;
+    }
+    .opcao input:checked {
+        mask-image: none;
+    }
+}

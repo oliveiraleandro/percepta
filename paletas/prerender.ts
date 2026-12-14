@@ -46,6 +46,9 @@ if (import.meta.main) {
     await Bun.write(`dist/${fonte}-OFL.txt`, Bun.file(`paletas/fontes/${fonte}-OFL.txt`));
   }
   await Bun.write("dist/percepta.png", Bun.file("paletas/percepta.png"));
+  for (const nome of new Bun.Glob("*.txt").scanSync("graficos/licencas")) {
+    await Bun.write(`dist/licencas/${nome}`, Bun.file(`graficos/licencas/${nome}`));
+  }
   await Bun.write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${Bun.escapeHTML(canonical)}</loc></url>

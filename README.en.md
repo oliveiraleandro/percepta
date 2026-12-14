@@ -89,7 +89,9 @@ Percepta does not automatically correct similar color pairs. Calculation accurac
 | File | Responsibility |
 | --- | --- |
 | [`paletas/index.html`](paletas/index.html) | App interface. |
-| [`paletas/paletas.css`](paletas/paletas.css) | Styles. |
+| [`paletas/base.css`](paletas/base.css) | Fonts, themes, base styles and radio groups. |
+| [`paletas/paletas.css`](paletas/paletas.css) | Page layout, color controls, swatches and evaluation. |
+| [`paletas/seletor-graficos.css`](paletas/seletor-graficos.css) | Chart previews and chart selection dialog. |
 | [`paletas/paletas.ts`](paletas/paletas.ts) | Screen updates and events. |
 | [`paletas/geracao.ts`](paletas/geracao.ts) | Palette generation and duplicate removal. |
 | [`paletas/cor.ts`](paletas/cor.ts) | Color conversions, CIEDE2000, and vision simulation. |

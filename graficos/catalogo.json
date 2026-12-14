@@ -1,0 +1,839 @@
+[
+  {
+    "id": "histograma",
+    "nome": "Histograma",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": "Intervalo",
+    "eixoY": "Frequência calculada",
+    "usoPrincipal": "Mostrar como os valores se distribuem.",
+    "limitacao": "A escolha dos intervalos pode distorcer a distribuição.",
+    "imagem": {
+      "arquivo": "imagens/histograma.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/histogram.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/histogram.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Histogram",
+    "categoriaEn": "Distribution",
+    "limitacaoEn": "Avoid it when the sample is small. Changing the bin width can make patterns appear or disappear."
+  },
+  {
+    "id": "boxplot",
+    "nome": "Boxplot",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": "Valor",
+    "usoPrincipal": "Resumir mediana, quartis e valores atípicos.",
+    "limitacao": "Os limites das hastes podem ser difíceis de interpretar.",
+    "imagem": {
+      "arquivo": "imagens/boxplot.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/boxplot_1D_vertical.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/boxplot_1D_vertical.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Box plot",
+    "categoriaEn": "Distribution",
+    "limitacaoEn": "Avoid it when readers need to see individual values or may be unfamiliar with quartiles and whiskers."
+  },
+  {
+    "id": "violino",
+    "nome": "Violino",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": "Grupo opcional",
+    "eixoY": "Valor",
+    "usoPrincipal": "Mostrar a forma e a densidade da distribuição.",
+    "limitacao": "Com poucos dados, a suavização pode sugerir padrões frágeis.",
+    "imagem": {
+      "arquivo": "imagens/violino.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Colohisto",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ggplot2_PlantGrowth_violin_plot.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/7/74/Ggplot2_PlantGrowth_violin_plot.svg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "nomeEn": "Violin plot",
+    "categoriaEn": "Distribution",
+    "limitacaoEn": "Avoid it with small samples. Smoothing can make random fluctuations look like meaningful peaks."
+  },
+  {
+    "id": "medidor",
+    "nome": "Medidor (Gauge)",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Indicar a posição de um valor em uma escala.",
+    "limitacao": "Ocupa muito espaço para uma medida.",
+    "imagem": {
+      "arquivo": "imagens/medidor.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Gauge/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Gauge/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Gauge",
+    "categoriaEn": "Indicator",
+    "limitacaoEn": "Avoid it when comparing several values. Each gauge takes up a lot of space for a single number."
+  },
+  {
+    "id": "barras-horizontais",
+    "nome": "Barras horizontais",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar categorias com nomes longos ou mostrar rankings.",
+    "limitacao": "Muitas categorias exigem espaço vertical.",
+    "imagem": {
+      "arquivo": "imagens/barras-horizontais.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_swap_axes.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_swap_axes.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Horizontal bars",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when a long list would force readers to scroll back and forth to compare bars."
+  },
+  {
+    "id": "colunas-verticais",
+    "nome": "Colunas verticais",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Categoria",
+    "eixoY": "Valor",
+    "usoPrincipal": "Comparar valores entre categorias ou períodos.",
+    "limitacao": "Rótulos longos podem se sobrepor.",
+    "imagem": {
+      "arquivo": "imagens/colunas-verticais.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Columns",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when category labels are long or numerous enough to overlap."
+  },
+  {
+    "id": "linhas",
+    "nome": "Linhas",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Tempo",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Valor",
+    "usoPrincipal": "Acompanhar tendências no tempo.",
+    "limitacao": "Evite ligar categorias sem ordem ou sobrepor muitas séries.",
+    "imagem": {
+      "arquivo": "imagens/linhas.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/Regular/Line/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/Regular/Line/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Line chart",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it for unordered categories. Connecting the points suggests a sequence."
+  },
+  {
+    "id": "area",
+    "nome": "Área",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Tempo",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Valor",
+    "usoPrincipal": "Destacar a magnitude de uma série temporal.",
+    "limitacao": "Áreas sobrepostas podem esconder séries menores.",
+    "imagem": {
+      "arquivo": "imagens/area.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/area.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/area.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Area chart",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it when several overlapping areas could hide smaller values."
+  },
+  {
+    "id": "rosca",
+    "nome": "Rosca (Donut)",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a participação de poucas categorias no total.",
+    "limitacao": "Arcos semelhantes dificultam comparações precisas.",
+    "imagem": {
+      "arquivo": "imagens/rosca.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Pie/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Pie/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Donut chart",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when the shares are close in size. Small differences in arc length are hard to judge."
+  },
+  {
+    "id": "dispersao",
+    "nome": "Dispersão (Scatter)",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Valor A",
+      "Valor B"
+    ],
+    "eixoX": "Valor A",
+    "eixoY": "Valor B",
+    "usoPrincipal": "Explorar a relação entre duas medidas.",
+    "limitacao": "Pontos sobrepostos podem esconder concentrações.",
+    "imagem": {
+      "arquivo": "imagens/dispersao.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/Regular/Scatter/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/Regular/Scatter/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Scatter plot",
+    "categoriaEn": "Relationship",
+    "limitacaoEn": "Avoid it when many points share the same coordinates. Overlap can hide dense clusters."
+  },
+  {
+    "id": "cascata",
+    "nome": "Cascata (Waterfall)",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Etapa",
+      "Variação"
+    ],
+    "eixoX": "Etapa",
+    "eixoY": "Valor acumulado",
+    "usoPrincipal": "Explicar como aumentos e reduções compõem o resultado.",
+    "limitacao": "Muitas etapas dificultam acompanhar o saldo.",
+    "imagem": {
+      "arquivo": "imagens/cascata.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Waterfall/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Waterfall/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Waterfall",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when there are so many steps that readers lose track of the running total."
+  },
+  {
+    "id": "funil",
+    "nome": "Funil (Funnel)",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Etapa",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar quantos participantes avançam em cada etapa.",
+    "limitacao": "Evite quando as etapas não formam uma sequência de conversão.",
+    "imagem": {
+      "arquivo": "imagens/funil.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Funnel/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Funnel/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Funnel",
+    "categoriaEn": "Flow",
+    "limitacaoEn": "Avoid it when the stages do not follow the same group through a sequence. Differences may look like drop-offs."
+  },
+  {
+    "id": "radar",
+    "nome": "Radar",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Dimensão",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar perfis em vários eixos radiais.",
+    "limitacao": "Escalas incompatíveis ou muitas séries dificultam a leitura.",
+    "imagem": {
+      "arquivo": "imagens/radar.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Radar/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Radar/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Radar",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when the axes use incompatible scales or several overlapping shapes obscure the values."
+  },
+  {
+    "id": "treemap",
+    "nome": "Treemap",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a participação das categorias pela área dos retângulos.",
+    "limitacao": "Áreas semelhantes são difíceis de comparar.",
+    "imagem": {
+      "arquivo": "imagens/treemap.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Treemap/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Treemap/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Treemap",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when readers need to compare similar values precisely. Small differences in area are hard to see."
+  },
+  {
+    "id": "mapa-coropletico",
+    "nome": "Mapa coroplético",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Região",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar padrões territoriais usando a cor das regiões.",
+    "limitacao": "Totais brutos podem refletir apenas diferenças populacionais.",
+    "imagem": {
+      "arquivo": "imagens/mapa-coropletico.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-country-map/src/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-country-map/src/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Choropleth map",
+    "categoriaEn": "Geography",
+    "limitacaoEn": "Avoid it for raw counts when populations vary widely. A high count may simply reflect a larger population."
+  },
+  {
+    "id": "cartograma",
+    "nome": "Cartograma",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Região",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Dimensionar a área de cada região conforme a medida.",
+    "limitacao": "A deformação pode dificultar o reconhecimento das regiões.",
+    "imagem": {
+      "arquivo": "imagens/cartograma.png",
+      "origem": "Wikimedia Commons",
+      "autor": "Max Roser (Our World in Data), dados da Divisão de População da ONU",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Global_population_cartogram.png",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/9/90/Global_population_cartogram.png",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "autorEn": "Max Roser (Our World in Data), data from UN Population Division"
+    },
+    "nomeEn": "Cartogram",
+    "categoriaEn": "Geography",
+    "limitacaoEn": "Avoid it when readers need to recognize boundaries or distances. Resizing regions distorts geography."
+  },
+  {
+    "id": "mapa-em-grade",
+    "nome": "Mapa em grade (Grid Map / Hex Map)",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Região",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar regiões com células de mesmo tamanho e cor variável.",
+    "limitacao": "A grade aproxima posições e pode alterar vizinhanças.",
+    "imagem": {
+      "arquivo": "imagens/mapa-em-grade.png",
+      "origem": "statebins",
+      "autor": "Bob Rudis",
+      "fonte": "https://github.com/hrbrmstr/statebins/blob/da22fb7a95143c345a266b55286f3501aa419b27/man/figures/README-continuous-1.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hrbrmstr/statebins/da22fb7a95143c345a266b55286f3501aa419b27/man/figures/README-continuous-1.png",
+      "licenca": "MIT",
+      "urlLicenca": "https://github.com/hrbrmstr/statebins/blob/da22fb7a95143c345a266b55286f3501aa419b27/DESCRIPTION",
+      "licencaLocal": "licencas/statebins.txt"
+    },
+    "nomeEn": "Grid map (hex)",
+    "categoriaEn": "Geography",
+    "limitacaoEn": "Avoid it when exact locations or shared borders matter. The grid can change which regions appear adjacent."
+  },
+  {
+    "id": "grafo",
+    "nome": "Grafo de rede",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Origem",
+      "Destino"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar conexões entre entidades.",
+    "limitacao": "Muitas ligações podem ocultar grupos e caminhos.",
+    "imagem": {
+      "arquivo": "imagens/grafo.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Graph/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Graph/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Network graph",
+    "categoriaEn": "Relationship",
+    "limitacaoEn": "Avoid it when dense connections obscure groups or make individual paths hard to follow."
+  },
+  {
+    "id": "pareto",
+    "nome": "Pareto",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Categoria",
+    "eixoY": "Valor e percentual acumulado calculado",
+    "usoPrincipal": "Identificar as categorias que mais contribuem para o total.",
+    "limitacao": "Evite quando a contribuição acumulada é irrelevante.",
+    "imagem": {
+      "arquivo": "imagens/pareto.png",
+      "origem": "Wikimedia Commons",
+      "autor": "Dense2013",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pareto_Chart_example.png",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Pareto_Chart_example.png",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "nomeEn": "Pareto chart",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when the cumulative share does not help readers decide which categories to prioritize."
+  },
+  {
+    "id": "sparkline",
+    "nome": "Sparkline",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Tempo",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Valor",
+    "usoPrincipal": "Mostrar uma tendência em pouco espaço.",
+    "limitacao": "Sem escala visível, valores exatos são difíceis de ler.",
+    "imagem": {
+      "arquivo": "imagens/sparkline.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Sparr, a partir de Sparkline dowjones.svg de Kmf164",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sparkline_dowjones_new.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sparkline_dowjones_new.svg",
+      "licenca": "CC-BY-SA-2.5",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/2.5",
+      "autorEn": "Sparr, based on Sparkline dowjones.svg by Kmf164"
+    },
+    "nomeEn": "Sparkline",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it when readers need exact values. Without a visible scale, the size of a change can be misleading."
+  },
+  {
+    "id": "bullet",
+    "nome": "Bullet chart",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Valor",
+      "Meta"
+    ],
+    "eixoX": "Escala de valores",
+    "eixoY": null,
+    "usoPrincipal": "Comparar o desempenho com uma meta.",
+    "limitacao": "Faixas de referência arbitrárias confundem a interpretação.",
+    "imagem": {
+      "arquivo": "imagens/bullet.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/facet_bullet.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/facet_bullet.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Bullet chart",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when there is no meaningful target or the reference ranges are arbitrary."
+  },
+  {
+    "id": "colunas-agrupadas",
+    "nome": "Colunas verticais agrupadas",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Valor",
+      "Subcategoria"
+    ],
+    "eixoX": "Categoria",
+    "eixoY": "Valor",
+    "usoPrincipal": "Comparar subcategorias lado a lado em cada grupo.",
+    "limitacao": "Muitas séries tornam as colunas estreitas.",
+    "imagem": {
+      "arquivo": "imagens/colunas-agrupadas.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_grouped.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_grouped.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Grouped columns",
+    "categoriaEn": "Comparison",
+    "limitacaoEn": "Avoid it when many series make the columns too narrow to compare within each group."
+  },
+  {
+    "id": "area-empilhada",
+    "nome": "Área empilhada",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Tempo",
+      "Valor",
+      "Categoria"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Total acumulado entre categorias",
+    "usoPrincipal": "Mostrar como a composição do total muda no tempo.",
+    "limitacao": "As camadas superiores não têm uma base fixa.",
+    "imagem": {
+      "arquivo": "imagens/area-empilhada.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_area.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_area.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Stacked areas",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when comparing individual trends is the priority. Upper layers have a moving baseline."
+  },
+  {
+    "id": "barras-empilhadas",
+    "nome": "Barras empilhadas",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Valor",
+      "Subcategoria"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar totais e suas partes.",
+    "limitacao": "Segmentos intermediários são difíceis de comparar.",
+    "imagem": {
+      "arquivo": "imagens/barras-empilhadas.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_bar_h.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_bar_h.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Stacked bars",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when readers need to compare middle segments. Their starting points differ across bars."
+  },
+  {
+    "id": "barras-empilhadas-100",
+    "nome": "Barras 100% empilhadas",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Valor",
+      "Subcategoria"
+    ],
+    "eixoX": "Proporção calculada",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar a composição percentual de grupos.",
+    "limitacao": "A normalização oculta as diferenças de volume absoluto.",
+    "imagem": {
+      "arquivo": "imagens/barras-empilhadas-100.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_bar_h_normalized_labeled.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/stacked_bar_h_normalized_labeled.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "100% stacked bars",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it when group totals matter. Equal bar lengths hide differences in volume."
+  },
+  {
+    "id": "bolhas",
+    "nome": "Bolhas (Bubble)",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Valor A",
+      "Valor B",
+      "Tamanho"
+    ],
+    "eixoX": "Valor A",
+    "eixoY": "Valor B",
+    "usoPrincipal": "Relacionar três medidas usando a área da bolha para a terceira.",
+    "limitacao": "É difícil comparar tamanhos com precisão.",
+    "imagem": {
+      "arquivo": "imagens/bolhas.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Bubble/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Bubble/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Bubble chart",
+    "categoriaEn": "Relationship",
+    "limitacaoEn": "Avoid it when readers need precise comparisons of the third variable. Bubble areas are hard to judge."
+  },
+  {
+    "id": "mapa-de-calor",
+    "nome": "Mapa de calor (Heatmap)",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria A",
+      "Categoria B",
+      "Intensidade"
+    ],
+    "eixoX": "Categoria A",
+    "eixoY": "Categoria B",
+    "usoPrincipal": "Identificar padrões pela cor das células de uma matriz.",
+    "limitacao": "Diferenças sutis de cor podem passar despercebidas.",
+    "imagem": {
+      "arquivo": "imagens/mapa-de-calor.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Heatmap/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Heatmap/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Heatmap",
+    "categoriaEn": "Relationship",
+    "limitacaoEn": "Avoid it when small differences matter. Similar colors can make distinct values look identical."
+  },
+  {
+    "id": "sunburst",
+    "nome": "Sunburst",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Subcategoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar níveis de uma hierarquia em anéis concêntricos.",
+    "limitacao": "Muitos níveis deixam segmentos pequenos demais.",
+    "imagem": {
+      "arquivo": "imagens/sunburst.png",
+      "origem": "Vega",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega/blob/1e9dcbd8118bc406daf1bd0095e360769e95bf7f/docs/examples/img/sunburst.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega/1e9dcbd8118bc406daf1bd0095e360769e95bf7f/docs/examples/img/sunburst.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega/blob/1e9dcbd8118bc406daf1bd0095e360769e95bf7f/LICENSE",
+      "licencaLocal": "licencas/vega.txt"
+    },
+    "nomeEn": "Sunburst",
+    "categoriaEn": "Composition",
+    "limitacaoEn": "Avoid it for deep hierarchies. Narrow outer segments can be difficult to read and compare."
+  },
+  {
+    "id": "sankey",
+    "nome": "Sankey",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Origem",
+      "Destino",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a direção e o volume de fluxos entre entidades.",
+    "limitacao": "Cruzamentos em excesso dificultam seguir um fluxo.",
+    "imagem": {
+      "arquivo": "imagens/sankey.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Sankey/images/thumbnail.png",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/Sankey/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt"
+    },
+    "nomeEn": "Sankey diagram",
+    "categoriaEn": "Flow",
+    "limitacaoEn": "Avoid it when many flows cross. Readers can lose track of where a flow starts and ends."
+  },
+  {
+    "id": "gantt",
+    "nome": "Gantt",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Atividade",
+      "Início",
+      "Fim"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Atividade",
+    "usoPrincipal": "Visualizar a duração e a sobreposição de atividades.",
+    "limitacao": "Muitas tarefas e dependências congestionam a leitura.",
+    "imagem": {
+      "arquivo": "imagens/gantt.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_gantt.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/bar_gantt.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Gantt chart",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it when overlapping tasks and dependencies make the schedule difficult to follow."
+  },
+  {
+    "id": "slope",
+    "nome": "Slope chart",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Período",
+      "Valor",
+      "Categoria"
+    ],
+    "eixoX": "Período",
+    "eixoY": "Valor",
+    "usoPrincipal": "Comparar a mudança de cada categoria entre dois momentos.",
+    "limitacao": "Muitos cruzamentos dificultam identificar trajetórias.",
+    "imagem": {
+      "arquivo": "imagens/slope.png",
+      "origem": "Vega-Lite",
+      "autor": "University of Washington Interactive Data Lab",
+      "fonte": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/line_slope.png",
+      "urlOriginal": "https://raw.githubusercontent.com/vega/vega-lite/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/compiled/line_slope.png",
+      "licenca": "BSD-3-Clause",
+      "urlLicenca": "https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/LICENSE",
+      "licencaLocal": "licencas/vega-lite.txt"
+    },
+    "nomeEn": "Slope chart",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it when many lines cross or when changes between the two endpoints matter."
+  },
+  {
+    "id": "bump",
+    "nome": "Bump chart",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Tempo",
+      "Posição",
+      "Categoria"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Posição",
+    "usoPrincipal": "Acompanhar mudanças de posição em um ranking.",
+    "limitacao": "As posições ocultam a magnitude das diferenças.",
+    "imagem": {
+      "arquivo": "imagens/bump.png",
+      "origem": "ggbump",
+      "autor": "David Sjöberg",
+      "fonte": "https://github.com/davidsjoberg/ggbump/blob/fe6d5c7a974d4ae421b295cf81974394df481111/man/figures/README-main_plot-1.png",
+      "urlOriginal": "https://raw.githubusercontent.com/davidsjoberg/ggbump/fe6d5c7a974d4ae421b295cf81974394df481111/man/figures/README-main_plot-1.png",
+      "licenca": "MIT",
+      "urlLicenca": "https://github.com/davidsjoberg/ggbump/blob/fe6d5c7a974d4ae421b295cf81974394df481111/LICENSE.md",
+      "licencaLocal": "licencas/ggbump.txt"
+    },
+    "nomeEn": "Bump chart",
+    "categoriaEn": "Change over time",
+    "limitacaoEn": "Avoid it when the size of the gap matters. A change in rank says little about the difference in values."
+  }
+]

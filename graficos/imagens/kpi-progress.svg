@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" width="512" height="320" role="img" aria-labelledby="title desc">
+  <!-- Adapted from guibranco/progressbar, templates/progress.svg.
+       Copyright (c) 2025 Guilherme Branco Stracini. MIT, see ../licencas/progressbar.txt. -->
+  <title id="title">Monthly orders</title>
+  <desc id="desc">750 orders out of a target of 1,000. Progress is 75%.</desc>
+  <rect width="512" height="320" fill="#fff"/>
+  <g fill="#252935" font-family="Verdana, Geneva, sans-serif">
+    <text x="36" y="60" font-size="24">Monthly orders</text>
+    <text x="32" y="157" font-size="92" font-weight="700">750</text>
+    <text x="36" y="207" font-size="22" fill="#525b6b">Goal of 1,000</text>
+    <text x="476" y="207" text-anchor="end" font-size="24" font-weight="700">75%</text>
+  </g>
+  <g transform="translate(36 230)">
+    <defs>
+      <clipPath id="progress_clip">
+        <rect rx="13" width="440" height="26"/>
+      </clipPath>
+    </defs>
+    <rect rx="13" width="440" height="26" fill="#dfe6f0"/>
+    <rect width="330" height="26" fill="#3969d6" clip-path="url(#progress_clip)"/>
+  </g>
+</svg>

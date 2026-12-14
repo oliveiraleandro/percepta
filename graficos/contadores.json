@@ -1,0 +1,112 @@
+[
+  {
+    "id": "big-number",
+    "nome": "Contador simples",
+    "nomeEn": "Big Number",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Destacar um total ou uma medida pontual.",
+    "limitacao": "Um número isolado não mostra se o resultado melhorou ou atingiu a meta.",
+    "limitacaoEn": "Avoid it when readers need a benchmark. A single number cannot show whether performance improved or met a goal.",
+    "imagem": {
+      "arquivo": "imagens/big-number.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberTotal/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt",
+      "avisoLocal": "licencas/superset-NOTICE.txt",
+      "alteracoes": "Nenhuma.",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberTotal/images/thumbnail.png"
+    }
+  },
+  {
+    "id": "kpi-comparison",
+    "nome": "Contador com variação",
+    "nomeEn": "KPI Comparison",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Valor atual",
+      "Valor de referência"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a diferença entre o resultado atual e uma referência.",
+    "limitacao": "Períodos não equivalentes distorcem a comparação. Com base zero, a variação percentual é indefinida.",
+    "limitacaoEn": "Avoid comparing periods of different lengths. A percentage change is undefined when the starting value is zero.",
+    "imagem": {
+      "arquivo": "imagens/kpi-comparison.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberPeriodOverPeriod/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt",
+      "avisoLocal": "licencas/superset-NOTICE.txt",
+      "alteracoes": "Nenhuma.",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberPeriodOverPeriod/images/thumbnail.png"
+    }
+  },
+  {
+    "id": "kpi-trend",
+    "nome": "Contador com tendência",
+    "nomeEn": "KPI Trend",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Tempo",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Valor",
+    "usoPrincipal": "Mostrar o valor mais recente e sua trajetória em uma minilinha.",
+    "limitacao": "A linha compacta dificulta a leitura de valores exatos ou de pequenas oscilações.",
+    "limitacaoEn": "Avoid it when readers need exact historical values. A compact trend line can hide small changes.",
+    "imagem": {
+      "arquivo": "imagens/kpi-trend.png",
+      "origem": "Apache Superset",
+      "autor": "The Apache Software Foundation",
+      "fonte": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberWithTrendline/images/thumbnail.png",
+      "licenca": "Apache-2.0",
+      "urlLicenca": "https://github.com/apache/superset/blob/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/LICENSE.txt",
+      "licencaLocal": "licencas/superset.txt",
+      "avisoLocal": "licencas/superset-NOTICE.txt",
+      "alteracoes": "Nenhuma.",
+      "urlOriginal": "https://raw.githubusercontent.com/apache/superset/0de7df73d2c6bb99c4a8095b629bf3b4a20b1f45/superset-frontend/plugins/plugin-chart-echarts/src/BigNumber/BigNumberWithTrendline/images/thumbnail.png"
+    }
+  },
+  {
+    "id": "kpi-progress",
+    "nome": "Contador com progresso",
+    "nomeEn": "KPI Progress",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Valor realizado",
+      "Meta"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar quanto da meta já foi alcançado.",
+    "limitacao": "Evite metas indefinidas ou iguais a zero. Uma barra limitada a 100% pode esconder o excedente.",
+    "limitacaoEn": "Avoid it when the target is missing or zero. A bar capped at 100% can also hide how far a result exceeded its goal.",
+    "imagem": {
+      "arquivo": "imagens/kpi-progress.svg",
+      "origem": "ProgressBar",
+      "autor": "Guilherme Branco Stracini",
+      "fonte": "https://github.com/guibranco/progressbar/blob/f63dda77e2e822765db8a97c14efe26b2063a467/templates/progress.svg",
+      "licenca": "MIT",
+      "urlLicenca": "https://github.com/guibranco/progressbar/blob/f63dda77e2e822765db8a97c14efe26b2063a467/LICENSE",
+      "licencaLocal": "licencas/progressbar.txt",
+      "alteracoes": "Modelo adaptado para um cartão com dados fictícios, título, valor, meta e percentual acima da barra. Cores e dimensões ajustadas.",
+      "urlOriginal": "https://raw.githubusercontent.com/guibranco/progressbar/f63dda77e2e822765db8a97c14efe26b2063a467/templates/progress.svg"
+    }
+  }
+]

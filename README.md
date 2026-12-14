@@ -89,7 +89,9 @@ O Percepta não corrige automaticamente pares de cores semelhantes. A precisão 
 | Arquivo | Responsabilidade |
 | --- | --- |
 | [`paletas/index.html`](paletas/index.html) | Interface do aplicativo. |
-| [`paletas/paletas.css`](paletas/paletas.css) | Estilos. |
+| [`paletas/base.css`](paletas/base.css) | Fontes, temas, estilos básicos e opções de seleção única. |
+| [`paletas/paletas.css`](paletas/paletas.css) | Página, controles de cor, amostras e avaliação. |
+| [`paletas/seletor-graficos.css`](paletas/seletor-graficos.css) | Gráficos da página inicial e modal de seleção. |
 | [`paletas/paletas.ts`](paletas/paletas.ts) | Atualização da tela e eventos. |
 | [`paletas/geracao.ts`](paletas/geracao.ts) | Geração de paletas e remoção de duplicatas. |
 | [`paletas/cor.ts`](paletas/cor.ts) | Conversões de cor, CIEDE2000 e simulação de visão. |
