@@ -20,6 +20,7 @@ A referência é o preenchimento sólido sRGB de cada amostra, com 8 bits por ca
 | Formato | Conteúdo do arquivo | Uso |
 | --- | --- | --- |
 | Power BI (.zip) | Três temas JSON independentes, um por paleta | Power BI Desktop |
+| Tableau Desktop (.zip) | Três TXT, modelo TPS e guia de instalação | [Plano de validação](tableau-desktop.pt-BR.md) |
 | CSS | Um bloco `:root` com variáveis como `--percepta-monochromatic-01` e valores HEX | Sites e aplicações |
 | JSON | Versão do esquema, modo aplicado e lista ordenada de paletas com identificador, nome e lista de cores HEX | Código e integrações |
 | CSV | Uma linha por amostra com `palette,index,hex,r,g,b,vision`, índice a partir de 1 e RGB inteiro de 0 a 255 | Planilhas e análise |
@@ -34,7 +35,7 @@ Usar nomes como `percepta-3366cc.svg`. O modo de visão não altera os nomes dos
 
 A [documentação da Microsoft](https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom) descreve uma lista de cores de dados por tema. O Power BI pode gerar cores adicionais ao esgotar a lista. A garantia de fidelidade cobre os valores fornecidos no arquivo.
 
-**Tableau na etapa seguinte.** Para [Tableau Desktop 2025.3 ou posterior](https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm), oferecer blocos de HEX separados por paleta para colar em Paste Swatches. Para versões anteriores, considerar três blocos XML de tipo `regular` para incorporar a Preferences.tps, preservando preferências existentes. Usar cores discretas para evitar interpolação. A Color Wheel do Percepta percorre matizes e não equivale à escala contínua sequencial do Tableau.
+**Tableau Desktop.** Para [Tableau Desktop 2025.3 ou posterior](https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm), oferecer blocos de HEX separados por paleta para colar em Paste Swatches. Para versões anteriores, incluir três blocos XML de tipo `regular` para incorporar a Preferences.tps, preservando preferências existentes. Usar cores discretas para evitar interpolação. A Color Wheel do Percepta percorre matizes e não equivale à escala contínua sequencial do Tableau.
 
 Avaliar depois Adobe Swatch Exchange (ASE) e tokens de design conforme demanda. Validar importação nas ferramentas de destino antes de anunciar compatibilidade.
 

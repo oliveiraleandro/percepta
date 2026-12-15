@@ -44,15 +44,56 @@ function codigoBase(corBase: string) {
 }
 
 export function nomeArquivo(formato: keyof typeof formatos, corBase: string) {
-  const prefixo = formato === "zip" ? "percepta-powerbi" : "percepta";
-  return `${prefixo}-${codigoBase(corBase)}.${formato}`;
+  const prefixo = formato === "zip" ? "percepta-powerbi" : formato === "tableau" ? "percepta-tableau" : "percepta";
+  return `${prefixo}-${codigoBase(corBase)}.${extensao(formato)}`;
+}
+
+function idArquivo(id: string) {
+  return id === "sequential" ? "color-wheel" : id;
+}
+
+async function tableau({ palettes }: Dados, corBase: string) {
+  const { zipSync, strToU8 } = await import("fflate");
+  const base = codigoBase(corBase);
+  const arquivos: Record<string, Uint8Array> = {};
+  const blocos = palettes.map(({ id, name, colors }) => {
+    const valores = colors.map(hex => hex.slice(1)).join(", ");
+    arquivos[`percepta-tableau-${idArquivo(id)}-${base}.txt`] = strToU8(valores);
+    const amostras = colors.map(hex => `      <color>${hex}</color>`).join("\n");
+    return `    <color-palette name="Percepta ${base} - ${name}" type="regular">
+${amostras}
+    </color-palette>`;
+  });
+  arquivos[`percepta-tableau-${base}.tps`] = strToU8(`<?xml version="1.0" encoding="UTF-8"?>
+<workbook>
+  <preferences>
+${blocos.join("\n")}
+  </preferences>
+</workbook>
+`);
+  arquivos[`percepta-tableau-guide-${base}.txt`] = strToU8(`Tableau Desktop 2025.3 and later
+Open Format > Workbook > Color Palettes > Categorical > Create Custom Palette.
+Name your palette. Choose Paste Swatches and paste the contents of ONE palette TXT file.
+For a single color, use Add Swatch. Save and repeat for each palette.
+Choose a different name if you have already saved a palette with this name.
+
+Tableau Desktop 2025.2 and earlier
+Close Tableau and back up Preferences.tps in My Tableau Repository.
+Do not replace that file. Open the included TPS template in a text editor.
+Copy only the three <color-palette>...</color-palette> blocks into the existing
+<preferences> element in Preferences.tps. If absent, create <preferences> inside
+<workbook>. Rename any conflicting palettes. Save and restart Tableau Desktop.
+
+https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm
+`);
+  return zipSync(arquivos, { level: 0 });
 }
 
 export async function powerBI({ palettes, vision }: Dados, corBase: string) {
   const { zipSync, strToU8 } = await import("fflate");
   const temas = palettes.map(({ id, name, colors }) => {
     const tema = { name: `Percepta - ${name} (${vision})`, dataColors: colors };
-    const paleta = id === "sequential" ? "color-wheel" : id;
+    const paleta = idArquivo(id);
     return [`percepta-powerbi-${paleta}-${codigoBase(corBase)}.json`, strToU8(JSON.stringify(tema, null, 2))];
   });
   return zipSync(Object.fromEntries(temas), { level: 0 });
@@ -98,6 +139,7 @@ async function png(prancha: Blob) {
 
 export const formatos = {
   zip: "Power BI",
+  tableau: "Tableau Desktop",
   css: "CSS",
   json: "JSON",
   csv: "CSV",
@@ -105,8 +147,13 @@ export const formatos = {
   png: "PNG",
 };
 
+export function extensao(formato: keyof typeof formatos) {
+  return formato === "tableau" ? "zip" : formato;
+}
+
 export async function arquivo(formato: keyof typeof formatos, dados: Dados, corBase: string): Promise<Blob> {
   switch (formato) {
+    case "tableau": return new Blob([await tableau(dados, corBase)], { type: "application/zip" });
     case "zip": return new Blob([await powerBI(dados, corBase)], { type: "application/zip" });
     case "css": return new Blob([css(dados)], { type: "text/css;charset=utf-8" });
     case "json": return new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });

@@ -42,7 +42,7 @@ export function comparar(hexes: string[], visao: Visao) {
   return paresComAtencao(avaliar(hexes, visao).matriz);
 }
 
-const fmtDE = new Intl.NumberFormat("en-US", {
+export const fmtDE = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
@@ -59,7 +59,7 @@ export function pares(
     `<div class="par__cor" style="background:${simular(hexes[i], visao)}">${controleCor(i + 1, hexes[i])}</div>`;
   const itens = problemas.map(({ i, j, de }) => {
     const critico = de < 5;
-    return `<li class="par"><div class="par__cores">${cor(j)}${cor(i)}</div><span class="etiqueta etiqueta--${critico ? "critico" : "atencao"}">ΔE ${fmtDE.format(de)} :: ${critico ? "Very similar" : "Similar"}</span></li>`;
+    return `<li class="par" data-par="${i}-${j}"><div class="par__cores">${cor(j)}${cor(i)}</div><span class="etiqueta etiqueta--${critico ? "critico" : "atencao"}">ΔE ${fmtDE.format(de)} :: ${critico ? "Very similar" : "Similar"}</span></li>`;
   });
   const reserva = '<li aria-hidden="true"></li>'.repeat(
     Math.max(0, reservar - itens.length),

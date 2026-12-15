@@ -74,6 +74,8 @@ Abra **Export palettes** no cabeçalho e clique em um formato para baixar as tr�
 
 Para **Power BI**, descompacte o ZIP e importe o JSON da paleta desejada como tema de relatório. O download JSON separado contém as três paletas no formato do Percepta.
 
+Para **Tableau Desktop**, descompacte o ZIP. A partir de 2025.3, crie uma paleta categórica em **Formatar → Pasta de trabalho → Paletas de cores** e cole o conteúdo de um TXT por vez em **Paste Swatches**. Até 2025.2, siga o guia do ZIP para incorporar os blocos do modelo TPS ao `Preferences.tps` existente, preservando as outras preferências.
+
 Com uma simulação ativa, a prévia e os arquivos usam as cores de fundo das amostras. Desmarque **Use simulated colors** para usar os códigos HEX dos rótulos, incluindo as edições manuais. Essa escolha vale apenas enquanto o diálogo estiver aberto.
 
 ## Entenda os resultados

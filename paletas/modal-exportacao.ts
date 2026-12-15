@@ -1,5 +1,5 @@
 import { VISOES, type Visao } from "./cor";
-import { arquivo, formatos, nomeArquivo, preparar, type Cores, type Dados } from "./exportacao";
+import { arquivo, extensao, formatos, nomeArquivo, preparar, type Cores, type Dados } from "./exportacao";
 
 export function criarExportacao(contexto: () => { corBase: string; visao: Visao }) {
   const estado = new Map<string, Cores>();
@@ -40,9 +40,12 @@ export function criarExportacao(contexto: () => { corBase: string; visao: Visao 
     const nome = formatos[formato];
     const botao = document.createElement("button");
     botao.type = "button";
-    botao.setAttribute("aria-label", `Download ${nome}${formato === "zip" ? " themes (ZIP)" : ""}`);
-    botao.innerHTML = `<span>${nome}${formato === "zip" ? "<small>3 themes · Unzip and import one JSON</small>" : ""}</span>
-      <code>.${formato}</code>
+    const tipo = extensao(formato);
+    const dica = formato === "zip" ? "3 themes · Unzip and import one JSON"
+      : formato === "tableau" ? "3 palettes · Paste Swatches or TPS template" : "";
+    botao.setAttribute("aria-label", `Download ${nome}${formato === "zip" ? " themes" : ""}${tipo === "zip" ? " (ZIP)" : ""}`);
+    botao.innerHTML = `<span>${nome}${dica ? `<small>${dica}</small>` : ""}</span>
+      <code>.${tipo}</code>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icone-download"/></svg>`;
     botao.addEventListener("click", async () => {
       erro.textContent = "";

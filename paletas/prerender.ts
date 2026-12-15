@@ -31,7 +31,7 @@ export function prerender(html: string) {
     // Só a visão normal precisa de conteúdo. Os demais modos determinam o espaço reservado.
     const normal = comparar(hexes, "normal");
     const maximo = Math.max(...(Object.keys(VISOES) as Visao[]).map(m => comparar(hexes, m).length));
-    const limite = 8; // duas linhas de quatro colunas no desktop
+    const limite = 6; // Maior limite entre os breakpoints (duas linhas de três pares).
     const itens = pares(hexes, "normal", normal.slice(0, limite), Math.min(maximo, limite));
     preencher(`avaliacao-${nome}`, `<div class="avaliacao inicial">${itens}</div><button type="button" class="alternar-pares" inert>Show more</button>`);
   }

@@ -13,10 +13,24 @@
 }
 
 #exportar {
+    position: relative;
     background: var(--texto);
     color: var(--fundo);
     padding: 0 14px;
     height: 34px;
+}
+
+#ponto-exportacao {
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    box-shadow: 0 0 0 2px var(--fundo);
+}
+
+#estado-exportacao {
+    margin: -8px 0 12px;
+    font-size: 13px;
+    color: var(--ok-texto);
 }
 
 #exportar:hover {

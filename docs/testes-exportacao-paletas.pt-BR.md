@@ -6,19 +6,19 @@ O teste começa na página publicada e termina quando alguém usa as cores do ar
 2. **Fidelidade** — um leitor independente recupera as três paletas com as cores esperadas, na mesma ordem e quantidade, inclusive repetições.
 3. **Uso** — o aplicativo de destino consegue usar o arquivo sem correção manual do conteúdo.
 
-Este documento descreve testes propostos. A [especificação de exportação](exportacao-paletas.pt-BR.md) define os formatos. A [suíte atual](../tests/exportacao.test.ts) verifica a geração de CSS, JSON, CSV, SVG e ZIP em memória nos quatro modos de visão. O PNG e o fluxo de download precisam de um navegador.
+Este documento descreve testes propostos. A [especificação de exportação](exportacao-paletas.pt-BR.md) define os formatos. A [suíte atual](../tests/exportacao.test.ts) verifica a geração de CSS, JSON, CSV, SVG e ambos os ZIP em memória nos quatro modos de visão. O PNG e o fluxo de download precisam de um navegador.
 
 ## Roteiro de execução
 
 1. Rodar `bun test` e `bun run build`. Servir a pasta `dist` por HTTP com um servidor estático. Registrar a revisão, eventuais alterações locais, sistema e versão do navegador.
 2. Em um perfil limpo, executar os cenários abaixo. Antes de abrir **Export palettes**, anotar por paleta e posição o HEX do rótulo e a cor de fundo calculada da amostra, convertida de RGB para HEX. Usar os fundos para a aparência simulada e os rótulos para as cores originais. Em visão normal, exigir que coincidam.
-3. Conferir a prévia do diálogo contra essa referência. Para cada formato, clicar uma vez e salvar em uma pasta vazia por cenário. Conferir nome `percepta-<base>.<extensão>` ou `percepta-powerbi-<base>.zip`, com base em minúsculas sem #. Exigir tamanho positivo, conclusão sem erro e leitura completa. O diálogo deve continuar aberto e o botão voltar a ficar disponível.
+3. Conferir a prévia do diálogo contra essa referência. Para cada formato, clicar uma vez e salvar em uma pasta vazia por cenário. Conferir nome `percepta-<base>.<extensão>`, `percepta-powerbi-<base>.zip` ou `percepta-tableau-<base>.zip`, com base em minúsculas sem #. Exigir tamanho positivo, conclusão sem erro e leitura completa. O diálogo deve continuar aberto e o botão voltar a ficar disponível.
 4. Ler os bytes salvos, sem chamar o gerador do Percepta para produzir o resultado esperado. Comparar cada posição com a referência da página. A comparação entre formatos é complementar, pois todos podem compartilhar o mesmo erro.
 5. Usar esses mesmos arquivos nos aplicativos da tabela. Guardar os originais e as evidências de cada resultado.
 
 ## Cenários
 
-| ID | Ação | Resultado esperado nos seis formatos |
+| ID | Ação | Resultado esperado nos sete formatos |
 | --- | --- | --- |
 | A | Abrir o build pela primeira vez e exportar sem tocar nos controles | As três paletas já estão preenchidas na ordem Monochromatic, Complementary Range e Color Wheel. Modo normal e opção de simulação oculta. |
 | B | Em visão normal, editar duas posições da mesma paleta para #3366CC | As duas posições permanecem. As demais paletas continuam iguais. |
@@ -35,6 +35,7 @@ Este documento descreve testes propostos. A [especificação de exportação](ex
 | CSV | Ler com parser CSV. Exigir cabeçalho palette,index,hex,r,g,b,vision e uma linha por amostra. Índice reinicia em 1 por paleta. Conferir cada canal inteiro de 0 a 255 contra o HEX. | Importar no Excel ou LibreOffice como UTF-8 com delimitador vírgula. Conferir sete colunas, HEX como texto e canais numéricos. No caso cinza, exigir 14 linhas de dados. Registrar a configuração regional. |
 | SVG | Analisar como XML, exigir três grupos pelos IDs, conferir retângulos, preenchimentos opacos e rótulos por posição. Renderizar em navegador. | Abrir no Inkscape ou outro editor vetorial. Selecionar e recolorir um bloco isolado em uma cópia. Conferir se os demais blocos e rótulos permanecem intactos. |
 | PNG | Decodificar com leitor PNG independente. Na geometria atual de 1776 × 968, ler o centro de cada bloco em (140 + 136 × coluna, 269 + 264 × linha), contando do zero. Exigir RGB exato e alfa 255. Nas posições vazias, conferir o fundo #F7F7F4. | Inserir em um slide e conferir nomes, HEX, legibilidade e ausência de cortes. Medir as cores no arquivo original, pois o slide pode redimensionar a imagem. |
+| ZIP do Tableau Desktop | Conferir os três TXT com HEX separados por vírgula, o guia e os três grupos regular do TPS contra a prévia. | Seguir o [roteiro do Tableau](tableau-desktop.pt-BR.md). |
 | ZIP do Power BI | Extrair com leitor diferente de fflate, verificando integridade. Exigir três nomes no padrão `percepta-powerbi-<paleta>-<base>.json` para monochromatic, complementary e color-wheel. Validar os três contra o esquema Microsoft da versão testada. Conferir name distinto e dataColors completo e ordenado. | No Power BI Desktop, importar cada JSON extraído separadamente em relatório limpo. Usar gráfico com séries ordenadas sem cores manuais e conferir as primeiras cores atribuídas. Para paleta unitária, testar uma série. Registrar versão e captura de cada tema. |
 
 Para o Power BI, usar como referência a [documentação de temas da Microsoft](https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom). Guardar a versão do esquema junto ao resultado. O JSON genérico do Percepta é uma integração separada. A comparação no gráfico cobre somente as posições fornecidas pelo tema.

@@ -35,6 +35,36 @@ import big_number from "../graficos/imagens/big-number.png";
 import kpi_comparison from "../graficos/imagens/kpi-comparison.png";
 import kpi_trend from "../graficos/imagens/kpi-trend.png";
 import kpi_progress from "../graficos/imagens/kpi-progress.svg";
+import waffle from "../graficos/imagens/waffle.svg";
+import barras_divergentes from "../graficos/imagens/barras-divergentes.svg";
+import ridgeline from "../graficos/imagens/ridgeline.png";
+import matriz_correlacao from "../graficos/imagens/matriz-correlacao.png";
+import area_polar from "../graficos/imagens/area-polar.svg";
+import mapa_fluxos from "../graficos/imagens/mapa-fluxos.png";
+import semaforo from "../graficos/imagens/semaforo.png";
+import kpi_meta from "../graficos/imagens/kpi-meta.gif";
+import avaliacao from "../graficos/imagens/avaliacao.svg";
+import pizza from "../graficos/imagens/pizza.jpg";
+import dumbbell from "../graficos/imagens/dumbbell.jpg";
+import dot_plot from "../graficos/imagens/dot-plot.jpg";
+import calendario from "../graficos/imagens/calendario.jpg";
+import colunas_linha from "../graficos/imagens/colunas-linha.jpg";
+import coropletico_simbolos from "../graficos/imagens/coropletico-simbolos.jpg";
+import cordas from "../graficos/imagens/cordas.jpg";
+import lollipop from "../graficos/imagens/lollipop.jpg";
+import borboleta from "../graficos/imagens/borboleta.jpg";
+import piramide_populacional from "../graficos/imagens/piramide-populacional.jpg";
+import streamgraph from "../graficos/imagens/streamgraph.jpg";
+import area_empilhada_100 from "../graficos/imagens/area-empilhada-100.jpg";
+import candlestick from "../graficos/imagens/candlestick.png";
+import beeswarm from "../graficos/imagens/beeswarm.jpg";
+import densidade from "../graficos/imagens/densidade.jpg";
+import hexbin from "../graficos/imagens/hexbin.jpg";
+import circulos_aninhados from "../graficos/imagens/circulos-aninhados.jpg";
+import mapa_simbolos from "../graficos/imagens/mapa-simbolos.jpg";
+import coordenadas_paralelas from "../graficos/imagens/coordenadas-paralelas.jpg";
+import progresso_radial from "../graficos/imagens/progresso-radial.png";
+import progresso_segmentado from "../graficos/imagens/progresso-segmentado.jpg";
 
 export const exemplos: Record<string, string> = {
   "imagens/histograma.png": histograma,
@@ -74,4 +104,34 @@ export const exemplos: Record<string, string> = {
   "imagens/kpi-comparison.png": kpi_comparison,
   "imagens/kpi-trend.png": kpi_trend,
   "imagens/kpi-progress.svg": kpi_progress,
+  "imagens/waffle.svg": waffle,
+  "imagens/barras-divergentes.svg": barras_divergentes,
+  "imagens/ridgeline.png": ridgeline,
+  "imagens/matriz-correlacao.png": matriz_correlacao,
+  "imagens/area-polar.svg": area_polar,
+  "imagens/mapa-fluxos.png": mapa_fluxos,
+  "imagens/semaforo.png": semaforo,
+  "imagens/kpi-meta.gif": kpi_meta,
+  "imagens/avaliacao.svg": avaliacao,
+  "imagens/pizza.jpg": pizza,
+  "imagens/dumbbell.jpg": dumbbell,
+  "imagens/dot-plot.jpg": dot_plot,
+  "imagens/calendario.jpg": calendario,
+  "imagens/colunas-linha.jpg": colunas_linha,
+  "imagens/coropletico-simbolos.jpg": coropletico_simbolos,
+  "imagens/cordas.jpg": cordas,
+  "imagens/lollipop.jpg": lollipop,
+  "imagens/borboleta.jpg": borboleta,
+  "imagens/piramide-populacional.jpg": piramide_populacional,
+  "imagens/streamgraph.jpg": streamgraph,
+  "imagens/area-empilhada-100.jpg": area_empilhada_100,
+  "imagens/candlestick.png": candlestick,
+  "imagens/beeswarm.jpg": beeswarm,
+  "imagens/densidade.jpg": densidade,
+  "imagens/hexbin.jpg": hexbin,
+  "imagens/circulos-aninhados.jpg": circulos_aninhados,
+  "imagens/mapa-simbolos.jpg": mapa_simbolos,
+  "imagens/coordenadas-paralelas.jpg": coordenadas_paralelas,
+  "imagens/progresso-radial.png": progresso_radial,
+  "imagens/progresso-segmentado.jpg": progresso_segmentado,
 };

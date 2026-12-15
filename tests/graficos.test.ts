@@ -2,10 +2,19 @@ import { expect, test } from "bun:test";
 import { catalogo, grafico, graficos, recomendacoes } from "../paletas/graficos";
 import { prerender } from "../paletas/prerender";
 import { exemplos } from "../paletas/exemplos";
-import { filtrar } from "../paletas/seletor-graficos";
+import { filtrar, perguntas } from "../paletas/seletor-graficos";
+
+test("cada finalidade tem uma pergunta curta no subtítulo do explorador", () => {
+  const categorias = [...new Set(catalogo.map(tipo => tipo.categoriaEn))].sort();
+  expect(Object.keys(perguntas).sort()).toEqual(categorias);
+  for (const pergunta of Object.values(perguntas)) {
+    expect(pergunta.endsWith("?")).toBe(true);
+    expect(pergunta.length).toBeLessThanOrEqual(56);
+  }
+});
 
 test("cada tipo do catálogo produz um desenho distinto, inclusive com uma só cor", () => {
-  expect(new Set(catalogo.map(tipo => tipo.id)).size).toBe(37);
+  expect(new Set(catalogo.map(tipo => tipo.id)).size).toBe(67);
   const desenhos = catalogo.map(({ id, nomeEn }) => {
     const svg = grafico(id, ["#336699"]);
     expect(svg).toContain(`aria-label="${nomeEn}"`);
@@ -30,14 +39,24 @@ test("a troca afeta apenas a posição escolhida e usa as cores de cada paleta",
 });
 
 test("o propósito e a quantidade de variáveis filtram em conjunto", () => {
-  expect(filtrar("", "")).toHaveLength(37);
-  expect(filtrar("Geography", "2")).toHaveLength(4);
+  expect(filtrar("", "")).toHaveLength(67);
+  expect(filtrar("Geography", "2")).toHaveLength(5);
   expect(filtrar("Geography", "1")).toHaveLength(0);
-  expect(filtrar("", "1")).toHaveLength(5);
-  expect(filtrar("Indicator", "1").map(t => t.id)).toEqual(["medidor", "big-number"]);
+  expect(filtrar("", "1")).toHaveLength(8);
+  expect(filtrar("Indicator", "1").map(t => t.id)).toEqual(["medidor", "big-number", "semaforo", "avaliacao"]);
   expect(filtrar("Indicator", "2").map(t => t.id)).toEqual([
-    "kpi-comparison", "kpi-trend", "kpi-progress",
+    "kpi-comparison", "kpi-trend", "kpi-progress", "kpi-meta", "progresso-radial", "progresso-segmentado",
   ]);
+});
+
+test("cada visualização aparece nos filtros correspondentes aos seus campos", () => {
+  for (const tipo of catalogo) {
+    expect(tipo.quantidadeVariaveis).toBe(tipo.variaveis.length);
+    expect([1, 2, 3, 5]).toContain(tipo.quantidadeVariaveis);
+    expect(filtrar(tipo.categoriaEn, String(tipo.quantidadeVariaveis))).toContain(tipo);
+    expect(tipo.usoPrincipal.trim()).toBeTruthy();
+    expect(tipo.limitacao.trim()).toBeTruthy();
+  }
 });
 
 test("todos os exemplos têm arquivo, crédito, licença, propósito e limitação em inglês", async () => {

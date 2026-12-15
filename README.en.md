@@ -74,6 +74,8 @@ Open **Export palettes** in the header and click a format to download all three 
 
 For **Power BI**, unzip the download and import the JSON file for your chosen palette as a report theme. The separate JSON download contains all three palettes in Percepta’s format.
 
+For **Tableau Desktop**, unzip the download. In 2025.3 and later, create a categorical palette under **Format → Workbook → Color Palettes** and paste one palette TXT at a time into **Paste Swatches**. In 2025.2 and earlier, follow the included guide to merge the TPS template blocks into your existing `Preferences.tps` while preserving other preferences.
+
 When a simulation is active, the preview and files use the swatch background colors. Uncheck **Use simulated colors** to export the HEX labels, including manual edits. This choice lasts until you close the dialog.
 
 ## Understanding the results

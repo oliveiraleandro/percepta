@@ -894,5 +894,703 @@
     "nomeEn": "Bump chart",
     "categoriaEn": "Change over time",
     "limitacaoEn": "Avoid it when the size of the gap matters. A change in rank says little about the difference in values."
+  },
+  {
+    "id": "waffle",
+    "nome": "Gráfico de waffle",
+    "nomeEn": "Waffle Chart",
+    "categoriaEn": "Composition",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a participação de cada categoria em uma grade de 100 células.",
+    "usoPrincipalEn": "Show how a total splits across categories. Each square in a 10 × 10 grid represents one percent.",
+    "limitacao": "Evite quando frações de ponto percentual importam. O arredondamento pode ocultar grupos pequenos.",
+    "limitacaoEn": "Avoid it when fractions of a percentage point matter. Rounding can hide small groups.",
+    "imagem": {
+      "arquivo": "imagens/waffle.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Michel Bakni",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Square_Pie_Chart_-_Waffle_Chart.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/0/05/Square_Pie_Chart_-_Waffle_Chart.svg",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "barras-divergentes",
+    "nome": "Barras divergentes",
+    "nomeEn": "Diverging Bars",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Pergunta",
+      "Resposta",
+      "Quantidade"
+    ],
+    "eixoX": "Percentual por resposta",
+    "eixoY": "Pergunta",
+    "usoPrincipal": "Comparar a proporção de respostas favoráveis e desfavoráveis em várias perguntas.",
+    "usoPrincipalEn": "Compare agreement and disagreement across survey questions by placing opposing responses on either side of a common midpoint.",
+    "limitacao": "Evite quando as respostas não têm ordem ou ponto central significativo.",
+    "limitacaoEn": "Avoid it when the responses have no natural order or meaningful midpoint.",
+    "imagem": {
+      "arquivo": "imagens/barras-divergentes.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Derek Jansen, Grad Coach",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Likert_scale_diverging_stacked_bar_chart_example.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Likert_scale_diverging_stacked_bar_chart_example.svg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "ridgeline",
+    "nome": "Curvas de densidade sobrepostas",
+    "nomeEn": "Ridgeline Plot",
+    "categoriaEn": "Distribution",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Grupo",
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Grupo",
+    "usoPrincipal": "Comparar picos e dispersão de uma medida entre grupos ou períodos.",
+    "usoPrincipalEn": "Compare the peaks and spread of a measurement across groups, such as wages by year.",
+    "limitacao": "Evite com poucas observações por grupo. A suavização pode criar picos enganosos.",
+    "limitacaoEn": "Avoid it with few observations per group. Smoothing can suggest peaks that the data do not support.",
+    "imagem": {
+      "arquivo": "imagens/ridgeline.png",
+      "origem": "Wikimedia Commons",
+      "autor": "Msrasnw",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ridgelineplot.png",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Ridgelineplot.png",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "matriz-correlacao",
+    "nome": "Matriz de correlação",
+    "nomeEn": "Correlation Matrix",
+    "categoriaEn": "Relationship",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Variável A",
+      "Variável B",
+      "Coeficiente"
+    ],
+    "eixoX": "Variável A",
+    "eixoY": "Variável B",
+    "usoPrincipal": "Identificar pares de variáveis com correlação positiva ou negativa em uma tabela de coeficientes.",
+    "usoPrincipalEn": "Scan a table of pairwise coefficients for strong positive or negative correlations.",
+    "limitacao": "Evite para investigar relações não lineares ou valores atípicos. Examine os pares em gráficos de dispersão.",
+    "limitacaoEn": "Use scatter plots to check for curves or outliers. A single coefficient can hide both.",
+    "imagem": {
+      "arquivo": "imagens/matriz-correlacao.png",
+      "origem": "Wikimedia Commons",
+      "autor": "BlueEcho45",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Correlation_matrix_before_clustering.png",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Correlation_matrix_before_clustering.png",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "area-polar",
+    "nome": "Área polar",
+    "nomeEn": "Polar Area Chart",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar magnitudes em um ciclo, como chuva por mês, com setores de mesmo ângulo e área proporcional ao valor.",
+    "usoPrincipalEn": "Compare magnitudes around a cycle, such as monthly rainfall. Each sector has the same angle and an area proportional to its value.",
+    "limitacao": "Evite para valores negativos ou diferenças pequenas. Barras facilitam a comparação precisa.",
+    "limitacaoEn": "Avoid it for negative values or small differences. Bars make close values easier to compare.",
+    "imagem": {
+      "arquivo": "imagens/area-polar.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Michel Bakni",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Polar_area_diagram.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Polar_area_diagram.svg",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "mapa-fluxos",
+    "nome": "Mapa de fluxos",
+    "nomeEn": "Flow Map",
+    "categoriaEn": "Geography",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Origem",
+      "Destino",
+      "Volume"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a direção e o volume de deslocamentos entre lugares pela orientação e espessura das setas.",
+    "usoPrincipalEn": "Show where people or goods move. Arrows indicate direction and line widths show volume.",
+    "limitacao": "Evite quando muitas rotas se cruzam. Uma matriz de origem e destino facilita a leitura nesses casos.",
+    "limitacaoEn": "Use an origin–destination matrix when many routes overlap and individual paths become hard to follow.",
+    "imagem": {
+      "arquivo": "imagens/mapa-fluxos.png",
+      "origem": "Wikimedia Commons",
+      "autor": "Samwyatta",
+      "fonte": "https://commons.wikimedia.org/wiki/File:FlowMap.png",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/8/8c/FlowMap.png",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "pizza",
+    "nome": "Pizza",
+    "nomeEn": "Pie Chart",
+    "categoriaEn": "Composition",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar como poucas categorias dividem um total.",
+    "usoPrincipalEn": "Show how a few categories divide a whole, such as shares of a budget.",
+    "limitacao": "Evite com muitas fatias ou diferenças pequenas. Barras facilitam a comparação.",
+    "limitacaoEn": "Use bars when there are many slices or their sizes are close.",
+    "imagem": {
+      "arquivo": "imagens/pizza.jpg",
+      "origem": "Medicina 2022, 58(8), 1120, Fig. 2",
+      "autor": "© 2022 Ibrahim Alnaami, Mohammad Tauheed Ahmad, Mohammed Abid Khan, Khaled A. Amer, Abdullah Alsaedan, Abdulaziz Alanazi, Sarah Alkhonizy, Abdulaziz Alamri",
+      "fonte": "https://doi.org/10.3390/medicina58081120",
+      "urlOriginal": "https://mdpi-res.com/medicina/medicina-58-01120/article_deploy/html/images/medicina-58-01120-g002-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "dumbbell",
+    "nome": "Pontos conectados",
+    "nomeEn": "Dumbbell Chart",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Antes",
+      "Depois"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar duas medidas por grupo e destacar a distância entre elas.",
+    "usoPrincipalEn": "Compare two values per group, such as scores before and after training. The connecting line shows the gap.",
+    "limitacao": "Evite se os valores tiverem unidades diferentes ou se a trajetória intermediária importar.",
+    "limitacaoEn": "Avoid it for different units or when the path between the two observations matters.",
+    "imagem": {
+      "arquivo": "imagens/dumbbell.jpg",
+      "origem": "International Journal of Molecular Sciences 2026, 27(14), 6184, Fig. 2",
+      "autor": "© 2026 Wen-Hsien Lin, Chia-Ni Hsiung, Wen-Yu Lien, Martin Sieber",
+      "fonte": "https://doi.org/10.3390/ijms27146184",
+      "urlOriginal": "https://mdpi-res.com/ijms/ijms-27-06184/article_deploy/html/images/ijms-27-06184-g002-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "dot-plot",
+    "nome": "Gráfico de pontos",
+    "nomeEn": "Dot Plot",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar valores de várias categorias em uma escala comum.",
+    "usoPrincipalEn": "Compare many categories on one scale. Sort the dots to make a ranking easy to scan.",
+    "limitacao": "Evite quando o leitor precisa ver como cada total se divide em partes.",
+    "limitacaoEn": "Use stacked bars when readers need to see what makes up each total.",
+    "imagem": {
+      "arquivo": "imagens/dot-plot.jpg",
+      "origem": "Healthcare 2026, 14(12), 1604, Fig. 1",
+      "autor": "© 2026 Harun Ünal, Gültaç Erfidan, Ömer Kümet, Murat Koç, Zeynep Karaman Özlü",
+      "fonte": "https://doi.org/10.3390/healthcare14121604",
+      "urlOriginal": "https://mdpi-res.com/healthcare/healthcare-14-01604/article_deploy/html/images/healthcare-14-01604-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "calendario",
+    "nome": "Calendário de calor",
+    "nomeEn": "Calendar Heatmap",
+    "categoriaEn": "Change over time",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Data",
+      "Valor"
+    ],
+    "eixoX": "Semana",
+    "eixoY": "Dia da semana",
+    "usoPrincipal": "Localizar picos diários e padrões semanais, como dias de maior movimento.",
+    "usoPrincipalEn": "Find busy days and recurring weekly patterns by mapping daily totals to calendar cells.",
+    "limitacao": "Evite para valores exatos ou datas esparsas. Diferencie dias sem dados de dias com valor zero.",
+    "limitacaoEn": "Avoid it for sparse dates or exact comparisons. Distinguish missing days from zero values.",
+    "imagem": {
+      "arquivo": "imagens/calendario.jpg",
+      "origem": "Water 2022, 14(18), 2834, Fig. 6",
+      "autor": "© 2022 Drew Meyers, Qinmin Zheng, Fábio Duarte, Carlo Ratti, Harold F. Hemond, Marcel van der Blom, Alex W.C. van der Helm, Andrew J. Whittle",
+      "fonte": "https://doi.org/10.3390/w14182834",
+      "urlOriginal": "https://mdpi-res.com/water/water-14-02834/article_deploy/html/images/water-14-02834-g006-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "colunas-linha",
+    "nome": "Colunas e linha",
+    "nomeEn": "Combo Chart",
+    "categoriaEn": "Change over time",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Período",
+      "Medida das colunas",
+      "Medida da linha"
+    ],
+    "eixoX": "Período",
+    "eixoY": "Valores das duas medidas",
+    "usoPrincipal": "Comparar duas séries no mesmo período, como precipitação e temperatura mensais.",
+    "usoPrincipalEn": "Compare two series over the same periods, such as monthly rainfall and temperature.",
+    "limitacao": "Evite escalas duplas que façam séries distintas parecerem correlacionadas.",
+    "limitacaoEn": "Avoid dual axes that make unrelated trends appear to move together.",
+    "imagem": {
+      "arquivo": "imagens/colunas-linha.jpg",
+      "origem": "Agronomy 2020, 10(9), 1329, Fig. 1",
+      "autor": "© 2020 Fan Fan, Hongyan Zhang, Gabriela Alandia, Laichao Luo, Zhenling Cui, Xinsheng Niu, Ruili Liu, Xiaoning Zhang, Yu Zhang, Fusuo Zhang",
+      "fonte": "https://doi.org/10.3390/agronomy10091329",
+      "urlOriginal": "https://mdpi-res.com/agronomy/agronomy-10-01329/article_deploy/html/images/agronomy-10-01329-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "coropletico-simbolos",
+    "nome": "Coroplético com símbolos",
+    "nomeEn": "Choropleth with Symbols",
+    "categoriaEn": "Geography",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Região",
+      "Taxa",
+      "Magnitude"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Relacionar uma taxa regional à magnitude de outra medida usando cor e área dos círculos.",
+    "usoPrincipalEn": "Map a rate with regional shading and a second measure with circle area, such as incidence and total cases.",
+    "limitacao": "Evite quando os círculos ocultarem a cor de regiões pequenas.",
+    "limitacaoEn": "Use separate maps if the circles obscure the shading of smaller regions.",
+    "imagem": {
+      "arquivo": "imagens/coropletico-simbolos.jpg",
+      "origem": "International Journal of Environmental Research and Public Health 2021, 18(10), 5164, Fig. 6",
+      "autor": "© 2021 Daniel A. Griffith, Yongwan Chun",
+      "fonte": "https://doi.org/10.3390/ijerph18105164",
+      "urlOriginal": "https://mdpi-res.com/ijerph/ijerph-18-05164/article_deploy/html/images/ijerph-18-05164-g006-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "cordas",
+    "nome": "Diagrama de cordas",
+    "nomeEn": "Chord Diagram",
+    "categoriaEn": "Flow",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Origem",
+      "Destino",
+      "Volume"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Destacar os maiores fluxos entre grupos pela largura das faixas.",
+    "usoPrincipalEn": "Spot the largest exchanges between groups by following the widest ribbons.",
+    "limitacao": "Evite com muitos cruzamentos ou quando a direção de cada fluxo for essencial.",
+    "limitacaoEn": "Avoid it when ribbons overlap heavily or readers need to trace the direction of every flow.",
+    "imagem": {
+      "arquivo": "imagens/cordas.jpg",
+      "origem": "Pathogens 2026, 15(9), 899, Fig. 1",
+      "autor": "© 2026 Camila Koutsodontis Cerqueira-Cézar, Evelyn Cristine da Silva, Aryele Nunes da Cruz Encide Sampaio, Evelyn Fernanda Flores Caron, Wanderson Sirley Reis Teixeira, Emanoelli Aparecida Rodrigues dos Santos, Larissa de Abreu Albano, Gustavo Guimarães Fernandes Viana, Larissa Soares de Araujo, João Pessoa Araújo Junior, Carlo Spanu, Fábio Sossai Possebon, Juliano Gonçalves Pereira",
+      "fonte": "https://doi.org/10.3390/pathogens15090899",
+      "urlOriginal": "https://mdpi-res.com/pathogens/pathogens-15-00899/article_deploy/html/images/pathogens-15-00899-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "lollipop",
+    "nome": "Gráfico de pirulitos",
+    "nomeEn": "Lollipop Chart",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Ordenar categorias com uma haste da origem até cada valor.",
+    "usoPrincipalEn": "Rank categories with a line from a common baseline to each dot.",
+    "limitacao": "Evite quando a linha de base não tiver significado. Use apenas pontos nesse caso.",
+    "limitacaoEn": "Use a dot plot when the baseline has no meaningful interpretation.",
+    "imagem": {
+      "arquivo": "imagens/lollipop.jpg",
+      "origem": "Journal of Theoretical and Applied Electronic Commerce Research 2026, 21(1), 4, Fig. 11",
+      "autor": "© 2025 Mohammed Avvad, T. Radha Ramanan, Muhammad Shafi Keelath, B. M. Rijas",
+      "fonte": "https://doi.org/10.3390/jtaer21010004",
+      "urlOriginal": "https://mdpi-res.com/jtaer/jtaer-21-00004/article_deploy/html/images/jtaer-21-00004-g011-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "borboleta",
+    "nome": "Barras espelhadas",
+    "nomeEn": "Butterfly Chart",
+    "categoriaEn": "Comparison",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Categoria",
+      "Grupo A",
+      "Grupo B"
+    ],
+    "eixoX": "Valores em escalas espelhadas",
+    "eixoY": "Categoria",
+    "usoPrincipal": "Comparar dois grupos nas mesmas categorias com barras opostas.",
+    "usoPrincipalEn": "Compare two groups across the same categories using mirrored bars.",
+    "limitacao": "Evite para diferenças pequenas. Pontos conectados mostram melhor a distância.",
+    "limitacaoEn": "Use connected dots when small gaps between groups matter.",
+    "imagem": {
+      "arquivo": "imagens/borboleta.jpg",
+      "origem": "Water 2022, 14(24), 4002, Fig. 3",
+      "autor": "© 2022 Honghua Zhou, Yaning Chen, Zhaoxia Ye, Yupeng Li, Chenggang Zhu",
+      "fonte": "https://doi.org/10.3390/w14244002",
+      "urlOriginal": "https://mdpi-res.com/water/water-14-04002/article_deploy/html/images/water-14-04002-g003-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "piramide-populacional",
+    "nome": "Pirâmide populacional",
+    "nomeEn": "Population Pyramid",
+    "categoriaEn": "Distribution",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Faixa etária",
+      "Grupo",
+      "População"
+    ],
+    "eixoX": "População",
+    "eixoY": "Faixa etária",
+    "usoPrincipal": "Comparar a estrutura etária de dois grupos em faixas equivalentes.",
+    "usoPrincipalEn": "Compare the age structures of two populations using matching age bands.",
+    "limitacao": "Evite faixas de larguras desiguais. Para populações de tamanhos distintos, compare proporções.",
+    "limitacaoEn": "Avoid unequal age bands. Compare percentages when population sizes differ substantially.",
+    "imagem": {
+      "arquivo": "imagens/piramide-populacional.jpg",
+      "origem": "Social Sciences 2023, 12(8), 431, Fig. 1",
+      "autor": "© 2023 Roberto Sánchez-Cabrero, Lidia Mañoso-Pacheco, Ana Cristina León-Mejía",
+      "fonte": "https://doi.org/10.3390/socsci12080431",
+      "urlOriginal": "https://mdpi-res.com/socsci/socsci-12-00431/article_deploy/html/images/socsci-12-00431-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "streamgraph",
+    "nome": "Fluxo de áreas",
+    "nomeEn": "Streamgraph",
+    "categoriaEn": "Change over time",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Tempo",
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Camadas em torno de uma base móvel",
+    "usoPrincipal": "Explorar como o volume e a composição de várias séries mudam no tempo.",
+    "usoPrincipalEn": "Explore how the volume and mix of several series shift over time. Each band's thickness represents its value.",
+    "limitacao": "Evite para comparar valores exatos. A linha de base se desloca ao longo do tempo.",
+    "limitacaoEn": "Avoid exact comparisons because the baseline moves over time.",
+    "imagem": {
+      "arquivo": "imagens/streamgraph.jpg",
+      "origem": "Buildings 2023, 13(2), 274, Fig. 2",
+      "autor": "© 2023 Enrique Calderón, Matías Valenzuela, Vinicius Minatogawa, Hernán Pinto",
+      "fonte": "https://doi.org/10.3390/buildings13020274",
+      "urlOriginal": "https://mdpi-res.com/buildings/buildings-13-00274/article_deploy/html/images/buildings-13-00274-g002-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "area-empilhada-100",
+    "nome": "Área 100% empilhada",
+    "nomeEn": "100% Stacked Area",
+    "categoriaEn": "Change over time",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Tempo",
+      "Categoria",
+      "Valor"
+    ],
+    "eixoX": "Tempo",
+    "eixoY": "Percentual",
+    "usoPrincipal": "Mostrar mudanças de participação entre categorias ao longo do tempo.",
+    "usoPrincipalEn": "Track how category shares change over time, with each period totaling 100%.",
+    "limitacao": "Evite se a variação do total importar ou se houver períodos com total zero.",
+    "limitacaoEn": "Avoid it when changes in total volume matter or any period has a zero total.",
+    "imagem": {
+      "arquivo": "imagens/area-empilhada-100.jpg",
+      "origem": "Current Oncology 2025, 32(1), 32, Fig. 1",
+      "autor": "© 2025 Qingqing Hu, Kuan-Chih Huang, Ko Nakajo, Yongjing Zhang, Hong Qiu",
+      "fonte": "https://doi.org/10.3390/curroncol32010032",
+      "urlOriginal": "https://mdpi-res.com/curroncol/curroncol-32-00032/article_deploy/html/images/curroncol-32-00032-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "candlestick",
+    "nome": "Gráfico de velas",
+    "nomeEn": "Candlestick Chart",
+    "categoriaEn": "Change over time",
+    "quantidadeVariaveis": 5,
+    "variaveis": [
+      "Período",
+      "Abertura",
+      "Máxima",
+      "Mínima",
+      "Fechamento"
+    ],
+    "eixoX": "Período",
+    "eixoY": "Preço",
+    "usoPrincipal": "Mostrar a abertura, a máxima, a mínima e o fechamento em cada período.",
+    "usoPrincipalEn": "Show the opening, high, low and closing prices for each period.",
+    "limitacao": "Evite com apenas um preço por período. Uma vela não revela a ordem dos extremos.",
+    "limitacaoEn": "Use a line for closing prices alone. Candles cannot show which extreme came first.",
+    "imagem": {
+      "arquivo": "imagens/candlestick.png",
+      "origem": "International Journal of Financial Studies 2020, 8(4), 59, Fig. 1",
+      "autor": "© 2020 Michał Dominik Stasiak",
+      "fonte": "https://doi.org/10.3390/ijfs8040059",
+      "urlOriginal": "https://mdpi-res.com/ijfs/ijfs-08-00059/article_deploy/html/images/ijfs-08-00059-g001.png",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Arquivo original sem alterações. Exibição parcial no seletor.",
+      "enquadramento": [
+        3497,
+        933,
+        0,
+        0,
+        1170,
+        933
+      ]
+    }
+  },
+  {
+    "id": "beeswarm",
+    "nome": "Enxame de pontos",
+    "nomeEn": "Beeswarm Plot",
+    "categoriaEn": "Distribution",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Grupo",
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Grupo",
+    "usoPrincipal": "Ver observações individuais e onde elas se concentram em cada grupo.",
+    "usoPrincipalEn": "See individual observations and clusters within each group. Dots spread out to avoid overlap.",
+    "limitacao": "Evite quando muitos pontos tornarem o enxame largo demais para comparar grupos.",
+    "limitacaoEn": "Switch to a density plot when crowds of dots make groups hard to compare.",
+    "imagem": {
+      "arquivo": "imagens/beeswarm.jpg",
+      "origem": "Applied Sciences 2026, 16(18), 9287, Fig. 6",
+      "autor": "© 2026 Manuel Dominguez-Rodino, Miguel Civit, Manuel Dominguez-Morales, Anton Civit",
+      "fonte": "https://doi.org/10.3390/app16189287",
+      "urlOriginal": "https://mdpi-res.com/applsci/applsci-16-09287/article_deploy/html/images/applsci-16-09287-g006-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "densidade",
+    "nome": "Curva de densidade",
+    "nomeEn": "Density Plot",
+    "categoriaEn": "Distribution",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": "Valor",
+    "eixoY": "Densidade estimada",
+    "usoPrincipal": "Examinar picos e dispersão de uma medida contínua por uma curva suavizada.",
+    "usoPrincipalEn": "Explore peaks and spread in a continuous measurement with a smoothed curve.",
+    "limitacao": "Evite com poucas observações. A suavização pode esconder ou criar picos.",
+    "limitacaoEn": "Avoid it for small samples. The smoothing setting can hide or introduce peaks.",
+    "imagem": {
+      "arquivo": "imagens/densidade.jpg",
+      "origem": "Computation 2022, 10(3), 44, Fig. 1",
+      "autor": "© 2022 Dimitris Tsamatsoulis",
+      "fonte": "https://doi.org/10.3390/computation10030044",
+      "urlOriginal": "https://mdpi-res.com/computation/computation-10-00044/article_deploy/html/images/computation-10-00044-g001-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "hexbin",
+    "nome": "Densidade hexagonal",
+    "nomeEn": "Hexbin Plot",
+    "categoriaEn": "Relationship",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Valor X",
+      "Valor Y"
+    ],
+    "eixoX": "Valor X",
+    "eixoY": "Valor Y",
+    "usoPrincipal": "Encontrar regiões densas quando muitos pares de valores se sobrepõem.",
+    "usoPrincipalEn": "Find dense regions in a crowded scatter plot by counting observations in hexagons.",
+    "limitacao": "Evite para identificar casos individuais. O tamanho das células altera a leitura.",
+    "limitacaoEn": "Use a scatter plot to inspect individual cases. Cell size can change the apparent pattern.",
+    "imagem": {
+      "arquivo": "imagens/hexbin.jpg",
+      "origem": "Journal of Marine Science and Engineering 2025, 13(6), 1143, Fig. 8",
+      "autor": "© 2025 Jiahao Ni, Hongjun Tian, Kaijie Zhang, Yihong Xue, Yang Xiong",
+      "fonte": "https://doi.org/10.3390/jmse13061143",
+      "urlOriginal": "https://mdpi-res.com/jmse/jmse-13-01143/article_deploy/html/images/jmse-13-01143-g008-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "circulos-aninhados",
+    "nome": "Círculos aninhados",
+    "nomeEn": "Circle Packing",
+    "categoriaEn": "Composition",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Grupo",
+      "Item",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar como itens se agrupam em uma hierarquia e comparar magnitudes por área.",
+    "usoPrincipalEn": "Explore a hierarchy of groups and items. The area of each inner circle represents its value.",
+    "limitacao": "Evite para comparar proporções exatas. Há espaço vazio entre os círculos.",
+    "limitacaoEn": "Avoid precise share comparisons. The gaps between circles are unused space.",
+    "imagem": {
+      "arquivo": "imagens/circulos-aninhados.jpg",
+      "origem": "Sustainability 2024, 16(17), 7392, Fig. 7",
+      "autor": "© 2024 Meelan Roopa, Rajenlall Siriram, Rojanette Coetzee",
+      "fonte": "https://doi.org/10.3390/su16177392",
+      "urlOriginal": "https://mdpi-res.com/sustainability/sustainability-16-07392/article_deploy/html/images/sustainability-16-07392-g007-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "mapa-simbolos",
+    "nome": "Mapa de símbolos proporcionais",
+    "nomeEn": "Proportional Symbol Map",
+    "categoriaEn": "Geography",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Local",
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar totais entre locais pela área dos símbolos, como registros de avistamentos.",
+    "usoPrincipalEn": "Compare totals at different locations using symbol area, such as counts of wildlife sightings.",
+    "limitacao": "Evite quando locais próximos fizerem os símbolos se sobrepor.",
+    "limitacaoEn": "Aggregate nearby locations if overlapping symbols hide smaller totals.",
+    "imagem": {
+      "arquivo": "imagens/mapa-simbolos.jpg",
+      "origem": "Animals 2026, 16(1), 113, Fig. 2",
+      "autor": "© 2025 Katia M. Nunes Sayn, Maria José Hötzel, Selene S. C. Nogueira",
+      "fonte": "https://doi.org/10.3390/ani16010113",
+      "urlOriginal": "https://mdpi-res.com/animals/animals-16-00113/article_deploy/html/images/animals-16-00113-g002-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "coordenadas-paralelas",
+    "nome": "Coordenadas paralelas",
+    "nomeEn": "Parallel Coordinates",
+    "categoriaEn": "Relationship",
+    "quantidadeVariaveis": 3,
+    "variaveis": [
+      "Observação",
+      "Dimensão",
+      "Valor"
+    ],
+    "eixoX": "Dimensão",
+    "eixoY": "Valor por dimensão",
+    "usoPrincipal": "Comparar perfis em várias medidas, com um eixo por dimensão e uma linha por observação.",
+    "usoPrincipalEn": "Compare profiles across several measures, with one axis per measure and one line per observation.",
+    "limitacao": "Evite com linhas demais. A ordem e a escala dos eixos influenciam os padrões percebidos.",
+    "limitacaoEn": "Avoid it when lines form a dense tangle. Axis order and scale affect which patterns stand out.",
+    "imagem": {
+      "arquivo": "imagens/coordenadas-paralelas.jpg",
+      "origem": "Mathematics 2021, 9(23), 3137, Fig. 7",
+      "autor": "© 2021 Kevin Fauvel, Tao Lin, Véronique Masson, Élisa Fromont, Alexandre Termier",
+      "fonte": "https://doi.org/10.3390/math9233137",
+      "urlOriginal": "https://mdpi-res.com/mathematics/mathematics-09-03137/article_deploy/html/images/mathematics-09-03137-g007-550.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
   }
 ]

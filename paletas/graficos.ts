@@ -135,6 +135,255 @@ export function grafico(id: string, cores: string[]) {
   let vista = "0 0 200 200";
 
   switch (id) {
+    case "pizza": {
+      let inicio = -90;
+      [120, 75, 54, 48, 36, 27].forEach((angulo, i) => {
+        const fim = inicio + angulo;
+        const d = `M100 100 L${polar(97, inicio)} A97 97 0 0 1 ${polar(97, fim)} Z`;
+        formas.push(svg("path", { d, fill: tom(i * 2), stroke: "var(--superficie)", "stroke-width": 4 }));
+        inicio = fim;
+      });
+      break;
+    }
+    case "dumbbell":
+      [[22, 121], [67, 177], [48, 102], [92, 162], [28, 83]].forEach(([a, b], i) => {
+        const y = 22 + 39 * i;
+        linha(`M${a} ${y} H${b}`, indiceTom(6), 6);
+        ponto(a, y, 13, indiceTom(2));
+        ponto(b, y, 13, indiceTom(10));
+      });
+      break;
+    case "dot-plot":
+    case "lollipop":
+      [182, 156, 133, 92, 72, 33].forEach((x, i) => {
+        const y = 18 + 33 * i;
+        if (id === "lollipop") linha(`M6 ${y} H${x}`, indiceTom(i * 2), 6);
+        else formas.push(svg("path", {
+          d: `M5 ${y} H195`, stroke: tom(6), "stroke-width": 3, "stroke-dasharray": "5 6", opacity: 0.45,
+        }));
+        ponto(x, y, 13, indiceTom(i * 2));
+      });
+      break;
+    case "calendario":
+      for (let dia = 0; dia < 31; dia++) {
+        const coluna = (dia + 2) % 7;
+        const nivel = coluna > 4 ? 1 : 3 + (dia * 7 % 9);
+        formas.push(svg("rect", {
+          x: 4 + coluna * 28, y: 32 + Math.floor((dia + 2) / 7) * 28,
+          width: 24, height: 24, rx: RAIO, fill: tom(nivel),
+          opacity: cores.length === 1 ? 0.2 + nivel / 14 : 1,
+        }));
+      }
+      break;
+    case "colunas-linha": {
+      const pontos = [104, 72, 84, 44, 63, 25];
+      [65, 97, 72, 114, 93, 138].forEach((h, i) => ret(5 + i * 33, 191 - h, 25, h, indiceTom(8)));
+      const d = "M" + pontos.map((y, i) => `${17 + i * 33} ${y}`).join(" L");
+      formas.push(svg("path", { d, fill: "none", stroke: "var(--superficie)", "stroke-width": 15 }));
+      linha(d, indiceTom(1));
+      pontos.forEach((y, i) => ponto(17 + i * 33, y, 9, indiceTom(1)));
+      break;
+    }
+    case "coropletico-simbolos":
+    case "mapa-simbolos": {
+      const sombreado = id === "coropletico-simbolos";
+      regioes.forEach((vertices, i) => formas.push(svg("path", {
+        d: "M" + vertices.join(" L") + "Z", fill: tom(sombreado ? [1, 8, 4, 6, 10, 2, 5][i] : 6),
+        opacity: sombreado ? 0.76 : 0.22, "stroke-linejoin": "round",
+      })));
+      [[46, 56, 18], [105, 43, 10], [158, 71, 23], [69, 114, 13],
+        [104, 94, 8], [135, 123, 14], [101, 157, 18]].forEach(([cx, cy, r]) =>
+        formas.push(svg("circle", { cx, cy, r, fill: tom(1), stroke: "var(--superficie)", "stroke-width": 4 })));
+      break;
+    }
+    case "cordas":
+      [0, 90, 180, 270].forEach((a, i) => arco(88, a + 9, a + 81, indiceTom(i * 3), 18));
+      [[10, 44, 198, 232], [49, 78, 284, 313], [102, 143, 316, 357], [148, 171, 240, 263]]
+        .forEach(([a, b, c, d], i) => {
+          const fita = `M${polar(76, a)} A76 76 0 0 1 ${polar(76, b)} Q100 100 ${polar(76, c)}
+            A76 76 0 0 1 ${polar(76, d)} Q100 100 ${polar(76, a)}Z`;
+          formas.push(svg("path", { d: fita, fill: tom(i * 3), opacity: 0.75 }));
+        });
+      break;
+    case "borboleta":
+    case "piramide-populacional": {
+      const pares = id === "borboleta"
+        ? [[83, 56], [44, 82], [62, 40], [32, 69], [72, 93], [54, 28]]
+        : [[13, 19], [20, 27], [32, 40], [47, 49], [56, 60], [62, 68],
+           [73, 73], [79, 77], [89, 83], [91, 87], [83, 81]];
+      const passo = 198 / pares.length;
+      pares.forEach(([a, b], i) => {
+        ret(96 - a, 3 + i * passo, a, passo - 4, indiceTom(2));
+        ret(104, 3 + i * passo, b, passo - 4, indiceTom(9));
+      });
+      break;
+    }
+    case "streamgraph":
+    case "area-empilhada-100": {
+      const fluxo = id === "streamgraph";
+      const bordas = fluxo
+        ? [[88, 52, 73, 23, 38, 7, 75], [94, 81, 84, 61, 75, 43, 84],
+           [102, 93, 117, 81, 111, 100, 94], [109, 139, 126, 159, 130, 148, 113],
+           [112, 148, 127, 177, 162, 193, 125]]
+        : [[6, 6, 6, 6, 6, 6, 6], [51, 38, 68, 73, 39, 55, 27],
+           [89, 104, 92, 110, 88, 126, 101], [152, 164, 119, 145, 157, 145, 169],
+           [194, 194, 194, 194, 194, 194, 194]];
+      // Percorre o limite superior e retorna pelo limite inferior da mesma camada.
+      function borda(ys: number[], volta: boolean) {
+        const passo = (volta ? -188 : 188) / (ys.length - 1);
+        let x = volta ? 194 : 6;
+        let d = `${x} ${ys[0]}`;
+        for (let i = 1; i < ys.length; i++) {
+          const meio = x + passo / 2;
+          x += passo;
+          d += fluxo ? ` C${meio} ${ys[i-1]} ${meio} ${ys[i]} ${x} ${ys[i]}` : ` L${x} ${ys[i]}`;
+        }
+        return d;
+      }
+      bordas.slice(1).forEach((base, i) => {
+        const d = `M${borda(bordas[i], false)} L${borda([...base].reverse(), true)} Z`;
+        formas.push(svg("path", { d, fill: tom(i * 3), stroke: "var(--superficie)", "stroke-width": 3 }));
+      });
+      break;
+    }
+    case "candlestick":
+      [[155, 122], [120, 77], [81, 104], [106, 136], [131, 78], [79, 41], [44, 72], [76, 52]]
+        .forEach(([abertura, fechamento], i) => {
+          const x = 16 + i * 24, y = Math.min(abertura, fechamento);
+          const h = Math.abs(fechamento - abertura);
+          const t = indiceTom(abertura > fechamento ? 2 : 9);
+          linha(`M${x} ${y - 22} V${y + h + 22}`, t, 4);
+          ret(x - 9, y, 18, h, t);
+        });
+      break;
+    case "beeswarm":
+      [[1, 2, 3, 4, 3, 2, 1, 1], [1, 1, 2, 2, 3, 4, 3, 1], [1, 3, 4, 3, 2, 1, 1, 1]]
+        .forEach((grupo, i) => grupo.forEach((n, j) => {
+          for (let k = 0; k < n; k++) ponto(16 + j * 24, 36 + i * 64 + (k - (n - 1) / 2) * 16, 7, indiceTom(i * 4 + 1));
+        }));
+      break;
+    case "densidade":
+      ["M5 175 C45 175 41 28 82 28 S114 175 195 175",
+       "M5 175 C80 175 92 65 135 65 S160 175 195 175"].forEach((d, i) => {
+        formas.push(svg("path", { d, fill: tom(2 + i * 7), opacity: 0.25 }));
+        linha(d, indiceTom(2 + i * 7), 8);
+      });
+      break;
+    case "hexbin":
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 7; x++) {
+          const nivel = 11 - 2 * Math.abs(x + y - 7) - Math.abs(x - 3) - Math.abs(y - 4);
+          if (nivel < 1) continue;
+          formas.push(svg("path", {
+            d: "M0 -13 L11 -6.5 V6.5 L0 13 L-11 6.5 V-6.5Z",
+            transform: `translate(${17 + x * 25 + y % 2 * 12.5} ${22 + y * 22})`,
+            fill: tom(nivel), opacity: cores.length === 1 ? 0.2 + nivel / 14 : 1,
+          }));
+        }
+      }
+      break;
+    case "circulos-aninhados":
+      [[100, 100, 97], [65, 80, 52], [145, 86, 25], [116, 144, 32]].forEach(([cx, cy, r]) =>
+        formas.push(svg("circle", { cx, cy, r, fill: tom(7), "fill-opacity": 0.1, stroke: tom(5), "stroke-width": 3 })));
+      [[49, 68, 26], [88, 86, 14], [63, 108, 13], [91, 56, 12], [136, 86, 10],
+        [155, 91, 8], [151, 75, 6], [105, 138, 15], [129, 150, 11], [107, 162, 6], [132, 127, 6]]
+        .forEach(([x, y, r], i) => ponto(x, y, r, indiceTom(i)));
+      break;
+    case "coordenadas-paralelas":
+      for (let i = 0; i < 5; i++) linha(`M${8 + i * 46} 10 V190`, indiceTom(6), 4);
+      [[32, 93, 54, 170, 85], [75, 47, 144, 105, 28], [160, 118, 164, 36, 119], [126, 174, 22, 82, 166]]
+        .forEach((ys, i) => linha("M" + ys.map((y, j) => `${8 + j * 46} ${y}`).join(" L"), indiceTom(i * 3), 7));
+      break;
+    case "progresso-radial":
+      formas.push(svg("circle", { cx: 100, cy: 100, r: 83, fill: "none", stroke: tom(8), "stroke-width": 24, opacity: 0.25 }));
+      arco(83, -90, 54, indiceTom(3), 24);
+      arco(83, 54, 198, indiceTom(3), 24);
+      numero("80%", 116, 50, 3);
+      break;
+    case "progresso-segmentado":
+      for (let i = 0; i < 5; i++) formas.push(svg("rect", {
+        x: 3 + i * 40, y: 82, width: 34, height: 36, rx: RAIO,
+        fill: tom(i < 3 ? 3 : 8), opacity: i < 3 ? 1 : 0.25,
+      }));
+      break;
+    case "waffle":
+      for (let i = 0; i < 100; i++) {
+        const grupo = i < 43 ? 0 : i < 70 ? 1 : i < 88 ? 2 : 3;
+        formas.push(svg("rect", {
+          x: 2 + i % 10 * 20, y: 182 - Math.floor(i / 10) * 20,
+          width: 16, height: 16, rx: 4, fill: tom(grupo * 3),
+          opacity: cores.length === 1 ? 1 - grupo * 0.24 : 1,
+        }));
+      }
+      break;
+    case "barras-divergentes":
+      [[32, 18, 51, 39], [43, 44, 24, 29], [19, 22, 46, 53],
+        [31, 39, 48, 22], [11, 32, 56, 41], [50, 36, 31, 23]]
+        .forEach(([a, b, c, d], i) => {
+          const y = 5 + i * 33;
+          ret(93 - a - b, y, a, 25, indiceTom(0));
+          ret(96 - b, y, b, 25, indiceTom(4));
+          ret(104, y, c, 25, indiceTom(7));
+          ret(107 + c, y, d, 25, indiceTom(11));
+        });
+      break;
+    case "ridgeline":
+      [136, 114, 128, 87, 62, 76].forEach((x, i) => {
+        const y = 58 + i * 27;
+        const d = `M5 ${y} C${x-40} ${y} ${x-32} ${y-50} ${x} ${y-50}
+          S${x+32} ${y} 195 ${y} Z`;
+        formas.push(svg("path", { d, fill: tom(i * 2), stroke: "var(--superficie)", "stroke-width": 3 }));
+      });
+      break;
+    case "matriz-correlacao": {
+      // O cosseno da diferença gera uma matriz simétrica com diagonal igual a 1.
+      const angulos = [0, 24, 53, 132, 168, 115];
+      angulos.forEach((a, y) => angulos.forEach((b, x) => {
+        const r = Math.cos((a - b) * Math.PI / 180);
+        formas.push(svg("rect", {
+          x: 3 + x * 33, y: 3 + y * 33, width: 29, height: 29, rx: RAIO,
+          fill: tom(Math.round((1 - r) * 5.5)), opacity: cores.length === 1 ? 0.6 + 0.4 * r : 1,
+        }));
+      }));
+      break;
+    }
+    case "area-polar":
+      [62, 90, 55, 76, 46, 65, 87, 51, 72, 96, 67, 42].forEach((r, i) => {
+        const a = i * 30 - 90;
+        const d = `M100 100 L${polar(r, a)} A${r} ${r} 0 0 1 ${polar(r, a + 30)} Z`;
+        formas.push(svg("path", { d, fill: cor(i), stroke: "var(--superficie)", "stroke-width": 3 }));
+      });
+      break;
+    case "mapa-fluxos":
+      regioes.forEach(vertices => formas.push(svg("path", {
+        d: "M" + vertices.join(" L") + "Z", fill: tom(6), opacity: 0.23,
+      })));
+      [[101, 44, 6], [157, 73, 10], [134, 125, 8], [99, 155, 5]].forEach(([x, y, w], i) => {
+        const t = indiceTom(i * 3);
+        const cx = (x + 45) / 2 + 16, cy = (y + 57) / 2 - 26;
+        linha(`M45 57 Q${cx} ${cy} ${x} ${y}`, t, w);
+        const angulo = Math.atan2(y - cy, x - cx) * 180 / Math.PI;
+        formas.push(svg("path", { d: "M-10 -9 L5 0 L-10 9 Z", fill: cor(t),
+          transform: `translate(${x} ${y}) rotate(${angulo})` }));
+      });
+      ponto(45, 57, 12, indiceTom(0));
+      break;
+    case "semaforo":
+      [0, 5, 11].forEach((tom, i) => ponto(34 + i * 66, 100, 29, indiceTom(tom)));
+      break;
+    case "kpi-meta":
+      numero("128", 98, 92);
+      numero("/ 150", 158, 52, 8);
+      break;
+    case "avaliacao":
+      for (let i = 0; i < 5; i++) {
+        formas.push(svg("path", {
+          d: "M0 -17 L5 -6 L17 -5 L8 4 L11 16 L0 10 L-11 16 L-8 4 L-17 -5 L-5 -6 Z",
+          transform: `translate(${20 + i * 40} 100)`, fill: i < 4 ? tom(i * 2) : "none",
+          stroke: tom(i * 2), "stroke-width": 3, "stroke-linejoin": "round",
+        }));
+      }
+      break;
     case "big-number":
       numero("128", 139, 112);
       break;
@@ -200,14 +449,10 @@ export function grafico(id: string, cores: string[]) {
       [20, 3, 38, 12].forEach((y, i) => {
         const x = 25 + 50 * i;
         const corpo = `M${x} ${y}c12 14 3 46 16 72s4 55 -16 86c-20 -31 -29 -60 -16 -86s4 -58 16 -72Z`;
-        // Recorte com pontas arredondadas para mostrar o fundo real do botão.
-        const recorte = `M${x - 3} ${y + 53}a3 3 0 0 1 6 0v65a3 3 0 0 1 -6 0Z`;
+        const cy = y + 91;
+        const recorte = `M${x - 6} ${cy}a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z`;
         formas.push(svg("path", { d: corpo + recorte, "fill-rule": "evenodd", fill: cor(2 * i) }));
-        formas.push(svg("circle", {
-          cx: x, cy: y + 91, r: 5, fill: cor(11 - i),
-          stroke: "var(--texto)", "stroke-width": 0.8, "stroke-opacity": 0.45,
-          "vector-effect": "non-scaling-stroke",
-        }));
+        ponto(x, cy, 5, 11 - i);
       });
       break;
     case "medidor": {

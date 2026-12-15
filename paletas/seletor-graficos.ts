@@ -2,6 +2,17 @@ import { catalogo, grafico, graficos } from "./graficos";
 
 import { exemplos } from "./exemplos";
 
+export const perguntas: Record<string, string> = {
+  "Change over time": "How has the temperature changed this week?",
+  Comparison: "Which products sold the most?",
+  Composition: "What share of my budget goes to rent, food and travel?",
+  Distribution: "How common are short and long commutes?",
+  Flow: "Where does the money come from and where does it go?",
+  Geography: "Which regions get the most rain?",
+  Indicator: "How close am I to my savings goal?",
+  Relationship: "Do people who sleep longer feel more rested?",
+};
+
 export function filtrar(categoria: string, variaveis: string) {
   return catalogo.filter(tipo =>
     (!categoria || tipo.categoriaEn === categoria) &&
@@ -10,10 +21,29 @@ export function filtrar(categoria: string, variaveis: string) {
 }
 
 export function criarSeletor() {
+  const dica = document.querySelector<HTMLElement>("#dica-graficos")!;
+  const chave = "percepta.chartTipSeen";
+  try {
+    if (!localStorage.getItem(chave)) {
+      dica.hidden = false;
+      localStorage.setItem(chave, "1");
+    }
+  } catch {
+    // O navegador pode bloquear o armazenamento local.
+    dica.hidden = false;
+  }
+  dica.querySelector("button")!.addEventListener("click", () => {
+    dica.hidden = true;
+    document.querySelector<HTMLButtonElement>("#graficos-monocromatica button")?.focus({ preventScroll: true });
+  });
+
   const dialogo = document.querySelector<HTMLDialogElement>("#seletor-graficos")!;
   const categoria = dialogo.querySelector<HTMLElement>("#categoria-graficos")!;
+  const escopo = dialogo.querySelector<HTMLElement>("#escopo-grafico")!;
+  const introducao = escopo.textContent;
   const previa = dialogo.querySelector<HTMLElement>(".previa-graficos")!;
   const exemplo = dialogo.querySelector<HTMLImageElement>("#exemplo-grafico")!;
+  const detalhe = dialogo.querySelector<SVGSVGElement>("#detalhe-grafico")!;
   const fonte = dialogo.querySelector<HTMLAnchorElement>("#fonte-grafico")!;
   const licenca = dialogo.querySelector<HTMLAnchorElement>("#licenca-grafico")!;
   const voltar = dialogo.querySelector<HTMLButtonElement>("#voltar-graficos")!;
@@ -48,13 +78,34 @@ export function criarSeletor() {
     }
     const tipo = catalogo.find(t => t.id === id)!;
     const { imagem } = tipo;
-    exemplo.src = exemplos[imagem.arquivo];
-    exemplo.alt = `${tipo.nomeEn} example`;
+    const arquivo = exemplos[imagem.arquivo];
+    const descricao = `${tipo.nomeEn} example`;
+    const recorte = "enquadramento" in imagem && imagem.enquadramento;
+    exemplo.style.display = recorte ? "none" : "block";
+    detalhe.style.display = recorte ? "block" : "none";
+    if (recorte) {
+      const [largura, altura, ...janela] = recorte;
+      detalhe.setAttribute("viewBox", janela.join(" "));
+      detalhe.setAttribute("role", "img");
+      detalhe.setAttribute("aria-label", descricao);
+      const limites = detalhe.querySelector("rect")!;
+      ["x", "y", "width", "height"].forEach((atributo, i) =>
+        limites.setAttribute(atributo, String(janela[i])));
+      const figura = detalhe.querySelector("image")!;
+      figura.setAttribute("width", String(largura));
+      figura.setAttribute("height", String(altura));
+      figura.setAttribute("href", arquivo);
+    } else {
+      exemplo.src = arquivo;
+      exemplo.alt = descricao;
+    }
     fonte.href = imagem.fonte;
-    fonte.textContent = imagem.origem;
+    fonte.textContent = imagem.origem + (recorte ? " (detail)" : "");
     licenca.href = imagem.urlLicenca;
     licenca.textContent = imagem.licenca;
-    previa.querySelector("#autor-grafico")!.textContent = ("autorEn" in imagem && imagem.autorEn) || imagem.autor;
+    const autor = ("autorEn" in imagem && imagem.autorEn) || imagem.autor;
+    previa.querySelector("#autor-grafico")!.textContent =
+      "tituloArtigo" in imagem && imagem.tituloArtigo ? autor + " " + imagem.tituloArtigo : autor;
     previa.querySelector("#uso-grafico")!.textContent = tipo.usoPrincipalEn;
     previa.querySelector("#limitacao-grafico")!.textContent = tipo.limitacaoEn;
     previa.scrollTop = 0;
@@ -64,6 +115,7 @@ export function criarSeletor() {
 
   function listar() {
     const grupo = categoria.querySelector<HTMLInputElement>("input:checked")!;
+    escopo.textContent = perguntas[grupo.value] ?? introducao;
     const tipos = filtrar(grupo.value, variaveis.value);
     galeria.replaceChildren(...tipos.map(tipo => {
       const item = document.createElement("button");
@@ -112,6 +164,7 @@ export function criarSeletor() {
   function abrir(evento: MouseEvent) {
     const botao = evento.target instanceof Element && evento.target.closest("button[data-posicao]");
     if (!(botao instanceof HTMLButtonElement)) return;
+    dica.hidden = true;
     origem = botao.parentElement!;
     posicao = Number(botao.dataset.posicao);
     escolhido = paletas.get(origem)!.ids[posicao];

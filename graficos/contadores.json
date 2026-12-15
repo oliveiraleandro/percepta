@@ -112,5 +112,156 @@
       "alteracoes": "Modelo adaptado para um cartão com dados fictícios, título, valor, meta e percentual acima da barra. Cores e dimensões ajustadas.",
       "urlOriginal": "https://raw.githubusercontent.com/guibranco/progressbar/f63dda77e2e822765db8a97c14efe26b2063a467/templates/progress.svg"
     }
+  },
+  {
+    "id": "semaforo",
+    "nome": "Indicador de semáforo",
+    "nomeEn": "Traffic Light",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Valor"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Identificar quais indicadores exigem atenção. Cada linha mostra o estado de uma medida segundo limites próprios, com cor e símbolo.",
+    "usoPrincipalEn": "Spot which KPIs need attention. Each row uses a color and a symbol to show how one metric compares with its thresholds.",
+    "limitacao": "Evite quando for preciso saber a distância até a meta. Duas medidas na mesma faixa podem ter desvios muito diferentes.",
+    "limitacaoEn": "Avoid it when readers need to know how far a value is from its target. The same status can hide very different gaps.",
+    "imagem": {
+      "arquivo": "imagens/semaforo.png",
+      "origem": "Sustainability (2024), Fig. 4",
+      "autor": "Anthony William Bennett & Simone Müller Loose",
+      "fonte": "https://www.mdpi.com/2071-1050/16/2/557#fig_body_display_sustainability-16-00557-f004",
+      "urlOriginal": "https://mdpi-res.com/sustainability/sustainability-16-00557/article_deploy/html/images/sustainability-16-00557-g004.png",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "kpi-meta",
+    "nome": "Indicador com meta",
+    "nomeEn": "KPI with Target",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Realizado",
+      "Meta"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Comparar o realizado com a meta na mesma unidade e destacar quanto falta ou sobra. O exemplo repete a comparação por ano.",
+    "usoPrincipalEn": "Compare an actual value with its target and show the shortfall or surplus. The example repeats this comparison by year.",
+    "limitacao": "Evite quando a meta e o realizado cobrem períodos ou unidades diferentes.",
+    "limitacaoEn": "Avoid it when the actual value and target cover different periods or use different units.",
+    "imagem": {
+      "arquivo": "imagens/kpi-meta.gif",
+      "origem": "Wikimedia Commons",
+      "autor": "Eitanh1230",
+      "fonte": "https://commons.wikimedia.org/wiki/File:KPI-_Planning_VS_Actual.gif",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/e/ee/KPI-_Planning_VS_Actual.gif",
+      "licenca": "CC-BY-SA-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/4.0",
+      "alteracoes": "Nenhuma."
+    }
+  },
+  {
+    "id": "avaliacao",
+    "nome": "Avaliação por estrelas",
+    "nomeEn": "Star Rating",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 1,
+    "variaveis": [
+      "Nota"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Resumir uma nota em uma escala fixa e familiar, como uma avaliação de uma a cinco estrelas.",
+    "usoPrincipalEn": "Summarize a score on a familiar fixed scale, such as a product rating from one to five stars.",
+    "limitacao": "Evite quando importa saber se as opiniões estão divididas. Mostre a distribuição das notas e o número de avaliações.",
+    "limitacaoEn": "Show the rating distribution and review count when opinions may be polarized. The same average can hide very different responses.",
+    "imagem": {
+      "arquivo": "imagens/avaliacao.svg",
+      "origem": "Wikimedia Commons",
+      "autor": "Andreas 06, baseado em WB",
+      "fonte": "https://commons.wikimedia.org/wiki/File:5of5.svg",
+      "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/0/0e/5of5.svg",
+      "licenca": "CC-BY-SA-2.5",
+      "urlLicenca": "https://creativecommons.org/licenses/by-sa/2.5",
+      "alteracoes": "Nenhuma.",
+      "autorEn": "Andreas 06, based on the original by WB"
+    }
+  },
+  {
+    "id": "progresso-radial",
+    "nome": "Progresso radial",
+    "nomeEn": "Radial Progress",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Realizado",
+      "Meta"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Mostrar a fração de uma meta concluída em um anel com percentual.",
+    "usoPrincipalEn": "Show the fraction of a goal completed using a ring and a percentage.",
+    "limitacao": "Evite quando exceder a meta for relevante. O anel completo esconde o excedente.",
+    "limitacaoEn": "Avoid it when exceeding the target matters. A full ring hides the surplus.",
+    "imagem": {
+      "arquivo": "imagens/progresso-radial.png",
+      "origem": "Healthcare 2025, 13(14), 1647, Fig. 2",
+      "autor": "© 2025 Preeyaphorn Songsorn, Pawarat Nontasil, Kornanong Yuenyongchaiwat, Noppawan Charususin, Jitanan Laosiripisan, Sasipa Buranapuntalug, Khanistha Wattanananont",
+      "fonte": "https://doi.org/10.3390/healthcare13141647",
+      "urlOriginal": "https://mdpi-res.com/healthcare/healthcare-13-01647/article_deploy/html/images/healthcare-13-01647-g002.png",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Arquivo original sem alterações. Exibição parcial no seletor.",
+      "enquadramento": [
+        1912,
+        2527,
+        16,
+        680,
+        370,
+        405
+      ]
+    }
+  },
+  {
+    "id": "progresso-segmentado",
+    "nome": "Progresso segmentado",
+    "nomeEn": "Segmented Progress",
+    "categoriaEn": "Indicator",
+    "quantidadeVariaveis": 2,
+    "variaveis": [
+      "Etapas concluídas",
+      "Total de etapas"
+    ],
+    "eixoX": null,
+    "eixoY": null,
+    "usoPrincipal": "Indicar quantas etapas de uma sequência conhecida já foram concluídas.",
+    "usoPrincipalEn": "Show how many steps are complete in a process with a known number of stages.",
+    "limitacao": "Evite sugerir tempo restante com segmentos iguais se as etapas tiverem durações diferentes.",
+    "limitacaoEn": "Avoid using equal segments to imply time remaining when steps take different amounts of time.",
+    "imagem": {
+      "arquivo": "imagens/progresso-segmentado.jpg",
+      "origem": "JMIR Human Factors 2023, 10, e41239. DOI 10.2196/41239, Fig. 3",
+      "autor": "© Danielle Arigo, Robert C Gray, Diane H Dallal, Jennifer Villareale, Jichen Zhu. Originally published in JMIR Human Factors, 27.02.2023.",
+      "fonte": "https://humanfactors.jmir.org/2023/1/e41239",
+      "urlOriginal": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10012003.1/humanfactors_v10i1e41239_fig3.jpg",
+      "licenca": "CC-BY-4.0",
+      "urlLicenca": "https://creativecommons.org/licenses/by/4.0/",
+      "alteracoes": "Arquivo original sem alterações. Exibição parcial no seletor.",
+      "tituloArtigo": "Selection of and Response to Physical Activity–Based Social Comparisons in a Digital Environment: Series of Daily Assessment Studies",
+      "enquadramento": [
+        666,
+        496,
+        180,
+        0,
+        306,
+        16
+      ]
+    }
   }
 ]

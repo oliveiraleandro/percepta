@@ -81,6 +81,7 @@
         <path id="icone-download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
       </svg>
       <span>Export palettes</span>
+      <i id="ponto-exportacao" aria-hidden="true" hidden></i>
     </button>
     <div class="faixa-comparacao">
     <div class="comparacao">
@@ -91,6 +92,12 @@
         <label class="opcao" data-rotulo="Green-blind (deuteranopia)"><input type="radio" name="visao" data-visao value="deuteranopia"><span>Green-blind (deuteranopia)</span></label>
         <label class="opcao" data-rotulo="Blue-blind (tritanopia)"><input type="radio" name="visao" data-visao value="tritanopia"><span>Blue-blind (tritanopia)</span></label>
       </div>
+      <select class="visao-compacta" aria-labelledby="comparacao-rotulo">
+        <option value="normal">Typical color vision</option>
+        <option value="protanopia">Red-blind (protanopia)</option>
+        <option value="deuteranopia">Green-blind (deuteranopia)</option>
+        <option value="tritanopia">Blue-blind (tritanopia)</option>
+      </select>
       <button type="button" id="tema" class="tema" role="switch" aria-checked="false">
         Dark mode <span aria-hidden="true"></span>
       </button>
@@ -111,6 +118,10 @@
     <div class="visualizacao">
       <div class="amostras" id="grade-monocromatica"></div>
       <div class="graficos" id="graficos-monocromatica"></div>
+      <div id="dica-graficos" hidden>
+        <span>Select any chart to try another.</span>
+        <button type="button" aria-label="Dismiss chart tip">×</button>
+      </div>
     </div>
     <div class="avaliacao">
       <div class="painel__titulo">
@@ -215,6 +226,7 @@
   <div class="exportacao__corpo">
     <section>
       <h3>Palettes</h3>
+      <p id="estado-exportacao" hidden>Your color edits are included.</p>
       <div id="previa-paletas"></div>
       <div id="opcao-simulacao" hidden>
         <label><input type="checkbox" id="usar-simulacao"> Use simulated colors</label>
@@ -232,7 +244,7 @@
   <header>
     <div>
       <h2 id="titulo-graficos">Explore charts</h2>
-      <p id="escopo-grafico">Discover what each chart is best for and when to avoid it.</p>
+      <p id="escopo-grafico" aria-live="polite">Discover what each chart is best for and when to avoid it.</p>
     </div>
     <button type="button" id="fechar-graficos" aria-label="Close">×</button>
   </header>
@@ -243,6 +255,7 @@
       <option value="1">1 variable</option>
       <option value="2">2 variables</option>
       <option value="3">3 variables</option>
+      <option value="5">5 variables</option>
     </select>
   </div>
   <div class="corpo-graficos">
@@ -255,6 +268,10 @@
       <h3 id="nome-grafico" aria-live="polite"></h3>
       <figure>
         <img id="exemplo-grafico" alt="">
+        <svg id="detalhe-grafico" style="display:none">
+          <clipPath id="limites-figura"><rect /></clipPath>
+          <image clip-path="url(#limites-figura)" />
+        </svg>
         <figcaption>
           Source: <a id="fonte-grafico" target="_blank" rel="noopener"></a>
           · <a id="licenca-grafico" target="_blank" rel="noopener"></a>

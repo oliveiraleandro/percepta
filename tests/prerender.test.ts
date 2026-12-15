@@ -28,7 +28,7 @@ test("o HTML inicial inclui as três paletas, gráficos e comparações antes do
   const listas = [...html.matchAll(/<ul class="pares">(.*?)<\/ul>/gs)];
   expect(listas).toHaveLength(3);
   for (const [, lista] of listas) {
-    expect(lista.match(/<li /g)).toHaveLength(8);
+    expect(lista.match(/<li /g)).toHaveLength(6);
     const valores = [...lista.matchAll(/ΔE ([\d.]+)/g)].map(m => Number(m[1]));
     expect(valores.length).toBeGreaterThan(0);
     expect(valores).toEqual([...valores].sort((a, b) => a - b));

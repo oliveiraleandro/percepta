@@ -6,6 +6,7 @@ import { arquivo, nomeArquivo, preparar } from "../paletas/exportacao";
 const corBase = "#3366CC";
 
 test("nomes de download usam a cor inicial e identificam o Power BI", () => {
+  expect(nomeArquivo("tableau", corBase)).toBe("percepta-tableau-3366cc.zip");
   expect(nomeArquivo("zip", corBase)).toBe("percepta-powerbi-3366cc.zip");
   for (const formato of ["css", "json", "csv", "svg", "png"] as const) {
     expect(nomeArquivo(formato, "#ABCDEF")).toBe(`percepta-abcdef.${formato}`);
@@ -44,6 +45,24 @@ for (const visao of Object.keys(VISOES) as Visao[]) {
       expect((Number(r) << 16) + (Number(g) << 8) + Number(b)).toBe(parseInt(hex.slice(1), 16));
       expect(modo).toBe(visao);
     }
+    const pacote = await arquivo("tableau", dados, corBase);
+    expect(pacote.type).toBe("application/zip");
+    const tableau = unzipSync(new Uint8Array(await pacote.arrayBuffer()));
+    const listas = ["monochromatic", "complementary", "color-wheel"]
+      .map(id => `percepta-tableau-${id}-3366cc.txt`);
+    const modelo = "percepta-tableau-3366cc.tps";
+    const guia = "percepta-tableau-guide-3366cc.txt";
+    expect(Object.keys(tableau).sort()).toEqual([...listas, modelo, guia].sort());
+    expect(strFromU8(tableau[guia])).toContain("Paste Swatches");
+    const xml = strFromU8(tableau[modelo]);
+    const grupos = [...xml.matchAll(/<color-palette name="([^"]+)" type="regular">([\s\S]*?)<\/color-palette>/g)];
+    expect(grupos).toHaveLength(3);
+    for (const [i, { name, colors }] of dados.palettes.entries()) {
+      expect(strFromU8(tableau[listas[i]]).split(", ").map(hex => "#" + hex)).toEqual(colors);
+      expect(grupos[i][1]).toBe(`Percepta 3366cc - ${name}`);
+      expect([...grupos[i][2].matchAll(/<color>(.*?)<\/color>/g)].map(m => m[1])).toEqual(colors);
+    }
+
     const zip = unzipSync(new Uint8Array(await (await arquivo("zip", dados, corBase)).arrayBuffer()));
     const nomes = [
       "percepta-powerbi-monochromatic-3366cc.json",
