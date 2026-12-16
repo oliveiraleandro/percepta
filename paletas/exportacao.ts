@@ -4,6 +4,8 @@ const paletas = {
   monocromatica: { id: "monochromatic", name: "Monochromatic" },
   complementar: { id: "complementary", name: "Complementary Range" },
   sequencial: { id: "sequential", name: "Color Wheel" },
+  triadica: { id: "triadic", name: "Triadic" },
+  adaptativa: { id: "adaptive", name: "Adaptive" },
 } as const;
 
 export type Cores = { hexes: string[]; exibidas: string[] };
@@ -80,7 +82,7 @@ Choose a different name if you have already saved a palette with this name.
 Tableau Desktop 2025.2 and earlier
 Close Tableau and back up Preferences.tps in My Tableau Repository.
 Do not replace that file. Open the included TPS template in a text editor.
-Copy only the three <color-palette>...</color-palette> blocks into the existing
+Copy only the <color-palette>...</color-palette> blocks into the existing
 <preferences> element in Preferences.tps. If absent, create <preferences> inside
 <workbook>. Rename any conflicting palettes. Save and restart Tableau Desktop.
 
@@ -112,8 +114,9 @@ export function svg({ palettes, vision }: Dados) {
     ${blocos.join("\n    ")}
   </g>`;
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="968" viewBox="0 0 1776 968" font-family="Arial, sans-serif" fill="#2b2f36">
-  <rect width="1776" height="968" fill="#f7f7f4"/>
+  const altura = 176 + 264 * palettes.length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="${altura}" viewBox="0 0 1776 ${altura}" font-family="Arial, sans-serif" fill="#2b2f36">
+  <rect width="1776" height="${altura}" fill="#f7f7f4"/>
   <text x="72" y="86" font-size="52" font-weight="bold">Percepta</text>
   <text x="1704" y="82" text-anchor="end" font-size="26">${VISOES[vision].nome}</text>
   <path d="M72 116H1704" stroke="#dfe2e6" stroke-width="2"/>

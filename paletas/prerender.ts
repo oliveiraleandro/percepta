@@ -1,7 +1,7 @@
-import { hexParaHsl, VISOES, type Visao } from "./cor";
+import { hexParaHsl } from "./cor";
 import { ESTRATEGIAS, semRepetidas } from "./geracao";
 import { graficos, recomendacoes } from "./graficos";
-import { amostras, comparar, marca, pares } from "./render";
+import { amostras, marca, seletorVisao } from "./render";
 
 export function prerender(html: string) {
   const inicial = html.match(/id="cor-seletor"[^>]*value="(#[a-f0-9]{6})"/i)?.[1];
@@ -17,23 +17,11 @@ export function prerender(html: string) {
     const lista = semRepetidas(cores);
     const hexes = lista.map(c => c.hex);
     if (nome === "monocromatica") preencher("marca", marca(lista, "normal"));
+    preencher(`visao-${nome}`, seletorVisao(nome));
     preencher(`resumo-${nome}`, Bun.escapeHTML(resumo));
     preencher(`grade-${nome}`, amostras(lista, hexes));
-    const { ids, legenda } = recomendacoes(nome);
-    preencher(`recomendacoes-${nome}`, Bun.escapeHTML(legenda));
+    const { ids } = recomendacoes(nome);
     preencher(`graficos-${nome}`, graficos(hexes, ids));
-    if (hexes.length < 2) {
-      preencher(`avaliacao-${nome}`, '<p class="texto-suave">Only one color: no pairs to compare.</p>');
-      continue;
-    }
-
-    preencher(`modo-${nome}`, `Comparison: ${VISOES.normal.nome}.`);
-    // Só a visão normal precisa de conteúdo. Os demais modos determinam o espaço reservado.
-    const normal = comparar(hexes, "normal");
-    const maximo = Math.max(...(Object.keys(VISOES) as Visao[]).map(m => comparar(hexes, m).length));
-    const limite = 6; // Maior limite entre os breakpoints (duas linhas de três pares).
-    const itens = pares(hexes, "normal", normal.slice(0, limite), Math.min(maximo, limite));
-    preencher(`avaliacao-${nome}`, `<div class="avaliacao inicial">${itens}</div><button type="button" class="alternar-pares" inert>Show more</button>`);
   }
   return pagina.transform(html);
 }

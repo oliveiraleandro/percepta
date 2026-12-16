@@ -54,25 +54,28 @@ Default URL after the first deployment: [oliveiraleandro.github.io/percepta/](ht
 ## How to use it
 
 1. Choose a color with the picker or enter its HEX code, such as `#3366CC`.
-2. Explore the three palettes. Swatches show HEX and HSL values; the starting color is labeled “original”.
-3. Select a vision condition in the sticky header. The global control updates the swatches and pairs below ΔE 10 across all palettes.
-4. Compare the displayed pairs side by side: red for ΔE below 5 and yellow for 5 to below 10. Other pairs are hidden. The “i” control beside “Perceived color difference” explains the metric.
+2. Click any swatch to edit it. The triangle marks the starting color.
+3. Select a vision mode beside or below any palette heading. It applies to all five palettes.
+4. Read the ΔE between consecutive swatches on the ruler. Small screens show the numbers of each pair, including across row breaks.
+5. Select a chart to replace it in the same position across all five palettes.
 
 Each palette contains **up to 12 colors**. Duplicate colors are removed after conversion to HEX. If only one color remains, there are no pairs to compare.
 
 | Palette | How it is generated |
 | --- | --- |
 | Monochromatic | Keeps hue and saturation constant while varying HSL lightness. |
-| Complementary Range | Moves through hues from the starting color to its complement, keeping HSL saturation and lightness constant. |
+| Complementary | Moves through hues from the starting color to its complement, keeping HSL saturation and lightness constant. |
 | Color Wheel | Moves around the color wheel in 30° steps, keeping HSL saturation and lightness constant. |
+| Triadic | Combines three hues 120° apart with four lightness levels each. The groups coincide for grays. |
+| Adaptive | Starts with the chosen color. Each step selects the candidate with the largest minimum ΔE from previous colors across all four vision modes. The palette contains 12 colors. |
 
 Color Wheel (formerly “Sequential”) cycles through hues without implying a ranking.
 
 ## Export palettes
 
-Open **Export palettes** in the header and click a format to download all three palettes together. CSS, JSON and CSV preserve swatch order. SVG and PNG include the color blocks and their HEX codes.
+Open **Export palettes** in the header and click a format to download all five palettes together. CSS, JSON and CSV preserve swatch order. SVG and PNG include the color blocks and their HEX codes.
 
-For **Power BI**, unzip the download and import the JSON file for your chosen palette as a report theme. The separate JSON download contains all three palettes in Percepta’s format.
+For **Power BI**, unzip the download and import the JSON file for your chosen palette as a report theme. The separate JSON download contains all five palettes in Percepta’s format.
 
 For **Tableau Desktop**, unzip the download. In 2025.3 and later, create a categorical palette under **Format → Workbook → Color Palettes** and paste one palette TXT at a time into **Paste Swatches**. In 2025.2 and earlier, follow the included guide to merge the TPS template blocks into your existing `Preferences.tps` while preserving other preferences.
 
@@ -82,15 +85,7 @@ When a simulation is active, the preview and files use the swatch background col
 
 **ΔE** estimates the perceived difference between two colors. Lower values indicate closer colors; higher values indicate a larger difference within the model. It is not a percentage, a contrast ratio, or an accessibility score.
 
-The app uses CIEDE2000 and simulations based on the maximum-severity matrices of the Machado (2009) model. For each vision condition, it applies the simulation, converts the resulting colors to CIELAB, and calculates pairwise differences.
-
-| ΔE | App indicator |
-| --- | --- |
-| Below 5 | Very similar |
-| 5 to below 10 | Similar |
-| 10 or above | Hidden |
-
-These thresholds are guidelines chosen for the tool and remain subject to calibration. **They are not universal CIEDE2000 rules and do not guarantee accessibility.** Evaluate colors in the actual chart, taking size, background, labels, and other ways of distinguishing series into account.
+Percepta simulates vision using the maximum-severity matrices of the Machado (2009) model, converts the displayed colors to CIELAB and calculates CIEDE2000 between neighbors. A 12-color palette has 11 measurements. Nonadjacent colors may look similar without this showing up on the ruler.
 
 Percepta does not automatically correct similar color pairs. Calculation accuracy and interface accessibility have not been exhaustively validated.
 
@@ -111,13 +106,19 @@ Percepta does not automatically correct similar color pairs. Calculation accurac
 
 Create a branch for your change and open a pull request describing the problem, your solution, and how you checked the result.
 
-Before submitting interface changes, check HEX input, all three palettes, and all four vision modes in the browser. For calculation changes, compare results against the [reference data from Sharma, Wu, and Dalal](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/). Run `bun test` and `bun run build` before submitting your contribution.
+Before submitting interface changes, check HEX input, all five palettes, and all four vision modes in the browser. For calculation changes, compare results against the [reference data from Sharma, Wu, and Dalal](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/). Run `bun test` and `bun run build` before submitting your contribution.
 
 When changing usage documentation, keep the Portuguese and English versions aligned.
 
 ## Further reading
 
 The [original ΔE study](docs/estudo-delta-e.pt-BR.md), in Portuguese, includes the app inspection, the evolution of color-difference formulas, and references from CIE, Color.js, X-Rite, Sharma, Wu, and Dalal, and Leonardo. It is preserved as a historical record; its observations refer to the inspection described in that document.
+
+## Automated accessibility checks
+
+With Node.js and Google Chrome installed, run `bun run test:a11y`. The check uses the local build without a server. It covers the light and dark themes at 1440 × 900 and 390 × 900 with axe-core (WCAG A and AA rules), keyboard checks for opening and closing dialogs, and text and icon contrast samples against the rendered background.
+
+The command writes `test-results/acessibilidade.json` and exits with an error for violations or sampled contrast below 4.5:1 for small text or 3:1 for large text and icons. The `revisar` list contains inconclusive checks. Sampling uses the default starting color and visible parts of the first palette and header. This audit cannot certify conformance or replace manual keyboard, screen reader, and chart color differentiation tests.
 
 ## License
 

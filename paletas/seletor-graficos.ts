@@ -153,7 +153,7 @@ export function criarSeletor() {
   dialogo.querySelector("#cancelar-graficos")!.addEventListener("click", () => dialogo.close());
   aplicar.addEventListener("click", () => {
     dialogo.close();
-    // Só a posição alterada passa a ser compartilhada pelas três paletas.
+    // Só a posição alterada passa a ser compartilhada por todas as paletas.
     for (const [grade, { cores, ids }] of paletas) {
       ids[posicao] = escolhido;
       grade.innerHTML = graficos(cores, ids);

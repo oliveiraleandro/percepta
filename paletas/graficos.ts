@@ -13,8 +13,8 @@ function svg(tag: string, atributos: Record<string, string | number>) {
   return `<${tag} ${props}/>`;
 }
 
-function quadro(nome: string, formas: string[], viewBox = "0 0 200 200") {
-  return `<svg viewBox="${viewBox}" role="img" aria-label="${nome}">${formas.join("")}</svg>`;
+function quadro(nome: string, formas: string[], viewBox: string, alinhamento: string) {
+  return `<svg viewBox="${viewBox}" preserveAspectRatio="${alinhamento}" role="img" aria-label="${nome}">${formas.join("")}</svg>`;
 }
 
 // Coordenadas locais, com o centro da rosquinha na origem.
@@ -49,21 +49,21 @@ export const catalogo = [...dados, ...contadores];
 const tipos = new Map(catalogo.map(tipo => [tipo.id, tipo]));
 
 const recomendados: Record<string, readonly [string, string, string, string]> = {
-  monocromatica: ["area", "mapa-coropletico", "mapa-hexagonal", "mapa-de-calor"],
-  complementar: ["linhas", "colunas-agrupadas", "slope", "pareto"],
-  sequencial: ["rosca", "barras-empilhadas", "treemap", "bump"],
+  monocromatica: ["area", "medidor", "mapa-coropletico", "histograma"],
+  complementar: ["barras-divergentes", "cordas", "densidade", "matriz-correlacao"],
+  sequencial: ["rosca", "bump", "beeswarm", "area-polar"],
+  triadica: ["colunas-agrupadas", "streamgraph", "circulos-aninhados", "grafo"],
+  adaptativa: ["sankey", "bolhas", "barras-empilhadas", "gantt"],
 };
 
 export function recomendacoes(nome: string) {
-  const ids = recomendados[nome];
-  const legenda = "Recommended charts: " + ids.map(id => tipos.get(id)!.nomeEn).join(", ");
-  return { ids, legenda };
+  return { ids: recomendados[nome] };
 }
 
 export function graficos(cores: string[], ids: readonly string[]) {
   return ids.map((id, i) => {
     const nome = tipos.get(id)!.nomeEn;
-    return `<button type="button" data-posicao="${i}" aria-haspopup="dialog" aria-label="Change chart ${i + 1}: ${nome}" title="Change chart">${grafico(id, cores)}</button>`;
+    return `<button type="button" data-posicao="${i}" aria-haspopup="dialog" aria-label="Change chart ${i + 1}: ${nome}" title="Change chart"><span>${nome}</span>${grafico(id, cores)}</button>`;
   }).join("");
 }
 
@@ -133,6 +133,7 @@ export function grafico(id: string, cores: string[]) {
   const numero = (valor: string, y: number, tamanho: number, tomIndice = 5, x = 100) =>
     formas.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="${tamanho}" font-weight="750" fill="${tom(tomIndice)}">${valor}</text>`);
   let vista = "0 0 200 200";
+  let alinhamento = "xMidYMid meet";
 
   switch (id) {
     case "pizza": {
@@ -456,8 +457,9 @@ export function grafico(id: string, cores: string[]) {
       });
       break;
     case "medidor": {
-      // Centraliza o semicírculo e usa o mesmo ângulo para o arco e o ponteiro.
-      vista = "0 -37 200 200";
+      // Eleva o semicírculo em 10% da altura da vista sem alterar a escala.
+      vista = "-25 -40.5 250 175";
+      alinhamento = "xMidYMax meet";
       const angulo = 315;
       const ativo = Math.round((cores.length - 1) * 0.45);
       const fundo = cores.length - 1;
@@ -684,5 +686,5 @@ export function grafico(id: string, cores: string[]) {
       break;
     default: throw new Error(`Unknown chart: ${id}`);
   }
-  return quadro(tipos.get(id)!.nomeEn, formas, vista);
+  return quadro(tipos.get(id)!.nomeEn, formas, vista, alinhamento);
 }

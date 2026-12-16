@@ -41,9 +41,8 @@ export function criarExportacao(contexto: () => { corBase: string; visao: Visao 
     const botao = document.createElement("button");
     botao.type = "button";
     const tipo = extensao(formato);
-    const dica = formato === "zip" ? "3 themes · Unzip and import one JSON"
-      : formato === "tableau" ? "3 palettes · Paste Swatches or TPS template" : "";
-    botao.setAttribute("aria-label", `Download ${nome}${formato === "zip" ? " themes" : ""}${tipo === "zip" ? " (ZIP)" : ""}`);
+    const dica = formato === "zip" ? "Unzip and import one JSON"
+      : formato === "tableau" ? "Paste Swatches or TPS template" : "";
     botao.innerHTML = `<span>${nome}${dica ? `<small>${dica}</small>` : ""}</span>
       <code>.${tipo}</code>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icone-download"/></svg>`;

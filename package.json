@@ -10,10 +10,14 @@
     "dev": "bun --port 3000 ./paletas/index.html",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "build": "bun run typecheck && bun build ./paletas/index.html --outdir ./dist --minify && bun paletas/prerender.ts"
+    "build": "bun run typecheck && bun build ./paletas/index.html --outdir ./dist --minify && bun paletas/prerender.ts",
+    "test:a11y": "bun run build && node tests/acessibilidade.mjs"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {

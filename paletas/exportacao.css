@@ -46,7 +46,7 @@ html:has(#exportacao[open]) {
     width: min(920px, 94vw);
     max-width: 96vw;
     max-height: 92dvh;
-    background: light-dark(var(--fundo), var(--superficie));
+    background: light-dark(rgb(from var(--fundo) r g b / 1), var(--superficie));
     color: var(--texto);
     border: 1px solid var(--borda);
     border-radius: 16px;
@@ -82,7 +82,7 @@ html:has(#exportacao[open]) {
 }
 
 #exportacao h3 {
-    color: var(--texto-suave);
+    color: var(--texto-apoio);
     font: 500 12px var(--fonte-dados);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -90,17 +90,17 @@ html:has(#exportacao[open]) {
 }
 
 #previa-paletas figure {
-    margin: 0 0 20px;
+    margin: 0 0 12px;
     font-size: 16px;
     font-weight: 600;
 }
 
 #previa-paletas figure > div {
     display: flex;
-    height: 56px;
+    height: 36px;
     border-radius: var(--raio);
     overflow: hidden;
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 #previa-paletas span {
@@ -144,7 +144,7 @@ html:has(#exportacao[open]) {
     margin-left: auto;
     margin-right: 12px;
     font: 500 13px var(--fonte-dados);
-    color: var(--texto-suave);
+    color: var(--texto-apoio);
 }
 
 #formatos svg {
@@ -167,25 +167,12 @@ html:has(#exportacao[open]) {
         grid-template-columns: 1fr;
         gap: 20px;
     }
-    #previa-paletas figure {
-        margin-bottom: 12px;
-    }
-    #previa-paletas figure > div {
-        height: 36px;
-        margin-top: 4px;
-    }
 }
 
 @media (max-width: 890px) {
     .cor-inicial__campos {
         order: 1;
         margin-left: 0;
-    }
-    .faixa-comparacao {
-        order: 2;
-    }
-    #exportar {
-        margin-left: auto;
     }
 }
 

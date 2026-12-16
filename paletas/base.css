@@ -28,15 +28,18 @@
 
     /* O destaque permanece claro mesmo quando o fundo muda. */
     --destaque: #f7f7f4;
-    --fundo: var(--destaque);
+    --fundo: #f7f7f4dd;
     --superficie: #ffffff;
     --fundo-avaliacao: rgb(0 0 0 / 2.8%);
     --borda: #dfe2e6;
-    --contorno-marca: rgb(0 0 0 / 6%);
+    --contorno-marca: rgb(0 0 0 / 5%);
 
     --texto: #2b2f36;
     --texto-secundario: #525252;
     --texto-suave: #6b7280;
+    --texto-apoio: #59616f;
+    --texto-controle: #4c5564;
+    --icone-controle: #596373;
     --selecao-radio: #d4d4d4;
 
     --ok-fundo: #e6f4ea;
@@ -50,15 +53,18 @@
 :root:has(#tema[aria-checked="true"]) {
     color-scheme: dark;
 
-    --fundo: #101216;
+    --fundo: #101216dd;
     --superficie: #1b1e24;
     --fundo-avaliacao: rgb(255 255 255 / 4%);
     --borda: #424853;
-    --contorno-marca: rgb(255 255 255 / 24%);
+    --contorno-marca: rgb(255 255 255 / 8%);
 
     --texto: #f0f2f6;
     --texto-secundario: #d4d4d4;
     --texto-suave: #afb7c5;
+    --texto-apoio: var(--texto-suave);
+    --texto-controle: #c3cbd7;
+    --icone-controle: #bac4d2;
     --selecao-radio: #525252;
 
     --ok-fundo: #17392e;
@@ -129,7 +135,7 @@ h3 {
 }
 
 .texto-suave {
-    color: var(--texto-suave);
+    color: var(--texto-apoio);
     font-size: 13px;
 }
 
@@ -156,7 +162,7 @@ h3 {
     user-select: none;
 }
 
-/* Reserva a largura do texto em medium ao trocar a seleção. */
+/* Reserva a largura do texto em negrito ao trocar a seleção. */
 .opcao span,
 .opcao::after {
     grid-area: 1 / 2;
@@ -165,11 +171,11 @@ h3 {
 .opcao::after {
     content: attr(data-rotulo);
     visibility: hidden;
-    font-weight: 500;
+    font-weight: 650;
 }
 
 .opcao:has(input:not(:checked)) {
-    color: var(--texto-suave);
+    color: var(--texto-controle);
 }
 
 .opcao input {
@@ -177,13 +183,13 @@ h3 {
     width: 25px;
     height: 15px;
     margin: 3px 0;
-    background: var(--texto-secundario);
+    background: var(--texto);
     mask: url("./deselecionado.svg") center / contain no-repeat;
     cursor: inherit;
 }
 
 .opcao input:not(:checked) {
-    background: color-mix(in srgb, var(--borda) 35%, var(--texto-suave));
+    background: var(--icone-controle);
 }
 
 .opcao input:checked {
@@ -197,7 +203,7 @@ h3 {
 
 .opcao:has(input:checked) {
     box-shadow: inset 0 -1px var(--selecao-radio);
-    font-weight: 500;
+    font-weight: 650;
 }
 
 @media (forced-colors: active) {

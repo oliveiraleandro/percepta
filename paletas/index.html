@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Percepta — gerador de paletas para gráficos.
-  A pessoa informa uma cor; a tela converte para HSL e gera três paletas de até
-  12 cores: monocromática, complementar e sequencial, e avalia o ΔE entre as
-  cores com e sem simulação de daltonismo.
+  A pessoa informa uma cor; a tela converte para HSL e gera cinco paletas de até
+  12 cores e avalia o ΔE entre as
+  cores adjacentes com e sem simulação de daltonismo.
   Cálculos em cor.ts; tela em paletas.ts; estilos compartilhados em base.css.
 -->
 <html lang="en">
@@ -54,7 +54,7 @@
   <header class="painel cor-inicial">
     <div class="cabecalho">
       <h1>Percepta<span class="marca" id="marca" aria-hidden="true"></span></h1>
-      <p class="cabecalho__categoria">DataViz Lab. Experiment with color and form.</p>
+      <p class="cabecalho__categoria">Color for data visualization.</p>
     </div>
     <div class="linha cor-inicial__campos">
       <div class="campo">
@@ -63,7 +63,7 @@
       <div class="info-paleta info-cor">
         <button class="info-paleta__gatilho campo__rotulo" type="button" popovertarget="informativo-1"><span id="rotulo-cor">Starting color</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button>
         <div class="info-paleta__conteudo" popover="auto" id="informativo-1">
-    <p class="texto-suave">Red-blind and green-blind are two types of red–green color vision deficiency. Blue-blind is a type of blue–yellow color vision deficiency. These names refer to the affected color-sensitive cells; each condition changes how several colors are distinguished. Simulations use the Machado (2009) model at maximum severity.</p>
+    <p>Choose a starting color or enter its HEX code. Changing it regenerates all palettes and clears individual edits.</p>
 
         </div>
       </div>
@@ -76,6 +76,9 @@
         <input class="entrada" id="cor-hex" type="text" value="#263DED" maxlength="7">
       </div>
     </div>
+    <button type="button" id="tema" class="tema" role="switch" aria-checked="false">
+      Dark mode <span aria-hidden="true"></span>
+    </button>
     <button type="button" id="exportar" title="Export palettes" aria-haspopup="dialog" aria-controls="exportacao" aria-label="Export palettes">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path id="icone-download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
@@ -83,26 +86,6 @@
       <span>Export palettes</span>
       <i id="ponto-exportacao" aria-hidden="true" hidden></i>
     </button>
-    <div class="faixa-comparacao">
-    <div class="comparacao">
-      <span class="campo__rotulo" id="comparacao-rotulo">Comparison mode</span>
-      <div class="opcoes" role="radiogroup" aria-labelledby="comparacao-rotulo">
-        <label class="opcao" data-rotulo="Typical color vision"><input type="radio" name="visao" data-visao value="normal" checked><span>Typical color vision</span></label>
-        <label class="opcao" data-rotulo="Red-blind (protanopia)"><input type="radio" name="visao" data-visao value="protanopia"><span>Red-blind (protanopia)</span></label>
-        <label class="opcao" data-rotulo="Green-blind (deuteranopia)"><input type="radio" name="visao" data-visao value="deuteranopia"><span>Green-blind (deuteranopia)</span></label>
-        <label class="opcao" data-rotulo="Blue-blind (tritanopia)"><input type="radio" name="visao" data-visao value="tritanopia"><span>Blue-blind (tritanopia)</span></label>
-      </div>
-      <select class="visao-compacta" aria-labelledby="comparacao-rotulo">
-        <option value="normal">Typical color vision</option>
-        <option value="protanopia">Red-blind (protanopia)</option>
-        <option value="deuteranopia">Green-blind (deuteranopia)</option>
-        <option value="tritanopia">Blue-blind (tritanopia)</option>
-      </select>
-      <button type="button" id="tema" class="tema" role="switch" aria-checked="false">
-        Dark mode <span aria-hidden="true"></span>
-      </button>
-    </div>
-    </div>
   </header>
 
   <main>
@@ -110,109 +93,84 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><span class="indice-secao" aria-hidden="true">01 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-monocromatica"><span>Monochromatic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-monocromatica"><span>Monochromatic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-monocromatica"></p>
-        <p class="recomendacoes" id="recomendacoes-monocromatica"></p>
+        <p class="descricao">Show intensity from low to high on maps.</p>
       </div>
+      <div class="comparacao" id="visao-monocromatica"></div>
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-monocromatica"></div>
+      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
       <div class="graficos" id="graficos-monocromatica"></div>
       <div id="dica-graficos" hidden>
         <span>Select any chart to try another.</span>
         <button type="button" aria-label="Dismiss chart tip">×</button>
       </div>
     </div>
-    <div class="avaliacao">
-      <div class="painel__titulo">
-        <div class="info-paleta">
-        <h3><button class="info-paleta__gatilho" type="button" popovertarget="informativo-3"><span>Perceived color difference (ΔE)</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h3>
-          <div class="info-paleta__conteudo info-delta" popover="auto" id="informativo-3">
-            <p>ΔE estimates how different two colors appear. Lower values mean closer colors.</p>
-            <table>
-              <caption>Labels used in Percepta</caption>
-              <thead><tr><th scope="col">Color difference</th><th scope="col">Similarity</th></tr></thead>
-              <tbody>
-                <tr><td>ΔE &lt; 5</td><td><span class="etiqueta etiqueta--critico">Very similar</span></td></tr>
-                <tr><td>5 ≤ ΔE &lt; 10</td><td><span class="etiqueta etiqueta--atencao">Similar</span></td></tr>
-              </tbody>
-            </table>
-            <p class="texto-suave">Calculated with CIEDE2000 for the selected vision mode. These ranges guide exploration; they are not accessibility ratings.</p>
-          </div>
-        </div>
-        <p class="texto-suave modo-avaliacao" id="modo-monocromatica"></p>
-      </div>
-      <div class="resultados" id="avaliacao-monocromatica"></div>
-    </div>
   </section>
 
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><span class="indice-secao" aria-hidden="true">02 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary Range</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-complementar"></p>
-        <p class="recomendacoes" id="recomendacoes-complementar"></p>
+        <p class="descricao">Highlight opposing trends in a chart.</p>
       </div>
+      <div class="comparacao" id="visao-complementar"></div>
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-complementar"></div>
+      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
       <div class="graficos" id="graficos-complementar"></div>
-    </div>
-    <div class="avaliacao">
-      <div class="painel__titulo">
-        <div class="info-paleta">
-        <h3><button class="info-paleta__gatilho" type="button" popovertarget="informativo-5"><span>Perceived color difference (ΔE)</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h3>
-          <div class="info-paleta__conteudo info-delta" popover="auto" id="informativo-5">
-            <p>ΔE estimates how different two colors appear. Lower values mean closer colors.</p>
-            <table>
-              <caption>Labels used in Percepta</caption>
-              <thead><tr><th scope="col">Color difference</th><th scope="col">Similarity</th></tr></thead>
-              <tbody>
-                <tr><td>ΔE &lt; 5</td><td><span class="etiqueta etiqueta--critico">Very similar</span></td></tr>
-                <tr><td>5 ≤ ΔE &lt; 10</td><td><span class="etiqueta etiqueta--atencao">Similar</span></td></tr>
-              </tbody>
-            </table>
-            <p class="texto-suave">Calculated with CIEDE2000 for the selected vision mode. These ranges guide exploration; they are not accessibility ratings.</p>
-          </div>
-        </div>
-        <p class="texto-suave modo-avaliacao" id="modo-complementar"></p>
-      </div>
-      <div class="resultados" id="avaliacao-complementar"></div>
     </div>
   </section>
 
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><span class="indice-secao" aria-hidden="true">03 /</span><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Color Wheel</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Color Wheel</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-sequencial"></p>
-        <p class="recomendacoes" id="recomendacoes-sequencial"></p>
+        <p class="descricao">Distinguish categories with no natural order.</p>
       </div>
+      <div class="comparacao" id="visao-sequencial"></div>
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-sequencial"></div>
+      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
       <div class="graficos" id="graficos-sequencial"></div>
     </div>
-    <div class="avaliacao">
-      <div class="painel__titulo">
-        <div class="info-paleta">
-        <h3><button class="info-paleta__gatilho" type="button" popovertarget="informativo-7"><span>Perceived color difference (ΔE)</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h3>
-          <div class="info-paleta__conteudo info-delta" popover="auto" id="informativo-7">
-            <p>ΔE estimates how different two colors appear. Lower values mean closer colors.</p>
-            <table>
-              <caption>Labels used in Percepta</caption>
-              <thead><tr><th scope="col">Color difference</th><th scope="col">Similarity</th></tr></thead>
-              <tbody>
-                <tr><td>ΔE &lt; 5</td><td><span class="etiqueta etiqueta--critico">Very similar</span></td></tr>
-                <tr><td>5 ≤ ΔE &lt; 10</td><td><span class="etiqueta etiqueta--atencao">Similar</span></td></tr>
-              </tbody>
-            </table>
-            <p class="texto-suave">Calculated with CIEDE2000 for the selected vision mode. These ranges guide exploration; they are not accessibility ratings.</p>
-          </div>
-        </div>
-        <p class="texto-suave modo-avaliacao" id="modo-sequencial"></p>
+  </section>
+
+  <section class="painel painel-paleta">
+    <div class="painel__titulo">
+      <div class="info-paleta">
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-triadica"><span>Triadic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <p class="info-paleta__conteudo" popover="auto"  id="resumo-triadica"></p>
+        <p class="descricao">Compare three groups and their subcategories.</p>
       </div>
-      <div class="resultados" id="avaliacao-sequencial"></div>
+      <div class="comparacao" id="visao-triadica"></div>
+    </div>
+    <div class="visualizacao">
+      <div class="amostras" id="grade-triadica"></div>
+      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <div class="graficos" id="graficos-triadica"></div>
+    </div>
+  </section>
+
+  <section class="painel painel-paleta">
+    <div class="painel__titulo">
+      <div class="info-paleta">
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-adaptativa"><span>Adaptive</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <p class="info-paleta__conteudo" popover="auto"  id="resumo-adaptativa"></p>
+        <p class="descricao">Help readers with color vision differences distinguish data series.</p>
+      </div>
+      <div class="comparacao" id="visao-adaptativa"></div>
+    </div>
+    <div class="visualizacao">
+      <div class="amostras" id="grade-adaptativa"></div>
+      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <div class="graficos" id="graficos-adaptativa"></div>
     </div>
   </section>
 

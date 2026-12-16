@@ -1,10 +1,9 @@
 import { criarExportacao } from "./modal-exportacao";
 import { recomendacoes } from "./graficos";
 import { criarSeletor } from "./seletor-graficos";
-import { avaliar, hexParaHsl, simular, VISOES, type Visao } from "./cor";
-import { amostras, fmtDE, marca, pares } from "./render";
-import { LIMITE_ATENCAO, paresComAtencao } from "./comparacao";
-import { ESTRATEGIAS, semRepetidas } from "./geracao";
+import { hexParaHsl, simular, type Visao } from "./cor";
+import { amostras, marca, seletorVisao } from "./render";
+import { ESTRATEGIAS, semRepetidas, type Paleta } from "./geracao";
 
 function elemento(id: string): HTMLElement {
   const encontrado = document.getElementById(id);
@@ -27,127 +26,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, text
   return e;
 }
 
-const modos = Object.keys(VISOES) as Visao[];
-
-function limitarPares(painel: HTMLElement) {
-  const botao = painel.querySelector<HTMLButtonElement>(".alternar-pares");
-  if (!botao) return;
-
-  const estilo = getComputedStyle(painel);
-  const limite = Number(estilo.getPropertyValue("--linhas-pares")) * Number(estilo.getPropertyValue("--colunas-pares"));
-  const resultados = painel.querySelectorAll<HTMLElement>("[data-modo]");
-  const expandido = botao.getAttribute("aria-expanded") === "true";
-  let excede = false;
-  let excedeAtual = false;
-  for (const resultado of resultados) {
-    const itens = resultado.querySelectorAll<HTMLElement>(".par");
-    itens.forEach((item, i) => { item.hidden = !expandido && i >= limite; });
-    if (itens.length > limite) {
-      excede = true;
-      if (!resultado.inert) excedeAtual = true;
-    }
-  }
-  // Reserva o espaço do botão mesmo quando só outro modo excede o limite.
-  botao.hidden = !excede;
-  botao.style.visibility = expandido || excedeAtual ? "visible" : "hidden";
-  botao.textContent = expandido ? "Show less" : "Show more";
-}
-
-window.addEventListener("resize", () => {
-  document.querySelectorAll<HTMLElement>(".resultados").forEach(limitarPares);
-});
-
-// Uma troca de simulação não é uma correção. Só viramos pares visíveis
-// quando a edição de uma amostra cruza o limite no mesmo modo de visão.
-function confirmarPares(painel: HTMLElement, resultado: HTMLElement, anteriores: HTMLElement[], matriz: number[][]) {
-  const lista = resultado.querySelector("ul") ?? el("ul", "pares");
-  const resolvidos: HTMLElement[] = [];
-  anteriores.forEach((item, posicao) => {
-    const [i, j] = item.dataset.par!.split("-").map(Number);
-    const de = matriz[i][j];
-    if (de < LIMITE_ATENCAO) return;
-    const frente = el("div", "par__frente");
-    frente.inert = true;
-    frente.setAttribute("aria-hidden", "true");
-    frente.append(...item.childNodes);
-    const verso = el("div", "par__verso");
-    verso.append(
-      el("strong", "", `✓ Colors ${j + 1} & ${i + 1}`),
-      el("span", "", `ΔE ${fmtDE.format(de)} · Out of alert range`),
-    );
-    item.classList.add("par--resolvido");
-    item.append(frente, verso);
-    lista.insertBefore(item, lista.children[posicao] ?? null);
-    resolvidos.push(item);
-  });
-  if (!resolvidos.length) return;
-  if (!lista.parentElement) {
-    resultado.querySelector("p")!.hidden = true;
-    resultado.prepend(lista);
-  }
-  window.setTimeout(() => {
-    if (!resultado.isConnected) return;
-    const primeiraSaida = [...lista.children].indexOf(resolvidos[0]);
-    resolvidos.forEach(item => item.remove());
-    if (!lista.childElementCount) {
-      lista.remove();
-      resultado.querySelector("p")!.hidden = false;
-    }
-    limitarPares(painel);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Apenas os pares que ocuparam novas posições recebem a transição.
-    for (const item of [...lista.children].slice(primeiraSaida)) {
-      item.animate([{ opacity: .4, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
-        { duration: 240, easing: "ease-out" });
-    }
-  }, 2800);
-}
-
-function atualizarAvaliacao(painel: HTMLElement, hexes: string[], visao: Visao, edicao: boolean) {
-  const chave = hexes.join(",");
-  const anterior = painel.querySelector<HTMLElement>("[data-modo]:not([inert])");
-  const mudouModo = anterior && anterior.dataset.modo !== visao;
-  const anteriores = edicao && anterior
-    ? [...anterior.querySelectorAll<HTMLElement>(".par:not([hidden], .par--resolvido)")] : [];
-  if (painel.dataset.paleta !== chave || painel.querySelector(".par--resolvido")) {
-    painel.dataset.paleta = chave;
-    if (hexes.length < 2) {
-      painel.replaceChildren(el("p", "texto-suave", "Only one color: no pairs to compare."));
-      return;
-    }
-    const botao = el("button", "alternar-pares");
-    botao.type = "button";
-    const expandido = painel.querySelector('.alternar-pares[aria-expanded="true"]');
-    botao.setAttribute("aria-expanded", String(!!expandido));
-    botao.addEventListener("click", () => {
-      botao.setAttribute("aria-expanded", String(botao.getAttribute("aria-expanded") !== "true"));
-      limitarPares(painel);
-    });
-    const resultados = modos.map((modo) => {
-      const resultado = el("div", "avaliacao");
-      resultado.dataset.modo = modo;
-      resultado.id = `${painel.id}-${modo}`;
-      const { matriz } = avaliar(hexes, modo);
-      resultado.innerHTML = pares(hexes, modo, paresComAtencao(matriz));
-      if (modo === visao && anteriores.length) confirmarPares(painel, resultado, anteriores, matriz);
-      return resultado;
-    });
-    botao.setAttribute("aria-controls", resultados.map((r) => r.id).join(" "));
-    painel.replaceChildren(...resultados, botao);
-  }
-  for (const resultado of painel.querySelectorAll<HTMLElement>("[data-modo]")) {
-    resultado.inert = resultado.dataset.modo !== visao;
-    resultado.classList.toggle("avaliacao--mudou", !resultado.inert && !!mudouModo);
-    if (!resultado.inert && anteriores.length) {
-      const antigas = new Map(anteriores.map(item => [item.dataset.par, item.textContent]));
-      for (const item of resultado.querySelectorAll<HTMLElement>(".par:not(.par--resolvido)")) {
-        if (antigas.get(item.dataset.par) !== item.textContent) item.classList.add("par--mudou");
-      }
-    }
-  }
-  limitarPares(painel);
-}
-
 const seletorGraficos = criarSeletor();
 let visaoSelecionada: Visao = "normal";
 let corBase = "";
@@ -156,26 +34,30 @@ const edicoes = new Map<string, Map<number, string>>();
 const exportar = elemento("exportar");
 const tituloExportar = exportar.title;
 for (const nome of Object.keys(ESTRATEGIAS)) {
+  const comparacao = elemento(`visao-${nome}`);
+  if (!comparacao.childElementCount) comparacao.innerHTML = seletorVisao(nome);
   const estado = el("span", "estado-paleta");
   estado.id = `estado-${nome}`;
   estado.setAttribute("role", "status");
-  elemento(`resumo-${nome}`).parentElement!.querySelector("h2")!.append(estado);
+  elemento(`resumo-${nome}`).parentElement!.querySelector(".descricao")!.append(estado);
 }
 
-const avaliacoesPendentes = new Map<string, number>();
+const geradas = new Map<string, Paleta>();
 
-function desenhar(inicial = false, apenas?: string, ajustandoCor = false) {
+function desenhar(inicial = false, apenas?: string) {
   const hex = entrada("cor-seletor").value;
   const visao = visaoSelecionada;
   const cor = hexParaHsl(hex);
   if (hex !== corBase) {
     edicoes.clear();
+    geradas.clear();
     corBase = hex;
   }
 
   for (const [nome, gerar] of Object.entries(ESTRATEGIAS)) {
     if (apenas && nome !== apenas) continue;
-    const { cores, resumo } = gerar(cor);
+    if (!geradas.has(nome)) geradas.set(nome, gerar(cor));
+    const { cores, resumo } = geradas.get(nome)!;
     const lista = semRepetidas(cores);
     // A marca usa a paleta gerada. Edições locais não alteram a Starting color.
     if (nome === "monocromatica") elemento("marca").innerHTML = marca(lista, visao);
@@ -198,33 +80,22 @@ function desenhar(inicial = false, apenas?: string, ajustandoCor = false) {
     const grade = elemento(`grade-${nome}`);
     const exibidas = hexes.map((hex) => simular(hex, visao));
     exportacao.set(nome, { hexes, exibidas });
-    const atualizar = !inicial || !grade.childElementCount || hex !== entrada("cor-seletor").defaultValue;
-    const { ids, legenda } = recomendacoes(nome);
-    if (inicial) elemento(`recomendacoes-${nome}`).textContent = legenda;
+    const atualizar = !inicial || !grade.childElementCount ||
+      hex !== entrada("cor-seletor").defaultValue;
+    const { ids } = recomendacoes(nome);
     seletorGraficos.registrar(elemento(`graficos-${nome}`), exibidas, ids, atualizar);
     if (atualizar) {
       grade.innerHTML = amostras(lista, exibidas);
     }
-    elemento(`modo-${nome}`).textContent = hexes.length > 1 ? `Comparison: ${VISOES[visao].nome}.` : "";
-    window.clearTimeout(avaliacoesPendentes.get(nome));
-    const avaliarPaleta = () => {
-      avaliacoesPendentes.delete(nome);
-      atualizarAvaliacao(elemento(`avaliacao-${nome}`), hexes, visao, !!apenas);
-    };
-    // Durante o arraste, evite reordenar e animar os pares a cada passo.
-    if (ajustandoCor) {
-      avaliacoesPendentes.set(nome, window.setTimeout(avaliarPaleta, 300));
-    } else {
-      avaliarPaleta();
-    }
   }
-  reset.disabled = edicoes.size === 0;
+  const editada = edicoes.size > 0;
+  reset.disabled = !editada;
   const ponto = elemento("ponto-exportacao");
-  ponto.hidden = edicoes.size === 0;
-  if (edicoes.size) exportar.setAttribute("aria-describedby", "estado-exportacao");
+  ponto.hidden = !editada;
+  if (editada) exportar.setAttribute("aria-describedby", "estado-exportacao");
   else exportar.removeAttribute("aria-describedby");
-  exportar.title = edicoes.size ? "Your color edits are ready to export" : tituloExportar;
-  elemento("estado-exportacao").hidden = edicoes.size === 0;
+  exportar.title = editada ? "Your color edits are ready to export" : tituloExportar;
+  elemento("estado-exportacao").hidden = !editada;
   if (apenas && edicoes.has(apenas) && !ponto.getAnimations().length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     ponto.animate([{ transform: "scale(1)" }, { transform: "scale(1.7)" }, { transform: "scale(1)" }],
       { duration: 420, easing: "ease-out" });
@@ -232,7 +103,7 @@ function desenhar(inicial = false, apenas?: string, ajustandoCor = false) {
 }
 
 // O Safari mantém o painel HSB ligado ao input que o abriu. Use o mesmo
-// editor mesmo quando uma amostra é recriada ou um par deixa os alertas.
+// editor mesmo quando uma amostra é recriada.
 const editor = document.createElement("input");
 editor.type = "color";
 editor.className = "acao-cor editor-cor";
@@ -261,7 +132,6 @@ document.addEventListener("click", (evento) => {
     };
   } else if (alvo.matches(".acao-cor")) {
     const { nome, indice, atual } = destinoAmostra(alvo);
-    // O ΔE pode ainda exibir a paleta anterior durante o ajuste da cor inicial.
     if (!atual) {
       evento.preventDefault();
       return;
@@ -286,7 +156,7 @@ function editarAmostra(nome: string, indice: number, valor: string) {
   const alteracoes = edicoes.get(nome) ?? new Map<number, string>();
   alteracoes.set(indice, valor.toUpperCase());
   edicoes.set(nome, alteracoes);
-  desenhar(false, nome, true);
+  desenhar(false, nome);
 }
 
 // Preserve edições diretas por tecnologias assistivas, sem evento de clique.
@@ -311,7 +181,7 @@ reset.addEventListener("click", () => {
 
 function atualizarCorInicial() {
   campo.value = seletor.value.toUpperCase();
-  desenhar(false, undefined, true);
+  desenhar();
 }
 seletor.addEventListener("input", atualizarCorInicial);
 
@@ -324,14 +194,14 @@ campo.addEventListener("input", () => {
   }
 });
 
-const seletorCompacto = document.querySelector<HTMLSelectElement>(".visao-compacta")!;
+const compactos = document.querySelectorAll<HTMLSelectElement>(".visao-compacta");
 const seletoresVisao = document.querySelectorAll<HTMLInputElement>("input[data-visao]");
-for (const seletor of [...seletoresVisao, seletorCompacto]) {
+for (const seletor of [...seletoresVisao, ...compactos]) {
   seletor.addEventListener("change", () => {
     const valor = seletor.value;
     if (valor !== "normal" && valor !== "protanopia" && valor !== "deuteranopia" && valor !== "tritanopia") return;
     visaoSelecionada = valor;
-    seletorCompacto.value = valor;
+    compactos.forEach((outro) => { outro.value = valor; });
     seletoresVisao.forEach((outro) => { outro.checked = outro.value === valor; });
     desenhar();
   });

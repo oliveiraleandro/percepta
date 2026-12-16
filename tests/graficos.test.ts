@@ -26,7 +26,7 @@ test("cada tipo do catálogo produz um desenho distinto, inclusive com uma só c
 });
 
 test("a troca afeta apenas a posição escolhida e usa as cores de cada paleta", () => {
-  for (const nome of ["monocromatica", "complementar", "sequencial"]) {
+  for (const nome of ["monocromatica", "complementar", "sequencial", "triadica", "adaptativa"]) {
     const { ids } = recomendacoes(nome);
     const alterados = [...ids];
     alterados[2] = "violino";
@@ -81,18 +81,22 @@ test("Grid Map e Hex Map usam geometrias, fontes e orientações distintas", () 
   expect(grade.limitacaoEn).not.toBe(hex.limitacaoEn);
 });
 
-test("cada paleta inicia com os quatro gráficos indicados na legenda, na mesma ordem", async () => {
+test("cada paleta inicia com os quatro gráficos indicados nos títulos, na mesma ordem", async () => {
   const html = prerender(await Bun.file(new URL("../paletas/index.html", import.meta.url)).text());
   const paineis = [...html.matchAll(/<section class="painel painel-paleta">([\s\S]*?)<\/section>/g)];
-  expect(paineis).toHaveLength(3);
+  expect(paineis).toHaveLength(5);
+  const previas = new Set<string>();
   for (const [, painel] of paineis) {
-    const legenda = painel.match(/<\/h2>[\s\S]*?<p class="recomendacoes"[^>]*>Recommended charts: ([^<]+)<\/p>/);
+    const titulos = [...painel.matchAll(/title="Change chart"><span>([^<]+)<\/span>/g)].map(m => m[1]);
     const nomes = [...painel.matchAll(/aria-label="Change chart \d+: ([^"]+)"/g)].map(m => m[1]);
     expect(nomes).toHaveLength(4);
-    expect(new Set(nomes).size).toBe(4);
-    expect(nomes).toEqual(legenda![1].split(", "));
-    for (const nome of nomes) expect(catalogo.some(tipo => tipo.nomeEn === nome)).toBe(true);
+    const categorias = nomes.map(nome => catalogo.find(tipo => tipo.nomeEn === nome)?.categoriaEn);
+    expect(new Set(categorias).size).toBe(4);
+    expect(nomes).toEqual(titulos);
+    expect(categorias).not.toContain(undefined);
+    for (const nome of nomes) previas.add(nome);
   }
+  expect(previas.size).toBe(20);
 });
 
 test("os mapas compartilham as regiões e a cascata identifica os dois totais com a mesma cor", () => {
