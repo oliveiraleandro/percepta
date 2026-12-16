@@ -169,7 +169,9 @@ document.addEventListener("change", (evento) => {
 
 const tema = elemento("tema");
 tema.addEventListener("click", () => {
-  tema.setAttribute("aria-checked", String(tema.getAttribute("aria-checked") !== "true"));
+  const escuro = tema.getAttribute("aria-checked") !== "true";
+  tema.setAttribute("aria-checked", String(escuro));
+  tema.title = escuro ? "Switch to light mode" : "Switch to dark mode";
 });
 
 const reset = document.querySelector<HTMLButtonElement>("#reset-paletas")!;

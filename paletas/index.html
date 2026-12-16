@@ -61,7 +61,7 @@
         <div class="campo__cabecalho">
 
       <div class="info-paleta info-cor">
-        <button class="info-paleta__gatilho campo__rotulo" type="button" popovertarget="informativo-1"><span id="rotulo-cor">Starting color</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button>
+        <button class="info-paleta__gatilho campo__rotulo" type="button" popovertarget="informativo-1"><span id="rotulo-cor">Starting color</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button>
         <div class="info-paleta__conteudo" popover="auto" id="informativo-1">
     <p>Choose a starting color or enter its HEX code. Changing it regenerates all palettes and clears individual edits.</p>
 
@@ -76,13 +76,12 @@
         <input class="entrada" id="cor-hex" type="text" value="#263DED" maxlength="7">
       </div>
     </div>
-    <button type="button" id="tema" class="tema" role="switch" aria-checked="false">
-      Dark mode <span aria-hidden="true"></span>
+    <button type="button" id="tema" class="tema" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode">
+      <svg class="icone-luna" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M20.247 13.531a8.928 8.928 0 0 1-10.49-10.49.811.811 0 0 0-1.075-.919 9.733 9.733 0 1 0 12.484 12.484.812.812 0 0 0-.92-1.075"/></svg>
+      <svg class="icone-sol" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"><g fill="currentColor"><circle cx="11.647" cy="12.475" r="6.066"/><path d="M11.764 1.264c1.15.012 1.886 1.127 1.662 2.253l-.135.682c-.148.75-.88 1.224-1.645 1.224-.764 0-1.496-.473-1.644-1.224l-.135-.682c-.224-1.126.513-2.241 1.662-2.253zM22.857 12.592c-.012 1.149-1.127 1.885-2.254 1.662l-.682-.135c-.75-.148-1.223-.88-1.223-1.645 0-.764.473-1.496 1.223-1.645l.682-.135c1.127-.223 2.242.514 2.254 1.662zM3.636 20.318c-.804-.82-.536-2.13.419-2.77l.577-.386c.636-.425 1.488-.243 2.029.298s.723 1.393.297 2.028l-.386.578c-.64.955-1.949 1.222-2.77.419zM3.803 4.464c.82-.804 2.13-.537 2.769.418l.386.578c.426.635.243 1.487-.298 2.028s-1.392.723-2.028.298L4.055 7.4C3.1 6.76 2.832 5.451 3.636 4.63q.082-.084.167-.166M11.529 23.685c-1.15-.012-1.886-1.127-1.662-2.254l.135-.682c.148-.75.88-1.223 1.644-1.223.765 0 1.497.473 1.645 1.223l.135.682c.224 1.127-.513 2.242-1.662 2.254zM.436 12.357c.012-1.15 1.127-1.886 2.254-1.663l.682.135c.75.149 1.223.88 1.223 1.645s-.473 1.497-1.223 1.645l-.682.135c-1.127.223-2.242-.513-2.254-1.662zM19.657 4.63c.804.822.536 2.13-.419 2.77l-.577.387c-.636.425-1.488.242-2.029-.298-.54-.541-.723-1.393-.298-2.029l.387-.577c.64-.955 1.948-1.223 2.77-.419zM19.49 20.484c-.82.804-2.13.536-2.769-.418l-.387-.578c-.425-.635-.242-1.487.299-2.028s1.392-.724 2.028-.298l.577.387c.955.639 1.223 1.948.419 2.769q-.082.084-.167.166"/></g></svg>
     </button>
     <button type="button" id="exportar" title="Export palettes" aria-haspopup="dialog" aria-controls="exportacao" aria-label="Export palettes">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path id="icone-download" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
-      </svg>
+      <svg class="icone-paleta" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M7.655 2.054c5.381-1.88 8.955.116 10.638 2.196 2.658 3.285-.63 7.862-.316 9.204.71 3.022 2.682 1.793 3.736 5.726 1.369 5.1-5.647 4.435-11.273 2.494s-7.633-6.353-8.166-9.96c-.534-3.605 0-7.78 5.381-9.66m9.068 15.584a1.382 1.382 0 1 0 0 2.764 1.382 1.382 0 0 0 0-2.764m-7.48-4.785A2.169 2.169 0 0 0 5.477 15c.057.099.092.164.117.211l.018.035-.017-.041a2.168 2.168 0 0 0 4.061-1.52c-.124-.33-.313-.658-.413-.833m-.641-7.53A2.17 2.17 0 0 0 5.6 5.95q-.231.354-.443.745a9 9 0 0 0-.34.704 2.168 2.168 0 0 0 3.985 1.71q.07-.169.169-.351.132-.243.26-.436a2.17 2.17 0 0 0-.63-3m5.172-1.988a2.168 2.168 0 0 0-1.278 4.143c.204.063.4.129.613.198a2.169 2.169 0 0 0 1.355-4.118c-.2-.066-.44-.146-.69-.223" clip-rule="evenodd"/></svg>
       <span>Export palettes</span>
       <i id="ponto-exportacao" aria-hidden="true" hidden></i>
     </button>
@@ -93,7 +92,7 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-monocromatica"><span>Monochromatic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-monocromatica"><span>Monochromatic</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-monocromatica"></p>
         <p class="descricao">Show intensity from low to high on maps.</p>
       </div>
@@ -101,11 +100,11 @@
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-monocromatica"></div>
-      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <p class="nota-delta">ΔE measures how far apart neighboring colors appear. Lower values mean they look more alike.</p>
       <div class="graficos" id="graficos-monocromatica"></div>
       <div id="dica-graficos" hidden>
         <span>Select any chart to try another.</span>
-        <button type="button" aria-label="Dismiss chart tip">×</button>
+        <button type="button" aria-label="Dismiss chart tip"><span class="icone-fechar" aria-hidden="true"></span></button>
       </div>
     </div>
   </section>
@@ -113,7 +112,7 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-complementar"><span>Complementary</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-complementar"></p>
         <p class="descricao">Highlight opposing trends in a chart.</p>
       </div>
@@ -121,7 +120,7 @@
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-complementar"></div>
-      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <p class="nota-delta">ΔE measures how far apart neighboring colors appear. Lower values mean they look more alike.</p>
       <div class="graficos" id="graficos-complementar"></div>
     </div>
   </section>
@@ -129,7 +128,7 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Color Wheel</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-sequencial"><span>Color Wheel</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-sequencial"></p>
         <p class="descricao">Distinguish categories with no natural order.</p>
       </div>
@@ -137,7 +136,7 @@
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-sequencial"></div>
-      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <p class="nota-delta">ΔE measures how far apart neighboring colors appear. Lower values mean they look more alike.</p>
       <div class="graficos" id="graficos-sequencial"></div>
     </div>
   </section>
@@ -145,7 +144,7 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-triadica"><span>Triadic</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-triadica"><span>Triadic</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-triadica"></p>
         <p class="descricao">Compare three groups and their subcategories.</p>
       </div>
@@ -153,7 +152,7 @@
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-triadica"></div>
-      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <p class="nota-delta">ΔE measures how far apart neighboring colors appear. Lower values mean they look more alike.</p>
       <div class="graficos" id="graficos-triadica"></div>
     </div>
   </section>
@@ -161,7 +160,7 @@
   <section class="painel painel-paleta">
     <div class="painel__titulo">
       <div class="info-paleta">
-        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-adaptativa"><span>Adaptive</span><span class="info-paleta__icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><g class="icone-info"><circle cx="8" cy="4" r="0.9" fill="currentColor" stroke="none"/><path d="M8 7v5"/></g><path class="icone-fechar" d="m5 5 6 6m0-6-6 6"/></svg></span></button></h2>
+        <h2><button class="info-paleta__gatilho" type="button" popovertarget="resumo-adaptativa"><span>Adaptive</span><span class="info-paleta__icone" aria-hidden="true"><span class="icone-info"></span></span></button></h2>
         <p class="info-paleta__conteudo" popover="auto"  id="resumo-adaptativa"></p>
         <p class="descricao">Help readers with color vision differences distinguish data series.</p>
       </div>
@@ -169,7 +168,7 @@
     </div>
     <div class="visualizacao">
       <div class="amostras" id="grade-adaptativa"></div>
-      <p class="nota-delta">ΔE compares adjacent colors in the selected vision mode. Smaller values mean more similar colors.</p>
+      <p class="nota-delta">ΔE measures how far apart neighboring colors appear. Lower values mean they look more alike.</p>
       <div class="graficos" id="graficos-adaptativa"></div>
     </div>
   </section>
@@ -179,7 +178,7 @@
 <dialog id="exportacao" aria-labelledby="titulo-exportacao">
   <header>
     <h2 id="titulo-exportacao">Export palettes</h2>
-    <button type="button" id="fechar-exportacao" aria-label="Close" autofocus>×</button>
+    <button type="button" id="fechar-exportacao" aria-label="Close" autofocus><span class="icone-fechar" aria-hidden="true"></span></button>
   </header>
   <div class="exportacao__corpo">
     <section>
@@ -204,7 +203,7 @@
       <h2 id="titulo-graficos">Explore charts</h2>
       <p id="escopo-grafico" aria-live="polite">Discover what each chart is best for and when to avoid it.</p>
     </div>
-    <button type="button" id="fechar-graficos" aria-label="Close">×</button>
+    <button type="button" id="fechar-graficos" aria-label="Close"><span class="icone-fechar" aria-hidden="true"></span></button>
   </header>
   <div class="filtros-graficos">
     <div id="categoria-graficos" class="opcoes" role="radiogroup" aria-label="Purpose"></div>

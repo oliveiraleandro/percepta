@@ -178,22 +178,31 @@ h3 {
     color: var(--texto-controle);
 }
 
-.opcao input {
-    appearance: none;
-    width: 25px;
+.opcao input[data-visao],
+.olho {
+    grid-area: 1 / 1;
+    width: 31px;
     height: 15px;
     margin: 3px 0;
-    background: var(--texto);
-    mask: url("./deselecionado.svg") center / contain no-repeat;
+}
+
+.opcao input[data-visao] {
+    opacity: 0;
     cursor: inherit;
 }
 
-.opcao input:not(:checked) {
-    background: var(--icone-controle);
+.olho {
+    pointer-events: none;
+    color: var(--texto);
 }
 
-.opcao input:checked {
-    mask-image: url("./selecionado.svg");
+.olho--deselecionado {
+    color: var(--icone-controle);
+}
+
+.opcao input:checked ~ .olho--deselecionado,
+.opcao input:not(:checked) ~ .olho--selecionado {
+    display: none;
 }
 
 .opcao:has(input:focus-visible) {
@@ -207,11 +216,11 @@ h3 {
 }
 
 @media (forced-colors: active) {
-    .opcao input {
-        appearance: auto;
-        mask: none;
+    .opcao input[data-visao] {
+        opacity: 1;
     }
-    .opcao input:checked {
-        mask-image: none;
+
+    .olho {
+        display: none;
     }
 }

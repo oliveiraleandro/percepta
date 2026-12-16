@@ -1,12 +1,15 @@
 /* ---------- Página e cabeçalho ---------- */
 
+/* A grade de fundo e o conteúdo compartilham a mesma origem horizontal. */
+body {
+    padding-inline: max(16px, 4vw + 3px, 50% - 733px);
+    background-origin: content-box;
+}
+
 .pagina {
     --espaco-cabecalho: clamp(36px, 4vw, 64px);
-    max-width: 1600px;
-    margin: 0 auto;
-    --margem: clamp(16px, 4vw, 64px);
     --topo: clamp(8px, 1vw, 16px);
-    padding: var(--topo) var(--margem) 80px;
+    padding-block: var(--topo) 80px;
     display: flex;
     flex-direction: column;
     gap: var(--espaco-cabecalho);
@@ -33,7 +36,7 @@ h1 {
     max-width: 18ch;
     letter-spacing: 0.2px;
     color: var(--texto-secundario);
-    font: 600 13px/1.35 var(--fonte);
+    font: 600 13px/1.2 var(--fonte);
 }
 
 .marca {
@@ -77,6 +80,24 @@ h1 {
     letter-spacing: -0.045em;
     font-weight: 750;
     flex-wrap: wrap;
+}
+
+/* Compensação óptica da margem das iniciais na Bricolage Grotesque. */
+.painel-paleta h2 .info-paleta__gatilho {
+    margin-inline-start: -0.015em;
+}
+
+.painel-paleta h2 [popovertarget="resumo-monocromatica"] {
+    margin-inline-start: -0.063em;
+}
+
+.painel-paleta
+    h2
+    :is(
+        [popovertarget="resumo-complementar"],
+        [popovertarget="resumo-sequencial"]
+    ) {
+    margin-inline-start: -0.043em;
 }
 
 .descricao {
@@ -138,26 +159,22 @@ h1 {
     color: var(--texto-suave);
 }
 
-.info-paleta__icone svg {
-    display: block;
-    width: 16px;
-    height: 16px;
-}
-
-.icone-info {
-    color: var(--icone-controle);
-}
-
+.icone-info,
 .icone-fechar {
-    display: none;
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    mask: url("./close.svg") center / contain no-repeat;
 }
 
-.info-paleta__gatilho[aria-expanded="true"] .icone-info {
-    display: none;
+.info-paleta__gatilho:not([aria-expanded="true"]) .icone-info {
+    color: var(--icone-controle);
+    mask-image: url("./info.svg");
 }
 
-.info-paleta__gatilho[aria-expanded="true"] .icone-fechar {
-    display: initial;
+dialog .icone-fechar {
+    color: var(--critico-texto);
 }
 
 .info-paleta__gatilho:hover .info-paleta__icone {
@@ -249,7 +266,7 @@ h1 {
     background: var(--texto-suave);
     opacity: 0.42;
     pointer-events: none;
-    mask: url("./line.svg") left top / 40px 8px repeat-x;
+    mask: url("./line.svg") left top / 40px 8px round no-repeat;
 }
 
 .cor-inicial__campos {
@@ -365,10 +382,11 @@ h1 {
 }
 
 .comparacao .opcoes {
-    gap: clamp(10px, 7vw - 78px, 24px);
+    gap: clamp(8px, 7vw - 80px, 24px);
 }
 
 .comparacao .opcao {
+    column-gap: 1px;
     padding-inline: 0;
     font-size: clamp(12px, 0.92vw, 14px);
 }
@@ -378,40 +396,44 @@ h1 {
 }
 
 .tema {
-    display: inline-flex;
-    align-items: center;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    gap: 8px;
-    padding: 6px 0;
-    border: 0;
-    background: transparent;
-    color: var(--texto-controle);
-    font: 600 12px/1.4 var(--fonte);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 7%);
+    border-radius: var(--raio);
+    background: #2b2f36;
     cursor: pointer;
 }
 
-.tema span {
-    width: 36px;
-    padding: 3px;
-    border-radius: 20px;
-    background: var(--texto-suave);
+.tema:hover {
+    background: #383d46;
 }
 
-.tema span::before {
-    content: "";
-    display: block;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--superficie);
+.tema svg {
+    grid-area: 1 / 1;
+}
+.icone-luna {
+    color: #eca8f9;
+}
+.icone-sol {
+    color: #ffc857;
 }
 
-.tema[aria-checked="true"] span {
-    background: var(--destaque);
+.tema[aria-checked="false"] .icone-sol,
+.tema[aria-checked="true"] .icone-luna {
+    opacity: 0;
+    transform: scale(0.66) rotate(-30deg);
 }
 
-.tema[aria-checked="true"] span::before {
-    transform: translateX(16px);
+@media (prefers-reduced-motion: no-preference) {
+    .tema svg {
+        transition:
+            transform 180ms ease,
+            opacity 140ms ease;
+    }
 }
 
 .tema:focus-visible {
@@ -423,10 +445,11 @@ h1 {
 
 .amostras {
     --colunas: 12;
+    --fresta: 4px;
     --altura: clamp(215px, 20vw, 320px);
     display: grid;
     grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
-    row-gap: 20px;
+    gap: 20px var(--fresta);
     align-items: end;
 }
 
@@ -446,7 +469,6 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: end;
-    margin-inline: 1.5px;
     padding-bottom: 14px;
     height: var(--altura);
     border-radius: clamp(6px, 0.85vw, 14px) clamp(6px, 0.85vw, 14px) 0 0;
@@ -515,7 +537,7 @@ h1 {
     background: white;
     color: black;
     font: 500 clamp(11px, 1.07vw, 17px)/1.3 var(--fonte-dados);
-    padding: 2px 8px;
+    padding: 2px clamp(2px, 3vw - 21px, 8px);
     border-radius: 2px;
 }
 
@@ -541,7 +563,7 @@ h1 {
         center top / 2px 5px repeat-y;
 }
 
-/* A régua ocupa a célula inteira. Só a amostra recebe a fresta lateral. */
+/* A régua atravessa as frestas até a última barra de cada linha. */
 .regua {
     position: relative;
     display: block;
@@ -550,39 +572,40 @@ h1 {
     text-align: center;
 }
 
-.regua::before,
-.regua::after {
+/* A linha termina na borda da última barra. As marcas usam o passo
+   completo da grade, com metade da fresta de cada lado. */
+.regua::before {
     content: "";
     position: absolute;
-    color: var(--texto-suave);
+    inset: 17px calc(-1 * var(--fresta)) auto 0;
+    height: 1px;
+    background: var(--texto-suave);
 }
 
-.regua::before {
-    inset: 4px 0 auto;
-    height: 13px;
-    border-bottom: 1px solid;
-    background:
-        repeating-linear-gradient(
-            90deg,
-            currentColor 0 1px,
-            transparent 1px 50%
-        ),
-        repeating-linear-gradient(
-                90deg,
-                currentColor 0 1px,
-                transparent 1px 6.25%
-            )
-            bottom / 100% 7px no-repeat;
+.coluna-cores:last-of-type .regua::before {
+    right: 0;
 }
 
-.coluna-cores:last-child .regua::before {
-    box-shadow: inset -1px 0 currentColor;
-}
-
-.regua::after {
+.escala {
+    position: absolute;
     top: 3px;
-    left: 50%;
+    left: calc(var(--fresta) / -2);
+    width: calc(100% + var(--fresta));
+    height: 21px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    place-items: center;
+    pointer-events: none;
+}
+
+.escala i {
     width: 1px;
+    height: 7px;
+    background: var(--texto-suave);
+}
+
+.escala i:nth-child(4) {
     height: 21px;
     background: var(--texto);
 }
@@ -591,7 +614,7 @@ h1 {
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: 100%;
+    width: calc(100% + var(--fresta));
     height: 34px;
     display: flex;
     align-items: center;
@@ -604,6 +627,7 @@ h1 {
     white-space: nowrap;
     text-decoration: underline 1px var(--sublinhado-delta, currentColor);
     text-underline-offset: 4px;
+    box-shadow: inset 0 -1px 1px 0px var(--sublinhado-delta);
 }
 
 .distancia[data-nivel="critico"] {
@@ -745,6 +769,18 @@ h1 {
     }
 }
 
+@media (600px <= width <= 767px) {
+    .coluna-cores:nth-child(6n) .regua::before {
+        right: 0;
+    }
+}
+
+@media (360px <= width < 600px) {
+    .coluna-cores:nth-child(4n) .regua::before {
+        right: 0;
+    }
+}
+
 /* Em várias linhas, cada medida identifica os dois números, inclusive na quebra. */
 @media (max-width: 767px) {
     .amostras {
@@ -755,12 +791,14 @@ h1 {
         padding-bottom: 8px;
     }
     .amostra__hex {
+        padding-inline: 8px;
         font-size: clamp(11px, 3.1vw, 14px);
     }
     .coluna-cores {
         padding-bottom: 38px;
     }
     .intervalo {
+        width: 100%;
         left: 0;
         height: 36px;
         flex-direction: column;
@@ -796,13 +834,12 @@ h1 {
     .entrada {
         width: 92px;
     }
-    .tema {
-        font-size: 0;
-        gap: 0;
-    }
 }
 
 @media (max-width: 359px) {
+    .coluna-cores:nth-child(3n) .regua::before {
+        right: 0;
+    }
     .amostras {
         --colunas: 3;
     }

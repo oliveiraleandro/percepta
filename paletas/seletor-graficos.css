@@ -42,8 +42,8 @@ dialog#seletor-graficos button:enabled:hover {
     flex: none;
     width: 32px;
     height: 32px;
-    font: inherit;
-    font-size: 19px;
+    display: grid;
+    place-items: center;
     color: inherit;
     background: transparent;
     border: none;
@@ -160,8 +160,10 @@ dialog#seletor-graficos header > div {
 }
 
 dialog#seletor-graficos #fechar-graficos {
-    font-size: 24px;
-    line-height: 1;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
 }
 
 /* ---------- Filtros ---------- */

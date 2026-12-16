@@ -1,3 +1,5 @@
+import selecionado from "./selecionado.svg" with { type: "text" };
+import deselecionado from "./deselecionado.svg" with { type: "text" };
 import { LIMITE_ATENCAO } from "./comparacao";
 import { VISOES, deltaE2000, hexParaLab, simular, type Visao } from "./cor";
 import type { Amostra } from "./geracao";
@@ -20,7 +22,7 @@ export function marca(monocromatica: Amostra[], visao: Visao) {
 export function seletorVisao(paleta: string) {
   const opcoes = Object.entries(VISOES);
   const radios = opcoes.map(([valor, { nome }]) =>
-    `<label class="opcao" data-rotulo="${nome}"><input type="radio" name="visao-${paleta}" data-visao value="${valor}"${valor === "normal" ? " checked" : ""}><span>${nome}</span></label>`
+    `<label class="opcao" data-rotulo="${nome}"><input type="radio" name="visao-${paleta}" data-visao value="${valor}"${valor === "normal" ? " checked" : ""}>${selecionado}${deselecionado}<span>${nome}</span></label>`
   ).join("");
   const compactas = opcoes.map(([valor, { nome }]) => `<option value="${valor}">${nome}</option>`).join("");
   return `<div class="opcoes" role="radiogroup" aria-label="Vision mode for all palettes">${radios}</div>
@@ -31,6 +33,10 @@ const fmtDE = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
+
+// Sete divisões por coluna. A haste central e os seis traços menores
+// ficam a meio passo das bordas, sem duplicar marcas nas junções.
+const escala = `<span class="escala" aria-hidden="true">${"<i></i>".repeat(7)}</span>`;
 
 // A régua usa as cores exibidas. O editor sempre recebe o HEX de origem.
 export function amostras(lista: Amostra[], exibidas: string[]) {
@@ -52,7 +58,7 @@ export function amostras(lista: Amostra[], exibidas: string[]) {
         <input class="acao-cor" type="color" data-indice="${i}" value="${hex}" aria-label="Edit ${nome} (${hex})">
         <span class="amostra__hex">${hex}</span>
       </div>
-      <span class="regua">${n}</span>${intervalo}
+      <span class="regua">${escala}${n}</span>${intervalo}
     </div>`;
   });
   if (lista.length === 1) colunas.push('<p class="texto-suave">Only one color: no pairs to compare.</p>');

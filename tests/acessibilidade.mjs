@@ -22,21 +22,20 @@ async function contraste(page, seletor, icones = false) {
   const alvos = await page.locator(seletor).evaluateAll(els => els.flatMap(el => {
     const estilo = getComputedStyle(el);
     if (estilo.clipPath !== "none" || parseFloat(estilo.fontSize) === 0) return [];
-    const radio = el.matches("input[data-visao]");
-    const icone = radio || el.matches(".icone-info");
-    const cor = (radio ? estilo.backgroundColor : estilo.color).match(/[\d.]+/g).map(Number);
+    const icone = el.matches(".olho, .icone-info, .tema svg, .icone-paleta");
+    const cor = estilo.color.match(/[\d.]+/g).map(Number);
     const r = el.getBoundingClientRect();
     if (!el.closest(".cor-inicial") && r.top < document.querySelector(".cor-inicial").getBoundingClientRect().bottom) return [];
     if (!r.width || !r.height || r.top < 0 || r.bottom > innerHeight) return [];
     const tamanho = parseFloat(estilo.fontSize);
     const limite = icone || tamanho >= 24 || (Number(estilo.fontWeight) >= 700 && tamanho >= 14 * 96 / 72) ? 3 : 4.5;
-    const texto = icone ? el.closest("button, label").innerText.trim() : el.innerText.trim();
+    const controle = el.closest("button, label");
+    const texto = icone ? controle.innerText.trim() || controle.getAttribute("aria-label") : el.innerText.trim();
     return [{ texto, icone, limite, cor, x: r.left, y: r.top, fimX: r.right, fimY: r.bottom }];
   }));
   async function captura(cor) {
     const content = icones
-      ? `:is(${seletor}) { color: ${cor} !important; }
-         :is(${seletor}):is(input) { background-color: ${cor} !important; }`
+      ? `:is(${seletor}) { color: ${cor} !important; }`
       : `${seletor} { -webkit-text-fill-color: ${cor} !important; }`;
     const css = await page.addStyleTag({ content });
     const png = PNG.sync.read(await page.screenshot({ animations: "disabled" }));
@@ -94,14 +93,15 @@ async function verificar(largura, escuro) {
       "revisar:", dados.revisar.map(r => r.id).join(", ") || "—", "contraste baixo:", baixo.length);
     resultados.push({ largura, tema, tela, ...dados, amostras });
   }
-  const topo = ".cabecalho h1, .cabecalho__categoria, #rotulo-cor, label[for=cor-hex], #tema, #exportar span";
+  const topo = ".cabecalho h1, .cabecalho__categoria, #rotulo-cor, label[for=cor-hex], #exportar span";
   const textos = await contraste(page, topo + ", .descricao, .comparacao .opcao span, .nota-delta, .amostra__hex");
-  const icones = await contraste(page, ".icone-info, input[data-visao]", true);
+  const iconesTopo = escuro ? ".icone-sol, .icone-paleta" : ".icone-luna, .icone-paleta";
+  const icones = await contraste(page, iconesTopo + ", .icone-info, .olho", true);
   await analisar("Paletas", "html", [...textos, ...icones]);
   await page.locator("#grade-monocromatica .amostra").first().evaluate(el => el.scrollIntoView({ block: "start" }));
   await analisar("Rolagem", ".cor-inicial", [
     ...await contraste(page, topo),
-    ...await contraste(page, ".cor-inicial .icone-info", true),
+    ...await contraste(page, iconesTopo + ", .cor-inicial .icone-info", true),
   ]);
   await page.locator("#grade-monocromatica .distancia").last().evaluate(el => el.scrollIntoView({ block: "center" }));
   const regua = await contraste(page, "#grade-monocromatica .distancia, #grade-monocromatica .regua, #grade-monocromatica + .nota-delta");

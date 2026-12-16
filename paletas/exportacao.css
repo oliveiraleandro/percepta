@@ -70,7 +70,6 @@ html:has(#exportacao[open]) {
 #exportacao #fechar-exportacao {
     width: 40px;
     height: 40px;
-    font: 400 26px var(--fonte);
     margin-right: -8px;
 }
 
